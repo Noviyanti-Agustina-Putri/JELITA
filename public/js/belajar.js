@@ -1,15 +1,6 @@
 (() => {
-    const materials = [
-        { title: 'Organ Pernapasan Manusia', body: 'Manusia bernapas menggunakan beberapa organ yang bekerja bersama untuk mengambil oksigen dan mengeluarkan karbon dioksida.', fact: 'Udara yang kita hirup membawa oksigen yang dibutuhkan tubuh untuk menghasilkan energi.', chips: ['Hidung', 'Faring', 'Tenggorokan', 'Bronkus', 'Paru-paru', 'Alveolus', 'Diafragma'] },
-        { title: '1. Hidung', body: 'Hidung adalah pintu masuk udara. Rambut halus dan lendir di dalam hidung membantu menyaring debu, sementara udara juga dihangatkan dan dilembapkan.', fact: 'Bernapas melalui hidung membantu menyaring kotoran sebelum udara masuk lebih jauh.', chips: ['Menyaring udara', 'Menghangatkan udara'] },
-        { title: '2. Faring', body: 'Faring adalah saluran di belakang hidung dan mulut. Bagian ini meneruskan udara dari hidung menuju laring dan tenggorokan.', fact: 'Faring menjadi jalur penghubung sebelum udara masuk ke saluran pernapasan berikutnya.', chips: ['Jalur udara', 'Penghubung'] },
-        { title: '3. Tenggorokan dan bronkus', body: 'Udara melewati tenggorokan, lalu masuk ke dua cabang saluran yang disebut bronkus. Bronkus membawa udara menuju paru-paru kanan dan kiri.', fact: 'Bronkus bercabang menjadi saluran yang lebih kecil di dalam paru-paru.', chips: ['Tenggorokan', 'Bronkus kanan', 'Bronkus kiri'] },
-        { title: '4. Paru-paru', body: 'Paru-paru adalah sepasang organ utama pernapasan di dalam rongga dada. Di dalamnya, udara bergerak melalui cabang saluran yang semakin kecil.', fact: 'Paru-paru kanan dan kiri dilindungi oleh tulang rusuk.', chips: ['Paru-paru kanan', 'Paru-paru kiri'] },
-        { title: '5. Alveolus', body: 'Di ujung saluran kecil dalam paru-paru terdapat alveolus, yaitu kantung udara berukuran sangat kecil. Di sinilah oksigen masuk ke darah dan karbon dioksida berpindah dari darah.', fact: 'Alveolus membantu pertukaran oksigen dan karbon dioksida.', chips: ['Oksigen masuk', 'Karbon dioksida keluar'] },
-        { title: '6. Diafragma', body: 'Diafragma adalah otot berbentuk lengkung yang berada di bawah paru-paru. Gerakannya membantu mengubah ruang di rongga dada saat kita menarik dan membuang napas.', fact: 'Saat menarik napas, diafragma bergerak turun sehingga rongga dada menjadi lebih luas.', chips: ['Otot pernapasan', 'Bergerak saat bernapas'] },
-    ];
-    const stages = ['materi', 'eksplorasi', 'mini-game', 'evaluasi'];
-    const stageNames = { materi: 'Materi', eksplorasi: 'Eksplorasi', 'mini-game': 'Mini Game', evaluasi: 'Evaluasi' };
+    const stages = ['materi', 'eksplorasi', 'rangkuman', 'kuis'];
+    const stageNames = { materi: 'Materi', eksplorasi: 'Eksplorasi', rangkuman: 'Rangkuman', kuis: 'Kuis' };
     const body = document.body;
     const content = document.getElementById('lessonContent');
     const title = document.getElementById('contentTitle');
@@ -26,59 +17,20 @@
     const state = {
         stage: stages.includes(body.dataset.initialActivity) ? body.dataset.initialActivity : 'materi',
         breathingIn: false,
-        gameChoice: null,
-        gameChecked: false,
         evalIndex: 0,
         evalScore: 0,
         evalChoice: null,
         evalChecked: false,
         finished: false,
-        inlineAnswers: {},
     };
-
-    const diagram = () => `
-        <div class="diagram-card">
-            <svg class="respiratory-diagram" viewBox="0 0 320 245" role="img" aria-label="Diagram sederhana jalur udara dan paru-paru">
-                <path d="M157 26v49m0-25-31 30m31-30 31 30" fill="none" stroke="#6FA8DC" stroke-width="8" stroke-linecap="round"/>
-                <path d="M146 29h22" stroke="#6FA8DC" stroke-width="5" stroke-linecap="round"/>
-                <path d="M154 69c-37-25-70 6-70 64 0 45 24 70 52 58 22-10 30-46 35-86m-5-36c37-25 70 6 70 64 0 45-24 70-52 58-22-10-30-46-35-86" fill="#fff" stroke="#6FA8DC" stroke-width="6" stroke-linejoin="round"/>
-                <path d="M160 78v70m0-47-25 24m25-24 25 24" fill="none" stroke="#6FA8DC" stroke-width="5" stroke-linecap="round"/>
-                <path d="M94 193q66 28 132 0" fill="none" stroke="#243B5A" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="158" cy="24" r="7" fill="#F4A6B8"/><circle cx="115" cy="110" r="4" fill="#F9D77E"/><circle cx="202" cy="130" r="4" fill="#F9D77E"/>
-                <text x="12" y="61" fill="#243B5A" font-size="11" font-family="Nunito, sans-serif" font-weight="800">Saluran udara</text><path d="M83 64h39" stroke="#a8c9e6" stroke-width="1.5"/>
-                <text x="13" y="226" fill="#243B5A" font-size="11" font-family="Nunito, sans-serif" font-weight="800">Diafragma</text><path d="M84 221h48" stroke="#a8c9e6" stroke-width="1.5"/>
-                <text x="231" y="113" fill="#243B5A" font-size="11" font-family="Nunito, sans-serif" font-weight="800">Paru-paru</text><path d="M219 117h8" stroke="#a8c9e6" stroke-width="1.5"/>
-            </svg>
-            <p class="diagram-caption">Jalur udara menuju paru-paru</p>
-        </div>`;
 
     function renderMaterial() {
         title.textContent = 'Organ Pernapasan Manusia';
-        eyebrow.textContent = 'MATERI · ANIMASI · LATIHAN';
+        eyebrow.textContent = 'MATERI PEMBELAJARAN';
         pageCount.textContent = 'Gulir ke bawah';
-        const organItems = materials.slice(1).map((item, index) => {
-            const organName = item.title.replace(/^\d+\.\s*/, '');
-            return `<article class="organ-item"><span class="organ-index">${String(index + 1).padStart(2, '0')}</span><div><h3>${organName}</h3><p>${item.body}</p></div></article>`;
-        }).join('');
-        const inlineQuestions = questions.map((item, index) => {
-            const selected = state.inlineAnswers[index];
-            const feedback = selected ? (selected === item.correct ? 'Benar! Bagus sekali.' : `Belum tepat. Jawaban yang benar: ${item.correct}.`) : 'Pilih satu jawaban.';
-            return `<article class="inline-question" data-inline-question="${index}"><p class="question-number">SOAL ${index + 1}</p><h4>${item.question}</h4><div class="inline-options">${item.options.map((answer) => `<button class="inline-option ${selected === answer ? 'selected' : ''}" type="button" data-inline-answer="${answer}" ${selected ? 'disabled' : ''}>${answer}</button>`).join('')}</div><p class="inline-feedback" aria-live="polite">${feedback}</p></article>`;
-        }).join('');
-        content.innerHTML = `<div class="material-stream"><p class="material-intro">Manusia bernapas menggunakan beberapa organ yang bekerja bersama untuk mengambil oksigen dan mengeluarkan karbon dioksida.</p><div class="organ-list">${organItems}</div><section class="inline-animation" aria-labelledby="animationHeading"><div class="inline-animation-copy"><span class="section-eyebrow">ANIMASI SEDERHANA</span><h3 id="animationHeading">Lihat paru-paru bergerak</h3><p id="breathCaption">Saat menarik napas, paru-paru mengembang. Saat membuang napas, paru-paru mengempis kembali.</p><button class="breath-toggle" id="inlineBreathToggle" type="button">Coba tarik napas</button></div><div class="inline-animation-visual"><svg class="breathing-figure ${state.breathingIn ? 'inhaling' : ''}" id="inlineLungs" viewBox="0 0 180 200" role="img" aria-label="Animasi sederhana paru-paru"><path d="M90 20v55m0-31-25 27m25-27 25 27" fill="none" stroke="#6FA8DC" stroke-width="9" stroke-linecap="round"/><path d="M82 69C53 45 28 70 29 119c1 39 22 57 43 43 17-11 20-37 22-61m4-32c29-24 54 1 53 50-1 39-22 57-43 43-17-11-20-37-22-61" fill="#fff" stroke="#6FA8DC" stroke-width="6" stroke-linejoin="round"/><path d="M41 156q49 18 98 0" fill="none" stroke="#243B5A" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="18" r="7" fill="#F9D77E"/></svg></div></section><section class="inline-quiz" aria-labelledby="inlineQuizHeading"><span class="section-eyebrow">CEK PEMAHAMANMU</span><h3 id="inlineQuizHeading">Yuk, coba jawab!</h3><p class="quiz-intro">Jawab pertanyaan singkat berikut setelah membaca materi.</p><div class="inline-questions">${inlineQuestions}</div></section></div>`;
-        navigationHint.textContent = 'Setelah membaca, mencoba animasi, dan menjawab soal, lanjutkan ke eksplorasi.';
-        nextButton.innerHTML = 'Selanjutnya: Eksplorasi <span aria-hidden="true">→</span>';
-        content.querySelectorAll('[data-inline-answer]').forEach((option) => option.addEventListener('click', () => {
-            const questionElement = option.closest('[data-inline-question]');
-            const questionIndex = Number(questionElement.dataset.inlineQuestion);
-            state.inlineAnswers[questionIndex] = option.dataset.inlineAnswer;
-            const question = questions[questionIndex];
-            questionElement.querySelectorAll('.inline-option').forEach((answerButton) => {
-                answerButton.disabled = true;
-                if (answerButton.dataset.inlineAnswer === option.dataset.inlineAnswer) answerButton.classList.add('selected');
-            });
-            questionElement.querySelector('.inline-feedback').textContent = option.dataset.inlineAnswer === question.correct ? 'Benar! Bagus sekali.' : `Belum tepat. Jawaban yang benar: ${question.correct}.`;
-        }));
+        content.innerHTML = `<div class="material-stream"><article class="material-reading"><p>Manusia bernapas dengan bantuan beberapa organ yang bekerja bersama. Udara masuk melalui <strong>hidung</strong>, tempat debu disaring oleh rambut halus dan lendir. Setelah itu, udara melewati <strong>faring</strong> di belakang hidung dan mulut.</p><p>Dari faring, udara bergerak melalui <strong>tenggorokan</strong> menuju dua cabang yang disebut <strong>bronkus</strong>. Bronkus membawa udara ke paru-paru kanan dan kiri. Di dalam paru-paru, salurannya bercabang menjadi bagian-bagian yang lebih kecil.</p><p>Di ujung saluran kecil itu terdapat <strong>alveolus</strong>, kantung udara tempat oksigen masuk ke darah dan karbon dioksida berpindah dari darah untuk dikeluarkan.</p><p>Di bawah paru-paru terdapat <strong>diafragma</strong>, otot yang membantu proses bernapas. Saat menarik napas, diafragma bergerak turun dan paru-paru mengembang. Saat membuang napas, diafragma bergerak naik dan paru-paru mengempis.</p></article><section class="inline-animation" aria-labelledby="animationHeading"><div class="inline-animation-copy"><span class="section-eyebrow">ANIMASI SEDERHANA</span><h3 id="animationHeading">Lihat paru-paru bergerak</h3><p id="breathCaption">Saat menarik napas, paru-paru mengembang. Saat membuang napas, paru-paru mengempis kembali.</p><button class="breath-toggle" id="inlineBreathToggle" type="button">Coba tarik napas</button></div><div class="inline-animation-visual"><svg class="breathing-figure ${state.breathingIn ? 'inhaling' : ''}" id="inlineLungs" viewBox="0 0 180 200" role="img" aria-label="Animasi sederhana paru-paru"><path d="M90 20v55m0-31-25 27m25-27 25 27" fill="none" stroke="#6FA8DC" stroke-width="9" stroke-linecap="round"/><path d="M82 69C53 45 28 70 29 119c1 39 22 57 43 43 17-11 20-37 22-61m4-32c29-24 54 1 53 50-1 39-22 57-43 43-17-11-20-37-22-61" fill="#fff" stroke="#6FA8DC" stroke-width="6" stroke-linejoin="round"/><path d="M41 156q49 18 98 0" fill="none" stroke="#243B5A" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="18" r="7" fill="#F9D77E"/></svg></div></section></div>`;
+        navigationHint.textContent = 'Selesai membaca materi dan mencoba animasinya? Lanjutkan ke eksplorasi.';
+        nextButton.innerHTML = 'Selanjutnya: Eksplorasi';
         document.getElementById('inlineBreathToggle').addEventListener('click', () => {
             state.breathingIn = !state.breathingIn;
             document.getElementById('inlineLungs').classList.toggle('inhaling', state.breathingIn);
@@ -92,20 +44,18 @@
         eyebrow.textContent = 'ANIMASI / EKSPLORASI';
         pageCount.textContent = '2 dari 4';
         content.innerHTML = `<div class="explore-layout"><div class="explore-panel"><svg class="breathing-figure ${state.breathingIn ? 'inhaling' : ''}" viewBox="0 0 180 200" role="img" aria-label="Ilustrasi paru-paru saat ${state.breathingIn ? 'menarik' : 'membuang'} napas"><path d="M90 20v55m0-31-25 27m25-27 25 27" fill="none" stroke="#6FA8DC" stroke-width="9" stroke-linecap="round"/><path d="M82 69C53 45 28 70 29 119c1 39 22 57 43 43 17-11 20-37 22-61m4-32c29-24 54 1 53 50-1 39-22 57-43 43-17-11-20-37-22-61" fill="#fff" stroke="#6FA8DC" stroke-width="6" stroke-linejoin="round"/><path d="M41 156q49 18 98 0" fill="none" stroke="#243B5A" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="18" r="7" fill="#F9D77E"/></svg></div><div class="breathing-copy"><h3>${state.breathingIn ? 'Tarik napas…' : 'Buang napas…'}</h3><p>${state.breathingIn ? 'Rongga dada membesar dan paru-paru mengembang saat udara masuk.' : 'Udara bergerak keluar dan paru-paru kembali mengecil secara perlahan.'}</p><p class="activity-description">Amati perubahan ilustrasi paru-paru, lalu tekan tombol untuk mencoba gerakan berikutnya.</p><button class="breath-toggle" id="breathToggle" type="button">${state.breathingIn ? 'Coba buang napas' : 'Coba tarik napas'}</button></div></div>`;
-        navigationHint.textContent = 'Eksplorasi selesai? Lanjutkan ke mini game.';
-        nextButton.innerHTML = 'Selanjutnya: Mini Game <span aria-hidden="true">→</span>';
+        navigationHint.textContent = 'Eksplorasi selesai? Baca rangkuman sebelum kuis.';
+        nextButton.innerHTML = 'Selanjutnya: Rangkuman';
         document.getElementById('breathToggle').addEventListener('click', () => { state.breathingIn = !state.breathingIn; render(); });
     }
 
-    function renderGame() {
-        title.textContent = 'Cocokkan Organ dan Fungsinya';
-        eyebrow.textContent = 'MINI GAME';
+    function renderSummary() {
+        title.textContent = 'Rangkuman Sistem Pernapasan';
+        eyebrow.textContent = 'RANGKUMAN';
         pageCount.textContent = '3 dari 4';
-        content.innerHTML = `<div class="quiz-layout"><p class="activity-description">Pilih organ yang berfungsi sebagai tempat pertukaran oksigen dan karbon dioksida.</p><h3 class="quiz-question">Organ apakah yang dimaksud?</h3><div class="quiz-options" role="group" aria-label="Pilihan jawaban mini game">${['Hidung', 'Faring', 'Alveolus', 'Diafragma'].map((answer) => `<button class="quiz-option ${state.gameChoice === answer ? 'selected' : ''} ${state.gameChecked && answer === 'Alveolus' ? 'correct' : ''}" type="button" data-answer="${answer}">${answer}</button>`).join('')}</div><div class="quiz-feedback" id="quizFeedback" aria-live="polite">${state.gameChecked ? (state.gameChoice === 'Alveolus' ? 'Tepat! Alveolus adalah tempat pertukaran gas.' : 'Belum tepat. Coba ingat kembali bagian tempat pertukaran gas.') : 'Pilih satu jawaban, lalu periksa jawabanmu.'}</div><button class="breath-toggle" id="checkGame" type="button" ${state.gameChoice ? '' : 'disabled'}>${state.gameChecked ? 'Coba lagi' : 'Periksa Jawaban'}</button></div>`;
-        navigationHint.textContent = 'Setelah mencoba mini game, lanjutkan ke evaluasi.';
-        nextButton.innerHTML = 'Selanjutnya: Evaluasi <span aria-hidden="true">→</span>';
-        content.querySelectorAll('[data-answer]').forEach((option) => option.addEventListener('click', () => { state.gameChoice = option.dataset.answer; state.gameChecked = false; render(); }));
-        document.getElementById('checkGame').addEventListener('click', () => { if (state.gameChecked) { state.gameChoice = null; state.gameChecked = false; } else { state.gameChecked = true; } render(); });
+        content.innerHTML = `<div class="summary-card"><div class="summary-banner"><span class="section-eyebrow">SUBTOPIK 1</span><h3>Organ Pernapasan Manusia</h3></div><ul class="summary-points"><li><strong>Hidung</strong> menyaring dan menghangatkan udara yang masuk.</li><li><strong>Faring dan tenggorokan</strong> menjadi jalur udara menuju bronkus.</li><li><strong>Bronkus</strong> membawa udara ke paru-paru kanan dan kiri.</li><li>Di <strong>alveolus</strong>, oksigen berpindah ke darah dan karbon dioksida keluar dari darah.</li><li><strong>Diafragma</strong> membantu paru-paru mengembang saat menarik napas dan mengempis saat membuang napas.</li></ul></div>`;
+        navigationHint.textContent = 'Selesai membaca rangkuman? Lanjutkan ke kuis.';
+        nextButton.innerHTML = 'Selanjutnya: Kuis';
     }
 
     const questions = [
@@ -114,28 +64,39 @@
         { question: 'Apa nama otot yang membantu paru-paru bergerak saat bernapas?', options: ['Bronkus', 'Diafragma', 'Hidung'], correct: 'Diafragma' },
     ];
 
-    function renderEvaluation() {
-        eyebrow.textContent = 'EVALUASI';
+    function renderQuiz() {
+        eyebrow.textContent = 'KUIS';
         if (state.finished) {
-            title.textContent = 'Hebat, Materi Selesai!';
+            title.textContent = 'Hebat, Kuis Selesai!';
             pageCount.textContent = 'Selesai';
-            content.innerHTML = `<div class="result-panel"><span class="result-mark" aria-hidden="true">✓</span><h3>Kamu sudah menyelesaikan Subtopik 1</h3><p>Jawaban benar: ${state.evalScore} dari ${questions.length}. Kamu siap mengulang materi atau beristirahat sejenak.</p><p class="result-xp">⚡ XP tersimpan di akun belajar kamu.</p></div>`;
-            navigationHint.textContent = 'Subtopik berikutnya akan terbuka setelah tahap belajar ini selesai.';
-            nextButton.innerHTML = 'Kembali ke Materi <span aria-hidden="true">↺</span>';
+            const wrongAnswers = questions.length - state.evalScore;
+            const score = Math.round((state.evalScore / questions.length) * 100);
+            const passed = state.evalScore >= Math.ceil(questions.length * 0.6);
+            content.innerHTML = `<div class="result-panel"><span class="result-mark" aria-hidden="true">✓</span><h3>Kuis sudah selesai</h3><p>Nilaimu <strong>${score}</strong></p><p>Jawaban benar: <strong>${state.evalScore}</strong> · Jawaban salah: <strong>${wrongAnswers}</strong></p></div>`;
+            navigationHint.textContent = 'Hasil kuis sudah siap.';
+            nextButton.innerHTML = 'Lihat Materi Lagi';
+            document.body.insertAdjacentHTML('beforeend', `<div class="quiz-completion-overlay"><section class="quiz-completion-dialog" role="dialog" aria-modal="true" aria-labelledby="quizCompletionTitle"><div class="completion-check" aria-hidden="true"><span>✓</span></div><h2 id="quizCompletionTitle">Kuis Selesai!</h2><div class="completion-score"><p>Nilai <strong>${score}</strong></p><p>Jawaban Benar: <strong>${state.evalScore}</strong></p><p>Jawaban Salah: <strong>${wrongAnswers}</strong></p><div class="completion-message ${passed ? 'is-success' : 'is-encouragement'}">${passed ? 'Hebat! Kamu bisa melanjutkan belajar ke materi berikutnya.' : 'Tetap semangat! Kamu bisa mengulang materi dan mencoba kuis lagi.'}</div></div><button class="completion-continue" id="completionContinue" type="button">${passed ? 'Lanjut Belajar' : 'Ulangi Materi'}</button></section></div>`);
+            document.getElementById('completionContinue').addEventListener('click', () => {
+                document.querySelector('.quiz-completion-overlay')?.remove();
+                state.stage = passed ? 'materi' : 'rangkuman';
+                if (!passed) { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; }
+                render();
+            });
             return;
         }
         const item = questions[state.evalIndex];
         title.textContent = 'Periksa Pemahamanmu';
         pageCount.textContent = `${state.evalIndex + 1} dari ${questions.length}`;
-        content.innerHTML = `<div class="quiz-layout"><p class="activity-description">Pilih jawaban yang paling tepat.</p><h3 class="quiz-question">${item.question}</h3><div class="quiz-options" role="group" aria-label="Pilihan jawaban evaluasi">${item.options.map((answer) => `<button class="quiz-option ${state.evalChoice === answer ? 'selected' : ''} ${state.evalChecked && answer === item.correct ? 'correct' : ''}" type="button" data-eval-answer="${answer}">${answer}</button>`).join('')}</div><div class="quiz-feedback" id="evalFeedback" aria-live="polite">${state.evalChecked ? (state.evalChoice === item.correct ? 'Benar! Bagus sekali.' : `Jawaban yang tepat adalah ${item.correct}.`): 'Pilih jawaban sebelum melanjutkan.'}</div><button class="breath-toggle" id="checkEval" type="button" ${state.evalChoice ? '' : 'disabled'}>${state.evalChecked ? 'Jawaban diperiksa' : 'Periksa Jawaban'}</button></div>`;
+        content.innerHTML = `<div class="quiz-layout"><p class="activity-description">Pilih jawaban yang paling tepat.</p><h3 class="quiz-question">${item.question}</h3><div class="quiz-options" role="group" aria-label="Pilihan jawaban kuis">${item.options.map((answer) => `<button class="quiz-option ${state.evalChoice === answer ? 'selected' : ''} ${state.evalChecked && answer === item.correct ? 'correct' : ''}" type="button" data-eval-answer="${answer}">${answer}</button>`).join('')}</div><div class="quiz-feedback" id="evalFeedback" aria-live="polite">${state.evalChecked ? (state.evalChoice === item.correct ? 'Benar! Bagus sekali.' : `Jawaban yang tepat adalah ${item.correct}.`): 'Pilih jawaban sebelum melanjutkan.'}</div><button class="breath-toggle" id="checkEval" type="button" ${state.evalChoice ? '' : 'disabled'}>${state.evalChecked ? 'Jawaban diperiksa' : 'Periksa Jawaban'}</button></div>`;
         navigationHint.textContent = state.evalChecked ? 'Lanjut ke pertanyaan berikutnya.' : 'Jawab pertanyaan ini untuk melanjutkan.';
         nextButton.disabled = !state.evalChecked;
-        nextButton.innerHTML = state.evalIndex === questions.length - 1 ? 'Selesaikan Evaluasi <span aria-hidden="true">✓</span>' : 'Selanjutnya <span aria-hidden="true">→</span>';
+        nextButton.innerHTML = state.evalIndex === questions.length - 1 ? 'Selesaikan Kuis' : 'Selanjutnya';
         content.querySelectorAll('[data-eval-answer]').forEach((option) => option.addEventListener('click', () => { if (!state.evalChecked) { state.evalChoice = option.dataset.evalAnswer; render(); } }));
         document.getElementById('checkEval').addEventListener('click', () => { if (state.evalChoice && !state.evalChecked) { state.evalChecked = true; if (state.evalChoice === item.correct) state.evalScore += 1; render(); } });
     }
 
     function render() {
+        document.querySelector('.quiz-completion-overlay')?.remove();
         const stageChanged = renderedStage !== null && renderedStage !== state.stage;
         breadcrumbActivity.textContent = stageNames[state.stage].toUpperCase();
         document.querySelectorAll('.activity-link').forEach((link) => link.classList.toggle('active', link.dataset.activity === state.stage));
@@ -147,8 +108,8 @@
         nextButton.disabled = false;
         if (state.stage === 'materi') renderMaterial();
         if (state.stage === 'eksplorasi') renderExplore();
-        if (state.stage === 'mini-game') renderGame();
-        if (state.stage === 'evaluasi') renderEvaluation();
+        if (state.stage === 'rangkuman') renderSummary();
+        if (state.stage === 'kuis') renderQuiz();
         updateUrl();
         if (stageChanged) document.querySelector('.lesson-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
         renderedStage = state.stage;
@@ -162,9 +123,12 @@
     function goNext() {
         if (state.stage === 'materi') {
             state.stage = 'eksplorasi';
-        } else if (state.stage === 'eksplorasi') state.stage = 'mini-game';
-        else if (state.stage === 'mini-game') { state.stage = 'evaluasi'; state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; }
-        else if (state.stage === 'evaluasi') {
+        } else if (state.stage === 'eksplorasi') {
+            state.stage = 'rangkuman';
+        } else if (state.stage === 'rangkuman') {
+            state.stage = 'kuis'; state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false;
+        }
+        else if (state.stage === 'kuis') {
             if (state.finished) state.stage = 'materi';
             else if (state.evalIndex < questions.length - 1) { state.evalIndex += 1; state.evalChoice = null; state.evalChecked = false; }
             else state.finished = true;
@@ -174,8 +138,8 @@
 
     function goPrevious() {
         if (state.stage === 'eksplorasi') state.stage = 'materi';
-        else if (state.stage === 'mini-game') state.stage = 'eksplorasi';
-        else if (state.stage === 'evaluasi') { if (state.finished) state.finished = false; else state.stage = 'mini-game'; }
+        else if (state.stage === 'rangkuman') state.stage = 'eksplorasi';
+        else if (state.stage === 'kuis') { if (state.finished) state.finished = false; else state.stage = 'rangkuman'; }
         render();
     }
 
@@ -183,7 +147,7 @@
     nextButton.addEventListener('click', goNext);
     document.querySelectorAll('.activity-link').forEach((link) => link.addEventListener('click', () => {
         state.stage = link.dataset.activity;
-        if (state.stage === 'evaluasi') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; }
+        if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; }
         closeDrawer();
         render();
     }));

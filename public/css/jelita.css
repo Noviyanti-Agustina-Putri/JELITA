@@ -52,3 +52,7 @@ body,main{background:#F5FAFF;color:#243B5A}
 .button-cta{background:#FFFFFF;color:#6FA8DC}.button-cta:hover{background:#F5FAFF}
 .cta-eyebrow{color:#F5FAFF}
 .footer{background:transparent}
+
+/* Keep the learning flow clear without arrow glyphs. */
+.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.step-arrow{display:none}
+@media(max-width:700px){.steps{display:flex;flex-direction:column;align-items:stretch}.step{flex:auto}.step-arrow{display:none}}

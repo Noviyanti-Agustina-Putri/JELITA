@@ -11,3 +11,41 @@
 @media(max-width:560px){.material-stream{gap:16px}.material-intro{font-size:12px}.organ-item{grid-template-columns:27px 1fr;gap:9px;padding:12px 0}.organ-index{width:25px;height:25px}.inline-animation{grid-template-columns:1fr;padding:15px}.inline-animation-visual{min-height:125px;grid-row:1}.inline-animation-copy{grid-row:2}.inline-animation-visual .breathing-figure{width:110px}.inline-option{font-size:9px;padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){.inline-animation-visual .breathing-figure{animation:none!important}}
 .lesson-card{scroll-margin-top:82px}
+
+.material-reading{max-width:820px;color:#536a82;font-size:12px;line-height:1.9}.material-reading p{margin:0 0 14px}.material-reading p:last-child{margin-bottom:0}.material-reading strong{color:#243b5a;font-weight:900}
+@media(max-width:560px){.material-reading{font-size:11px;line-height:1.85}.material-reading p{margin-bottom:12px}}
+
+/* Halaman rangkuman sebelum kuis */
+.summary-card{overflow:hidden;border:1px solid #e3effa;border-radius:13px;background:#fff}
+.summary-banner{position:relative;padding:16px 19px;border-bottom:1px solid #e3effa;background:#eaf4fc}
+.summary-banner::before{position:absolute;inset:0 auto 0 0;width:4px;background:#6fa8dc;content:""}
+.summary-banner .section-eyebrow{display:inline-block;padding:4px 7px;border-radius:6px;background:#fce4ec;color:#9b6476}
+.summary-banner h3{margin:4px 0 0;color:#243b5a;font-size:16px;font-weight:900}
+.summary-points{display:grid;gap:13px;margin:0;padding:19px 22px 21px 43px;color:#536a82;font-size:11px;line-height:1.7}
+.summary-points li::marker{color:#6fa8dc}
+.summary-points li:nth-child(2)::marker{color:#8dd3c7}
+.summary-points li:nth-child(3)::marker{color:#f9d77e}
+.summary-points li:nth-child(4)::marker{color:#f4a6b8}
+.summary-points strong{color:#243b5a;font-weight:900}
+@media(max-width:560px){.summary-banner{padding:14px 15px}.summary-points{gap:11px;padding:16px 15px 18px 34px;font-size:10px}}
+
+/* Feedback setelah kuis selesai */
+.quiz-completion-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(36,59,90,.42);animation:completion-fade-in .18s ease-out}
+.quiz-completion-dialog{width:min(100%,430px);padding:28px 30px 24px;border:1px solid #e3effa;border-radius:16px;background:#fff;box-shadow:0 18px 55px rgba(36,59,90,.18);text-align:center;animation:completion-rise-in .22s ease-out}
+.completion-check{display:grid;width:68px;height:68px;margin:0 auto 17px;place-items:center;border:2px solid #dcefe9;border-radius:50%;background:#f4fbf9;color:#6fa8dc}
+.completion-check span{font-size:39px;font-weight:700;line-height:1}
+.quiz-completion-dialog h2{margin:0 0 20px;color:#243b5a;font-size:21px;font-weight:900}
+.completion-score{padding:15px 17px 13px;border:1px solid #e3effa;border-radius:12px;background:#fff}
+.completion-score>p{margin:0 0 8px;color:#536a82;font-size:13px}
+.completion-score>p:first-child{margin-bottom:12px;color:#243b5a;font-weight:800}
+.completion-score>p:first-child strong{color:#6fa8dc;font-size:23px}
+.completion-score>p strong{color:#243b5a;font-weight:900}
+.completion-message{margin-top:14px;padding:13px 12px;border-radius:9px;color:#435f76;font-size:12px;line-height:1.55}
+.completion-message.is-success{background:#edf8f5}
+.completion-message.is-encouragement{background:#fce4ec}
+.completion-continue{min-height:40px;margin-top:19px;padding:0 22px;border:0;border-radius:9px;background:#6fa8dc;color:#fff;font-size:12px;font-weight:900;cursor:pointer}
+.completion-continue:hover{background:#568fc7}
+@keyframes completion-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes completion-rise-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.quiz-completion-dialog{padding:24px 19px 20px}.quiz-completion-dialog h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.quiz-completion-overlay,.quiz-completion-dialog{animation:none}}

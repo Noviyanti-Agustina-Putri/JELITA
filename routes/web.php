@@ -7,10 +7,10 @@ Route::get('/', function () {
 });
 
 Route::get('/belajar/{subtopik?}/{aktivitas?}', function ($subtopik = '1', $aktivitas = 'materi') {
-    $allowedActivities = ['materi', 'eksplorasi', 'mini-game', 'evaluasi'];
+    $allowedActivities = ['materi', 'eksplorasi', 'rangkuman', 'kuis', 'evaluasi'];
 
     return view('belajar', [
         'subtopik' => 1,
-        'aktivitas' => in_array($aktivitas, $allowedActivities, true) ? $aktivitas : 'materi',
+        'aktivitas' => !in_array($aktivitas, $allowedActivities, true) ? 'materi' : ($aktivitas === 'evaluasi' ? 'kuis' : $aktivitas),
     ]);
-})->where(['subtopik' => '[1-5]', 'aktivitas' => 'materi|eksplorasi|mini-game|evaluasi'])->name('belajar');
+})->where(['subtopik' => '[1-5]', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar');

@@ -28,15 +28,15 @@
 
             <nav class="course-nav" aria-label="Daftar subtopik">
                 <p class="nav-label">MATERI PEMBELAJARAN</p>
-                <div class="topic-heading"><span class="topic-icon" aria-hidden="true">A</span><span><small>TOPIK A</small><strong>Sistem Pernapasan</strong></span><span class="chevron" aria-hidden="true">⌄</span></div>
+                <div class="topic-heading"><span class="topic-icon" aria-hidden="true">A</span><span><small>TOPIK A</small><strong>Sistem Pernapasan</strong></span></div>
                 <div class="subtopic-list">
                     <div class="subtopic-group active" data-subtopic="1">
                         <button class="subtopic-button" type="button" aria-current="page"><span class="subtopic-number">1</span><span class="subtopic-name"><small>SUBTOPIK 1</small><strong>Mengenal Organ Pernapasan</strong></span><span class="current-marker" aria-label="Sedang dipelajari">●</span></button>
                         <div class="activity-list" aria-label="Aktivitas Subtopik 1">
                             <button class="activity-link active" type="button" data-activity="materi"><span class="activity-icon" aria-hidden="true">▤</span>Materi</button>
                             <button class="activity-link" type="button" data-activity="eksplorasi"><span class="activity-icon" aria-hidden="true">⌕</span>Eksplorasi</button>
-                            <button class="activity-link" type="button" data-activity="mini-game"><span class="activity-icon" aria-hidden="true">✳</span>Mini Game</button>
-                            <button class="activity-link" type="button" data-activity="evaluasi"><span class="activity-icon" aria-hidden="true">✓</span>Evaluasi</button>
+                            <button class="activity-link" type="button" data-activity="rangkuman"><span class="activity-icon" aria-hidden="true">▤</span>Rangkuman</button>
+                            <button class="activity-link" type="button" data-activity="kuis"><span class="activity-icon" aria-hidden="true">✓</span>Kuis</button>
                         </div>
                     </div>
                     <button class="locked-subtopic" type="button" disabled><span class="subtopic-number">2</span><span class="subtopic-name"><small>SUBTOPIK 2</small><strong>Bagaimana Proses Kita Bernapas?</strong></span><span class="lock-icon" aria-label="Terkunci">🔒</span></button>
@@ -66,16 +66,12 @@
                 </section>
 
                 <section class="activity-progress" aria-label="Progres aktivitas subtopik">
-                    <div class="activity-step active" data-step="materi"><span>1</span><strong>Materi</strong></div><div class="step-connector"></div>
-                    <div class="activity-step" data-step="eksplorasi"><span>2</span><strong>Eksplorasi</strong></div><div class="step-connector"></div>
-                    <div class="activity-step" data-step="mini-game"><span>3</span><strong>Mini Game</strong></div><div class="step-connector"></div>
-                    <div class="activity-step" data-step="evaluasi"><span>4</span><strong>Evaluasi</strong></div>
-                </section>
+                    <div class="activity-step active" data-step="materi"><span>1</span><strong>Materi</strong></div><div class="step-connector"></div><div class="activity-step" data-step="eksplorasi"><span>2</span><strong>Eksplorasi</strong></div><div class="step-connector"></div><div class="activity-step" data-step="rangkuman"><span>3</span><strong>Rangkuman</strong></div><div class="step-connector"></div><div class="activity-step" data-step="kuis"><span>4</span><strong>Kuis</strong></div></section>
 
                 <section class="lesson-card" aria-live="polite">
                     <div class="lesson-card-top"><div><span class="section-eyebrow" id="contentEyebrow">MATERI PEMBELAJARAN</span><h2 id="contentTitle">Organ Pernapasan Manusia</h2></div><span class="page-count" id="pageCount">1 dari 6</span></div>
                     <div class="lesson-content" id="lessonContent"></div>
-                    <div class="lesson-navigation"><button class="button button-previous" id="previousButton" type="button" disabled><span aria-hidden="true">←</span> Sebelumnya</button><span class="navigation-hint" id="navigationHint">Lanjutkan membaca untuk membuka aktivitas berikutnya.</span><button class="button button-next" id="nextButton" type="button">Selanjutnya <span aria-hidden="true">→</span></button></div>
+                    <div class="lesson-navigation"><button class="button button-previous" id="previousButton" type="button" disabled>Sebelumnya</button><span class="navigation-hint" id="navigationHint">Lanjutkan membaca untuk membuka aktivitas berikutnya.</span><button class="button button-next" id="nextButton" type="button">Selanjutnya</button></div>
                 </section>
                 <footer class="lesson-footer"><span>JELITA <i>·</i> Media Belajar IPAS Kelas V</span><span>TOPIK A <i>·</i> SISTEM PERNAPASAN</span></footer>
             </div>
