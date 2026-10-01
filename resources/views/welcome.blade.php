@@ -18,7 +18,7 @@
                 <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 5.5c-2.4 0-4.3 1.9-4.3 4.3v7.8h-7a4.2 4.2 0 0 0 0 8.4h7v4.3a4.3 4.3 0 0 0 8.6 0V26h6.2a4.2 4.2 0 0 0 0-8.4h-6.2V9.8A4.3 4.3 0 0 0 20 5.5Z" fill="currentColor"/><circle cx="9" cy="10" r="2" fill="#f4b942"/><circle cx="31" cy="8" r="1.7" fill="#f4b942"/></svg></span>
                 <span class="brand-copy"><strong>JELITA</strong><small>Jelajahi Tubuh Kita</small></span>
             </a>
-            <div class="nav-actions"><a class="nav-login" href="{{ route('belajar') }}">Masuk Siswa</a><a class="nav-teacher" href="#guru">Guru</a></div>
+            <div class="nav-actions"><a class="nav-login" href="{{ route('belajar') }}">Masuk Siswa</a><a class="nav-teacher" href="{{ route('dashboard.guru') }}">Dashboard Guru</a></div>
         </nav>
     </header>
 
