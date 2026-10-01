@@ -10,6 +10,10 @@ Route::get('/dashboard/guru', function () {
     return view('dashboard-guru');
 })->name('dashboard.guru');
 
+Route::get('/dashboard/siswa', function () {
+    return view('dashboard-siswa');
+})->name('dashboard.siswa');
+
 Route::get('/belajar/{subtopik?}/{aktivitas?}', function ($subtopik = '1', $aktivitas = 'materi') {
     $allowedActivities = ['materi', 'eksplorasi', 'rangkuman', 'kuis', 'evaluasi'];
 
