@@ -13,7 +13,7 @@
 </head>
 <body>
     <header class="materi-header">
-        <a class="brand" href="{{ route('home') }}" aria-label="JELITA beranda"><span class="brand-mark">✦</span><span>JELITA<small>Jelajahi Tubuh Kita</small></span></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="JELITA beranda"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
         <nav aria-label="Navigasi utama"><a href="{{ route('home') }}">Beranda</a><a class="active" href="{{ route('materi.index') }}">Materi</a></nav>
         <a class="header-cta" href="{{ route('belajar') }}">Mulai belajar</a>
     </header>

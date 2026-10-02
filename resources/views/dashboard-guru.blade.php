@@ -14,8 +14,8 @@
 <body>
 <div class="dashboard-shell">
     <aside class="sidebar">
-        <a class="brand" href="{{ url('/') }}"><span class="brand-mark">✦</span><span><strong>JELITA</strong><small>Jelajahi Tubuh Kita</small></span></a>
-        <div class="school-card"><span class="school-icon">⌂</span><span><strong>Ruang Guru</strong><small>SD Negeri Harapan</small></span></div>
+        <a class="brand" href="{{ url('/') }}" aria-label="JELITA — Jelajahi Tubuh Kita"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
+        <div class="school-card"><span class="school-icon">⌂</span><span><strong>Dashboard Guru</strong><small>SDN Berangas Timur 2</small></span></div>
         <nav aria-label="Navigasi utama">
             <p class="nav-label">MENU UTAMA</p>
             <a class="nav-item active" href="#dashboard"><span class="nav-icon">▦</span>Dashboard</a>
@@ -24,13 +24,14 @@
             <a class="nav-item" href="{{ route('dashboard.guru.bagian', 'kuis') }}"><span class="nav-icon">✎</span>Kuis & Evaluasi<span class="nav-count">3</span></a>
             <p class="nav-label nav-spaced">PREFERENSI</p>
             <a class="nav-item" href="{{ route('dashboard.guru.bagian', 'pengaturan') }}"><span class="nav-icon">⚙</span>Pengaturan</a>
+            <a class="nav-item" href="{{ url('/') }}"><span class="nav-icon">&#8592;</span>Kembali ke Beranda</a>
         </nav>
         <div class="sidebar-help"><span class="help-art">☁</span><strong>Media siap digunakan</strong><p>Materi JELITA tersedia untuk mendampingi kegiatan belajar.</p><a href="{{ route('belajar') }}">Buka media belajar </a></div>
         <div class="sidebar-user"><div class="avatar avatar-small">SA</div><span><strong>Siti Aminah, S.Pd.</strong><small>Guru kelas · 4A</small></span><span class="more">•••</span></div>
     </aside>
 
     <main class="main-content" id="dashboard">
-        <header class="topbar"><div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Dashboard</strong></div><div class="top-actions"><button class="icon-button" aria-label="Notifikasi">♧<i></i></button><div class="top-divider"></div><div class="top-user"><div class="avatar avatar-top">SA</div><span><strong>Siti Aminah</strong><small>Guru</small></span></div></div></header>
+        <header class="topbar"><div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Dashboard</strong></div><a class="back-home" href="{{ url('/') }}">&#8592; Beranda</a><div class="top-actions"><button class="icon-button" aria-label="Notifikasi">♧<i></i></button><div class="top-divider"></div><div class="top-user"><div class="avatar avatar-top">SA</div><span><strong>Siti Aminah</strong><small>Guru</small></span></div></div></header>
         <div class="content-wrap">
             <section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>MEDIA PEMBELAJARAN JELITA</div><h1>Selamat datang, Guru! <span>☀</span></h1><p>Media pembelajaran siap digunakan untuk mendampingi kegiatan belajar di kelas.</p></div><a class="primary-button" href="{{ route('belajar') }}"><span>▶</span> Buka media belajar</a></section>
 

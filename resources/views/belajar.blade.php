@@ -15,10 +15,7 @@
     <div class="learning-app">
         <div class="drawer-scrim" id="drawerScrim"></div>
         <aside class="sidebar" id="learningSidebar" aria-label="Navigasi pembelajaran">
-            <a class="brand" href="{{ url('/') }}" aria-label="JELITA, kembali ke halaman utama">
-                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 5.5c-2.4 0-4.3 1.9-4.3 4.3v7.8h-7a4.2 4.2 0 0 0 0 8.4h7v4.3a4.3 4.3 0 0 0 8.6 0V26h6.2a4.2 4.2 0 0 0 0-8.4h-6.2V9.8A4.3 4.3 0 0 0 20 5.5Z" fill="currentColor"/></svg></span>
-                <span class="brand-copy"><strong>JELITA</strong><small>Jelajahi Tubuh Kita</small></span>
-            </a>
+            <a class="brand" href="{{ url('/') }}" aria-label="JELITA — Jelajahi Tubuh Kita"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
 
             <section class="progress-box" aria-label="Progres belajar">
                 <div class="progress-heading"><span>Progres Belajar</span><strong id="progressPercent">20%</strong></div>

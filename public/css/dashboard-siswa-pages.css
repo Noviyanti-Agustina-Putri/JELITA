@@ -1,3 +1,6 @@
 .grade-summary strong.material-summary{font-size:13px}
 .status.status-soon{background:#fff7e5;color:#bd9946}
 @media(max-width:600px){.grade-summary strong.material-summary{font-size:12px}}
+
+:root{--blue:#6FA8DC;--blue-dark:#6FA8DC;--blue-pale:#F5FAFF;--page:#F5FAFF;--pink:#F4A6B8;--blush:#FCE4EC;--teal:#8DD3C7;--yellow:#F9D77E}
+body{background-color:#F5FAFF}
