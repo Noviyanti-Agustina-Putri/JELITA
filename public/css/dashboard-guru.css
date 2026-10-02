@@ -9,3 +9,5 @@
 body{background-color:#F5FAFF}
 
 .back-home{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:16px;color:#6FA8DC;font-size:11px;font-weight:900;white-space:nowrap}.topbar .top-actions{margin-left:0}@media(max-width:700px){.back-home{margin-left:auto;margin-right:10px;font-size:10px}}
+
+body,.main-content{background:#fff!important}
