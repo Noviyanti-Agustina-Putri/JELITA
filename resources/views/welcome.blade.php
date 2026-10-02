@@ -16,7 +16,7 @@
 <body>
     <header class="container topbar">
         <a class="brand" href="/" aria-label="JELITA beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 5.5c-2.4 0-4.3 1.9-4.3 4.3v7.8h-7a4.2 4.2 0 0 0 0 8.4h7v4.3a4.3 4.3 0 0 0 8.6 0V26h6.2a4.2 4.2 0 0 0 0-8.4h-6.2V9.8A4.3 4.3 0 0 0 20 5.5Z" fill="currentColor"/><circle cx="9" cy="10" r="2" fill="#f4b942"/></svg></span>JELITA</a>
-        <nav class="navlinks" aria-label="Navigasi utama"><a class="active" href="#beranda">Beranda</a><a href="{{ route('belajar') }}">Materi</a><a href="#tentang">Perihal</a></nav>
+        <nav class="navlinks" aria-label="Navigasi utama"><a class="active" href="#beranda">Beranda</a><a href="{{ route('materi.index') }}">Materi</a><a href="#tentang">Perihal</a></nav>
         <div class="actions"><a class="btn" href="{{ route('belajar') }}">DAFTAR</a><a class="btn btn-fill" href="{{ route('dashboard.guru') }}">MASUK</a></div>
     </header>
     <main id="beranda" class="container hero">
@@ -29,7 +29,7 @@
         </section>
         <div class="hero-art" aria-hidden="true"></div>
     </main>
-    <footer class="footer"><strong>JELITA</strong><span>© {{ date('Y') }} · Media Pembelajaran IPAS Kelas 5</span></footer>
+    <footer class="footer"><strong>JELITA</strong><a href="{{ route('materi.index') }}">Materi</a><span>© {{ date('Y') }} · Media Pembelajaran IPAS Kelas 5</span></footer>
 </body>
 </html>
 
