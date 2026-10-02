@@ -1,0 +1,33 @@
+/* Ringkasan dashboard dibuat pendek; rincian dibuka lewat halaman bagian. */
+.dashboard-stats .stat-card{min-height:122px}
+.dashboard-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.dashboard-link-card{display:flex;align-items:center;gap:12px;min-height:78px;padding:15px;border:1px solid #e5eef6;border-radius:13px;background:#fff;box-shadow:0 5px 18px #527ba20a}
+.dashboard-link-icon{display:grid;width:36px;height:36px;flex:0 0 auto;place-items:center;border-radius:11px;font-size:16px}
+.dashboard-link-card>span:nth-child(2){display:grid;gap:4px;flex:1}
+.dashboard-link-card strong{font-size:11px;font-weight:900}
+.dashboard-link-card small{color:#98a6b4;font-size:9px}
+.dashboard-link-card>b{color:#6599c8;font-size:15px}
+.section-welcome{margin-bottom:23px}
+.section-welcome .text-link{white-space:nowrap}
+.section-card-list{display:grid;gap:13px;max-width:950px}
+.detail-card,.resource-card{display:flex;align-items:center;gap:15px;padding:20px}
+.detail-card-main{flex:1;min-width:0}
+.detail-card h2,.resource-card h2{margin:0;color:#304964;font-size:14px;font-weight:900}
+.detail-card p,.resource-card p{margin:5px 0;color:#91a0b0;font-size:10px}
+.detail-card p span{margin:0 4px;color:#c1cad2}
+.detail-progress{display:flex;align-items:center;gap:10px;max-width:390px;margin-top:13px}
+.detail-progress .progress-track{flex:1}
+.detail-progress strong{color:#617b95;font-size:9px;white-space:nowrap}
+.resource-card>div{flex:1}
+.detail-list{max-width:950px;padding:22px}
+.detail-list>.panel-heading{margin-bottom:13px}
+.detail-list .activity-row,.detail-list .todo-item{padding:15px 0}
+.detail-list .activity-copy p{font-size:10px}
+.detail-list .activity-copy small,.detail-list .todo-item strong,.detail-list .todo-item small{font-size:9px}
+.detail-list .todo-item .text-link{white-space:nowrap}
+.detail-action{display:inline-flex;width:max-content;margin-top:16px}
+.empty-state{display:grid;justify-items:start;gap:8px;padding:20px 0;color:#8797aa}
+.empty-state strong{color:#304964;font-size:12px}
+.empty-state p{margin:0;font-size:10px}
+.breadcrumb a{color:#8292a6}
+@media(max-width:700px){.dashboard-links{grid-template-columns:1fr;gap:9px;margin-top:12px}.dashboard-link-card{min-height:68px;padding:12px}.section-welcome{flex-direction:column}.section-welcome .text-link{font-size:9px}.detail-card,.resource-card{align-items:flex-start;flex-wrap:wrap;padding:15px}.detail-card-main{min-width:calc(100% - 55px)}.detail-card>.text-link{margin-left:50px}.resource-card .primary-button{margin-left:50px}.detail-list{padding:15px}.detail-list .todo-item{align-items:flex-start;flex-wrap:wrap}.detail-list .todo-item>.text-link{margin-left:38px}}
