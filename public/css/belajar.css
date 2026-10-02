@@ -51,3 +51,5 @@
 @media(prefers-reduced-motion:reduce){.quiz-completion-overlay,.quiz-completion-dialog{animation:none}}
 
 .quiz-option.wrong,.quiz-option.wrong:hover{border-color:#e57373;background:#fff1f1;color:#b84242}
+.quiz-option.correct,.quiz-option.correct:hover{border-color:#62b79b;background:#eaf8f2;color:#267b5c}
+.quiz-option:disabled{cursor:default;opacity:1}

@@ -87,12 +87,17 @@
         const item = questions[state.evalIndex];
         title.textContent = 'Periksa Pemahamanmu';
         pageCount.textContent = `${state.evalIndex + 1} dari ${questions.length}`;
-        content.innerHTML = `<div class="quiz-layout"><p class="activity-description">Pilih jawaban yang paling tepat.</p><h3 class="quiz-question">${item.question}</h3><div class="quiz-options" role="group" aria-label="Pilihan jawaban kuis">${item.options.map((answer) => `<button class="quiz-option ${state.evalChoice === answer ? 'selected' : ''} ${state.evalChecked && answer === item.correct ? 'correct' : ''} ${state.evalChecked && state.evalChoice === answer && answer !== item.correct ? 'wrong' : ''}" type="button" data-eval-answer="${answer}">${answer}</button>`).join('')}</div><div class="quiz-feedback" id="evalFeedback" aria-live="polite">${state.evalChecked ? (state.evalChoice === item.correct ? 'Benar! Bagus sekali.' : `Jawaban yang tepat adalah ${item.correct}.`): 'Pilih jawaban sebelum melanjutkan.'}</div><button class="breath-toggle" id="checkEval" type="button" ${state.evalChoice ? '' : 'disabled'}>${state.evalChecked ? 'Jawaban diperiksa' : 'Periksa Jawaban'}</button></div>`;
-        navigationHint.textContent = state.evalChecked ? 'Lanjut ke pertanyaan berikutnya.' : 'Jawab pertanyaan ini untuk melanjutkan.';
+        content.innerHTML = `<div class="quiz-layout"><p class="activity-description">Pilih jawaban yang paling tepat.</p><h3 class="quiz-question">${item.question}</h3><div class="quiz-options" role="group" aria-label="Pilihan jawaban kuis">${item.options.map((answer) => `<button class="quiz-option ${state.evalChecked && answer === item.correct ? 'correct' : ''} ${state.evalChecked && state.evalChoice === answer && answer !== item.correct ? 'wrong' : ''}" type="button" data-eval-answer="${answer}" ${state.evalChecked ? 'disabled' : ''}>${answer}</button>`).join('')}</div><div class="quiz-feedback" id="evalFeedback" aria-live="polite">${state.evalChecked ? (state.evalChoice === item.correct ? 'Benar! Bagus sekali.' : `Jawaban yang tepat adalah ${item.correct}.`): 'Pilih jawaban untuk melihat hasilnya.'}</div></div>`;
+        navigationHint.textContent = state.evalChecked ? 'Lanjut ke pertanyaan berikutnya.' : 'Pilih jawaban untuk melanjutkan.';
         nextButton.disabled = !state.evalChecked;
         nextButton.innerHTML = state.evalIndex === questions.length - 1 ? 'Selesaikan Kuis' : 'Selanjutnya';
-        content.querySelectorAll('[data-eval-answer]').forEach((option) => option.addEventListener('click', () => { if (!state.evalChecked) { state.evalChoice = option.dataset.evalAnswer; render(); } }));
-        document.getElementById('checkEval').addEventListener('click', () => { if (state.evalChoice && !state.evalChecked) { state.evalChecked = true; if (state.evalChoice === item.correct) state.evalScore += 1; render(); } });
+        content.querySelectorAll('[data-eval-answer]').forEach((option) => option.addEventListener('click', () => {
+            if (state.evalChecked) return;
+            state.evalChoice = option.dataset.evalAnswer;
+            state.evalChecked = true;
+            if (state.evalChoice === item.correct) state.evalScore += 1;
+            render();
+        }));
     }
 
     function render() {
