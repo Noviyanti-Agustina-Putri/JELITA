@@ -10,10 +10,6 @@ Route::get('/materi', function () {
     return view('materi');
 })->name('materi.index');
 
-Route::get('/materi', function () {
-    return view('materi');
-})->name('materi.index');
-
 Route::get('/dashboard/guru', function () {
     return view('dashboard-guru');
 })->name('dashboard.guru');
