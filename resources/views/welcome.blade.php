@@ -27,12 +27,10 @@
             <div class="hero-actions"><a class="start" href="{{ route('belajar') }}">MULAI BELAJAR</a><a class="learn-link" href="{{ route('belajar') }}">Jelajahi materi</a></div>
             <div class="quick-facts" aria-label="Ringkasan materi"><div class="fact"><span class="fact-icon" aria-hidden="true">◉</span><span><strong>5 Subtopik</strong><small>Siap dijelajahi</small></span></div><div class="fact"><span class="fact-icon" aria-hidden="true">✦</span><span><strong>Belajar aktif</strong><small>Materi dan aktivitas</small></span></div></div>
         </section>
-        <div class="hero-art"><div class="orbit" aria-hidden="true"></div><span class="spark spark-a" aria-hidden="true">✦</span><span class="spark spark-b" aria-hidden="true">✧</span><div class="art-tag tag-top"><b>✦</b><span>Belajar sambil menjelajah</span></div>
-            <svg class="illustration" viewBox="0 0 520 430" role="img" aria-label="Ilustrasi sistem pernapasan manusia"><ellipse cx="260" cy="389" rx="171" ry="13" fill="#e9eef2"/><path d="M245 117c0-22 7-38 15-38s15 16 15 38v72" fill="none" stroke="#6fa8dc" stroke-width="17" stroke-linecap="round"/><path d="M260 172c-34 8-53 28-65 55m65-55c34 8 53 28 65 55" fill="none" stroke="#477ab5" stroke-width="12" stroke-linecap="round"/><path d="M252 186c-40-28-83 3-90 58-7 55 17 91 54 81 28-8 43-41 44-76Zm16 0c40-28 83 3 90 58 7 55-17 91-54 81-28-8-43-41-44-76Z" fill="#fff" stroke="#6fa8dc" stroke-width="9" stroke-linejoin="round"/><path d="M178 253c18-18 42-20 59-6m105 6c-18-18-42-20-59-6" fill="none" stroke="#54b7aa" stroke-width="5" stroke-linecap="round"/><circle cx="195" cy="240" r="8" fill="#e78770"/><circle cx="326" cy="260" r="9" fill="#f5c75f"/><path d="M130 151h55m-55 18h39m178 22h43m-43 18h28" stroke="#c5dfd2" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="287" r="8" fill="#f5c75f"/><path d="m380 105 6 13 14 2-10 9 3 14-13-7-12 7 2-14-10-9 14-2Z" fill="#e78770"/></svg>
-            <div class="art-tag tag-bottom"><b>♥</b><span>Jaga tubuh tetap sehat</span></div>
-        </div>
+        <div class="hero-art" aria-hidden="true"></div>
     </main>
     <footer class="footer"><strong>JELITA</strong><span>© {{ date('Y') }} · Media Pembelajaran IPAS Kelas 5</span></footer>
 </body>
 </html>
+
 
