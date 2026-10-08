@@ -22,7 +22,14 @@
         evalChoice: null,
         evalChecked: false,
         finished: false,
+        explorationIndex: 0,
     };
+    const explorationParts = [
+        { name: 'Trakea', position: '0 0.83 0.19', normal: '0 0 1' },
+        { name: 'Paru-paru kanan', position: '-0.27 0.37 0.16', normal: '0 0 1' },
+        { name: 'Paru-paru kiri', position: '0.27 0.37 0.16', normal: '0 0 1' },
+        { name: 'Lobus paru-paru', position: '-0.34 0.55 0.16', normal: '0 0 1' },
+    ];
 
     let breathingTimer = null;
 
@@ -69,13 +76,54 @@
     }
 
     function renderExplore() {
-        title.textContent = 'Ayo, Jelajahi Cara Bernapas!';
+        title.textContent = 'Kenali Bagian Paru-Paru';
         eyebrow.textContent = 'ANIMASI / EKSPLORASI';
         pageCount.textContent = '2 dari 4';
-        content.innerHTML = `<div class="explore-layout"><div class="explore-panel"><svg class="breathing-figure ${state.breathingIn ? 'inhaling' : ''}" viewBox="0 0 180 200" role="img" aria-label="Ilustrasi paru-paru saat ${state.breathingIn ? 'menarik' : 'membuang'} napas"><path d="M90 20v55m0-31-25 27m25-27 25 27" fill="none" stroke="#6FA8DC" stroke-width="9" stroke-linecap="round"/><path d="M82 69C53 45 28 70 29 119c1 39 22 57 43 43 17-11 20-37 22-61m4-32c29-24 54 1 53 50-1 39-22 57-43 43-17-11-20-37-22-61" fill="#fff" stroke="#6FA8DC" stroke-width="6" stroke-linejoin="round"/><path d="M41 156q49 18 98 0" fill="none" stroke="#243B5A" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="18" r="7" fill="#F9D77E"/></svg></div><div class="breathing-copy"><h3>${state.breathingIn ? 'Tarik napas…' : 'Buang napas…'}</h3><p>${state.breathingIn ? 'Rongga dada membesar dan paru-paru mengembang saat udara masuk.' : 'Udara bergerak keluar dan paru-paru kembali mengecil secara perlahan.'}</p><p class="activity-description">Amati perubahan ilustrasi paru-paru, lalu tekan tombol untuk mencoba gerakan berikutnya.</p><button class="breath-toggle" id="breathToggle" type="button">${state.breathingIn ? 'Coba buang napas' : 'Coba tarik napas'}</button></div></div>`;
+        const hotspotMarkup = explorationParts.map((part, index) => `<button class="anatomy-hotspot ${index === state.explorationIndex ? 'is-active' : 'is-inactive'}" id="anatomyHotspot${index}" slot="hotspot-${index}" data-position="${part.position}" data-normal="${part.normal}" aria-label="${part.name}"><span class="anatomy-callout-label">${part.name}</span><span class="anatomy-callout-stem" aria-hidden="true"></span><span class="anatomy-callout-arrow" aria-hidden="true"></span><span class="anatomy-highlight" aria-hidden="true"></span></button>`).join('');
+        content.innerHTML = `<div class="exploration-discovery"><div class="exploration-model-column"><p class="exploration-subtitle">Amati petunjuk pada model untuk mengenali bagian-bagian paru-paru.</p><div class="lung-viewer-shell exploration-viewer-shell"><model-viewer id="explorationModel" src="${body.dataset.modelUrl}" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D paru-paru dengan petunjuk anatomi">${hotspotMarkup}</model-viewer></div><div class="exploration-hints"><span>Geser model untuk melihat dari berbagai sisi.</span><span>Gunakan scroll atau pinch untuk memperbesar.</span></div><div class="exploration-camera-controls"><button class="exploration-camera-button" id="frontViewButton" type="button">Tampilan Depan</button><button class="exploration-camera-button" id="resetViewButton" type="button">Reset Tampilan</button></div></div><aside class="exploration-activity" id="explorationActivityPanel" aria-labelledby="explorationActivityTitle"></aside></div>`;
         navigationHint.textContent = 'Eksplorasi selesai? Baca rangkuman sebelum kuis.';
         nextButton.innerHTML = 'Selanjutnya: Rangkuman';
-        document.getElementById('breathToggle').addEventListener('click', () => { state.breathingIn = !state.breathingIn; render(); });
+        document.getElementById('frontViewButton').addEventListener('click', () => {
+            const model = document.getElementById('explorationModel');
+            model.cameraOrbit = '0deg 75deg auto';
+            model.cameraTarget = 'auto';
+            model.jumpCameraToGoal();
+        });
+        document.getElementById('resetViewButton').addEventListener('click', () => {
+            const model = document.getElementById('explorationModel');
+            model.cameraOrbit = '0deg 75deg auto';
+            model.cameraTarget = 'auto';
+            model.fieldOfView = 'auto';
+            model.jumpCameraToGoal();
+        });
+        updateExplorationStep();
+    }
+
+    function updateExplorationStep() {
+        const parts = explorationParts;
+        const panel = document.getElementById('explorationActivityPanel');
+        const completed = state.explorationIndex >= parts.length;
+        if (completed) {
+            document.querySelectorAll('.anatomy-hotspot').forEach((hotspot) => hotspot.classList.replace('is-active', 'is-inactive'));
+            panel.innerHTML = `<h3 id="explorationActivityTitle">Hebat!</h3><p class="exploration-complete-copy">Kamu sudah mengenal bagian-bagian utama paru-paru.</p><button class="breath-toggle exploration-confirm" id="exploreAgainButton" type="button">Jelajahi Lagi</button><div class="exploration-progress-dots" aria-label="${parts.length} dari ${parts.length} bagian dipelajari">${parts.map(() => '<span class="is-complete"></span>').join('')}</div>`;
+            document.getElementById('exploreAgainButton').addEventListener('click', () => {
+                state.explorationIndex = 0;
+                const model = document.getElementById('explorationModel');
+                model.cameraOrbit = '0deg 75deg auto';
+                model.cameraTarget = 'auto';
+                model.fieldOfView = 'auto';
+                model.jumpCameraToGoal();
+                updateExplorationStep();
+            });
+            return;
+        }
+        const part = parts[state.explorationIndex];
+        document.querySelectorAll('.anatomy-hotspot').forEach((hotspot, index) => {
+            hotspot.classList.toggle('is-active', index === state.explorationIndex);
+            hotspot.classList.toggle('is-inactive', index !== state.explorationIndex);
+        });
+        panel.innerHTML = `<h3 id="explorationActivityTitle">Kenali Bagian Paru-Paru</h3><p class="exploration-step-count">Bagian ${state.explorationIndex + 1} dari ${parts.length}</p><strong class="exploration-part-name">${part.name}</strong><p class="exploration-prompt">Perhatikan panah pada model untuk mengetahui letaknya.</p><button class="breath-toggle exploration-confirm" id="explorationConfirm" type="button">Sudah Tahu</button><div class="exploration-progress-dots" aria-label="Bagian ${state.explorationIndex + 1} dari ${parts.length}">${parts.map((item, index) => `<span class="${index <= state.explorationIndex ? 'is-complete' : ''}"></span>`).join('')}</div>`;
+        document.getElementById('explorationConfirm').addEventListener('click', () => { state.explorationIndex += 1; updateExplorationStep(); });
     }
 
     function renderSummary() {

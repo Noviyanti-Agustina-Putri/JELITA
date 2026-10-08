@@ -60,7 +60,7 @@
             <div class="page-content">
                 <section class="lesson-heading">
                     <div class="heading-text"><span class="topic-pill"><span></span> SUBTOPIK 1</span><h1>Mengenal Organ Pernapasan</h1><p>Kenali organ-organ yang membantu tubuh kita bernapas.</p></div>
-                    <div class="heading-art" aria-hidden="true"><span class="art-cloud cloud-one"></span><span class="art-cloud cloud-two"></span><svg viewBox="0 0 100 100"><path d="M50 18v25m0-13-14 14m14-14 14 14" fill="none" stroke="#6FA8DC" stroke-width="5" stroke-linecap="round"/><path d="M48 40c-11-12-26-5-26 13 0 12 7 20 16 16 8-4 11-14 13-22m2-7c11-12 26-5 26 13 0 12-7 20-16 16-8-4-11-14-13-22" fill="#EAF4FC" stroke="#6FA8DC" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="17" r="4" fill="#F4A6B8"/></svg></div>
+                    <div class="heading-art"><span class="art-cloud cloud-one" aria-hidden="true"></span><span class="art-cloud cloud-two" aria-hidden="true"></span><img src="{{ asset('img/pernapasan.jpg') }}" alt="Sistem Pernapasan Manusia"></div>
                 </section>
 
                 <section class="activity-progress" aria-label="Progres aktivitas subtopik">
