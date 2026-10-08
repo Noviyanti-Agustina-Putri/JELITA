@@ -14,7 +14,7 @@
 <body>
 <div class="student-app">
     <aside class="sidebar">
-        <a class="brand" href="{{ url('/') }}"><span class="brand-mark">✦</span><span><strong>JELITA</strong><small>Jelajahi Tubuh Kita</small></span></a>
+        <a class="brand" href="{{ url('/') }}" aria-label="JELITA beranda"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
         <section class="student-card"><span class="welcome-label">Profil siswa</span><strong>Noviyanti Agustina Putri <span>🎉</span></strong><small>Siswa · Kelas V</small></section>
         <nav aria-label="Navigasi utama">
             <p class="nav-label">MENU UTAMA</p>
