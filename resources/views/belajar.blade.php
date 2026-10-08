@@ -9,9 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/belajar.css') }}">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/belajar.js') }}" defer></script>
 </head>
-<body data-base-url="{{ route('belajar') }}" data-initial-activity="{{ $aktivitas }}" data-initial-subtopic="{{ $subtopik }}">
+<body data-base-url="{{ route('belajar') }}" data-model-url="{{ asset('models/lungs_3d_model.glb') }}" data-initial-activity="{{ $aktivitas }}" data-initial-subtopic="{{ $subtopik }}">
     <div class="learning-app">
         <div class="drawer-scrim" id="drawerScrim"></div>
         <aside class="sidebar" id="learningSidebar" aria-label="Navigasi pembelajaran">

@@ -24,18 +24,47 @@
         finished: false,
     };
 
+    let breathingTimer = null;
+
+    function setBreathingPhase(phase) {
+        const viewer = document.getElementById('lungViewerStage');
+        const status = document.getElementById('breathingStatus');
+        if (!viewer || !status) return;
+        viewer.classList.toggle('is-inhaling', phase === 'inhaling');
+        viewer.classList.toggle('is-exhaling', phase === 'exhaling');
+        status.textContent = phase === 'inhaling' ? 'Menarik Napas' : phase === 'exhaling' ? 'Menghembuskan Napas' : 'Normal';
+    }
+
+    function stopAutomaticBreathing(reset = true) {
+        if (breathingTimer !== null) window.clearTimeout(breathingTimer);
+        breathingTimer = null;
+        const toggle = document.getElementById('automaticBreathingToggle');
+        if (toggle) toggle.textContent = '▶ Mulai Bernapas';
+        if (reset) setBreathingPhase('normal');
+    }
+
     function renderMaterial() {
         title.textContent = 'Organ Pernapasan Manusia';
         eyebrow.textContent = 'MATERI PEMBELAJARAN';
         pageCount.textContent = 'Gulir ke bawah';
-        content.innerHTML = `<div class="material-stream"><article class="material-reading"><p>Manusia bernapas dengan bantuan beberapa organ yang bekerja bersama. Udara masuk melalui <strong>hidung</strong>, tempat debu disaring oleh rambut halus dan lendir. Setelah itu, udara melewati <strong>faring</strong> di belakang hidung dan mulut.</p><p>Dari faring, udara bergerak melalui <strong>tenggorokan</strong> menuju dua cabang yang disebut <strong>bronkus</strong>. Bronkus membawa udara ke paru-paru kanan dan kiri. Di dalam paru-paru, salurannya bercabang menjadi bagian-bagian yang lebih kecil.</p><p>Di ujung saluran kecil itu terdapat <strong>alveolus</strong>, kantung udara tempat oksigen masuk ke darah dan karbon dioksida berpindah dari darah untuk dikeluarkan.</p><p>Di bawah paru-paru terdapat <strong>diafragma</strong>, otot yang membantu proses bernapas. Saat menarik napas, diafragma bergerak turun dan paru-paru mengembang. Saat membuang napas, diafragma bergerak naik dan paru-paru mengempis.</p></article><section class="inline-animation" aria-labelledby="animationHeading"><div class="inline-animation-copy"><span class="section-eyebrow">ANIMASI SEDERHANA</span><h3 id="animationHeading">Lihat paru-paru bergerak</h3><p id="breathCaption">Saat menarik napas, paru-paru mengembang. Saat membuang napas, paru-paru mengempis kembali.</p><button class="breath-toggle" id="inlineBreathToggle" type="button">Coba tarik napas</button></div><div class="inline-animation-visual"><svg class="breathing-figure ${state.breathingIn ? 'inhaling' : ''}" id="inlineLungs" viewBox="0 0 180 200" role="img" aria-label="Animasi sederhana paru-paru"><path d="M90 20v55m0-31-25 27m25-27 25 27" fill="none" stroke="#6FA8DC" stroke-width="9" stroke-linecap="round"/><path d="M82 69C53 45 28 70 29 119c1 39 22 57 43 43 17-11 20-37 22-61m4-32c29-24 54 1 53 50-1 39-22 57-43 43-17-11-20-37-22-61" fill="#fff" stroke="#6FA8DC" stroke-width="6" stroke-linejoin="round"/><path d="M41 156q49 18 98 0" fill="none" stroke="#243B5A" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="18" r="7" fill="#F9D77E"/></svg></div></section></div>`;
+        content.innerHTML = `<div class="material-stream"><article class="material-reading"><p>Manusia bernapas dengan bantuan beberapa organ yang bekerja bersama. Udara masuk melalui <strong>hidung</strong>, tempat debu disaring oleh rambut halus dan lendir. Setelah itu, udara melewati <strong>faring</strong> di belakang hidung dan mulut.</p><p>Dari faring, udara bergerak melalui <strong>tenggorokan</strong> menuju dua cabang yang disebut <strong>bronkus</strong>. Bronkus membawa udara ke paru-paru kanan dan kiri. Di dalam paru-paru, salurannya bercabang menjadi bagian-bagian yang lebih kecil.</p><p>Di ujung saluran kecil itu terdapat <strong>alveolus</strong>, kantung udara tempat oksigen masuk ke darah dan karbon dioksida berpindah dari darah untuk dikeluarkan.</p><p>Di bawah paru-paru terdapat <strong>diafragma</strong>, otot yang membantu proses bernapas. Saat menarik napas, diafragma bergerak turun dan paru-paru mengembang. Saat membuang napas, diafragma bergerak naik dan paru-paru mengempis.</p></article><section class="inline-animation interactive-lungs" aria-labelledby="animationHeading"><div class="interactive-lungs-copy"><span class="section-eyebrow">MODEL 3D INTERAKTIF</span><h3 id="animationHeading">Jelajahi Paru-Paru</h3><p>Putar paru-paru untuk melihat bentuknya dari berbagai sisi dan amati bagaimana paru-paru mengembang saat menarik napas.</p></div><div class="lung-viewer-shell"><div class="lung-viewer-stage" id="lungViewerStage"><model-viewer src="${body.dataset.modelUrl}" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D interaktif paru-paru"></model-viewer></div><span class="viewer-hint" aria-hidden="true">↻ Dapat diputar 360°</span></div><div class="breathing-controls"><div class="breathing-status" aria-live="polite"><span>Status Pernapasan</span><strong id="breathingStatus">Normal</strong></div><div class="breathing-buttons"><button class="breath-toggle" id="inhaleButton" type="button">Tarik Napas</button><button class="breath-toggle breath-secondary" id="exhaleButton" type="button">Hembuskan Napas</button><button class="breath-toggle breath-automatic" id="automaticBreathingToggle" type="button">▶ Mulai Bernapas</button></div></div></section></div>`;
         navigationHint.textContent = 'Selesai membaca materi dan mencoba animasinya? Lanjutkan ke eksplorasi.';
         nextButton.innerHTML = 'Selanjutnya: Eksplorasi';
-        document.getElementById('inlineBreathToggle').addEventListener('click', () => {
-            state.breathingIn = !state.breathingIn;
-            document.getElementById('inlineLungs').classList.toggle('inhaling', state.breathingIn);
-            document.getElementById('breathCaption').textContent = state.breathingIn ? 'Tarik napas: paru-paru mengembang dan rongga dada membesar.' : 'Buang napas: paru-paru mengempis kembali secara perlahan.';
-            document.getElementById('inlineBreathToggle').textContent = state.breathingIn ? 'Coba buang napas' : 'Coba tarik napas';
+        document.getElementById('inhaleButton').addEventListener('click', () => { stopAutomaticBreathing(false); setBreathingPhase('inhaling'); });
+        document.getElementById('exhaleButton').addEventListener('click', () => { stopAutomaticBreathing(false); setBreathingPhase('exhaling'); });
+        document.getElementById('automaticBreathingToggle').addEventListener('click', (event) => {
+            if (breathingTimer !== null) { stopAutomaticBreathing(); return; }
+            const toggle = event.currentTarget;
+            toggle.textContent = '■ Berhenti Bernapas';
+            const cycle = () => {
+                if (!document.getElementById('lungViewerStage')) { stopAutomaticBreathing(false); return; }
+                setBreathingPhase('inhaling');
+                breathingTimer = window.setTimeout(() => {
+                    setBreathingPhase('exhaling');
+                    breathingTimer = window.setTimeout(cycle, 3000);
+                }, 3000);
+            };
+            cycle();
         });
     }
 
@@ -101,6 +130,7 @@
     }
 
     function render() {
+        if (state.stage !== 'materi' && breathingTimer !== null) stopAutomaticBreathing(false);
         document.querySelector('.quiz-completion-overlay')?.remove();
         const stageChanged = renderedStage !== null && renderedStage !== state.stage;
         breadcrumbActivity.textContent = stageNames[state.stage].toUpperCase();
