@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SiswaController;
+use App\Http\Controllers\BelajarController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -24,11 +25,6 @@ Route::delete('/dashboard/guru/kelas/siswa/{siswa}', [SiswaController::class, 'd
 
 Route::get('/dashboard/siswa', [SiswaController::class, 'dashboardSiswa'])->name('dashboard.siswa');
 
-Route::get('/belajar/{subtopik?}/{aktivitas?}', function ($subtopik = '1', $aktivitas = 'materi') {
-    $allowedActivities = ['materi', 'eksplorasi', 'rangkuman', 'kuis', 'evaluasi'];
-
-    return view('belajar', [
-        'subtopik' => 1,
-        'aktivitas' => !in_array($aktivitas, $allowedActivities, true) ? 'materi' : ($aktivitas === 'evaluasi' ? 'kuis' : $aktivitas),
-    ]);
-})->where(['subtopik' => '[1-5]', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar');
+Route::get('/belajar/{subtopik?}/{aktivitas?}', [BelajarController::class, 'show'])
+    ->where(['subtopik' => '[1-5]', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar');
+Route::post('/belajar/xp', [BelajarController::class, 'awardXp'])->name('belajar.xp');

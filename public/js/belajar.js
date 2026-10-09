@@ -24,6 +24,8 @@
         finished: false,
         explorationIndex: 0,
     };
+    let unlockedThrough = stages.indexOf(state.stage);
+    const earnedStages = new Set();
     const explorationParts = [
         { name: 'Trakea', position: '0 0.83 0.19', normal: '0 0 1' },
         { name: 'Paru-paru kanan', position: '-0.27 0.37 0.16', normal: '0 0 1' },
@@ -32,6 +34,39 @@
     ];
 
     let breathingTimer = null;
+
+    async function awardXp(activity) {
+        if (earnedStages.has(activity)) return;
+        earnedStages.add(activity);
+        try {
+            const response = await fetch(body.dataset.xpUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                },
+                body: JSON.stringify({ subtopik: body.dataset.initialSubtopic, aktivitas: activity }),
+            });
+            if (!response.ok) throw new Error('Gagal menyimpan XP.');
+            const result = await response.json();
+            document.getElementById('totalXp').textContent = `${Number(result.total_xp).toLocaleString('id-ID')} XP`;
+            if (result.awarded) showXpToast(result.message);
+        } catch (error) {
+            earnedStages.delete(activity);
+            showXpToast('XP belum tersimpan. Coba lagi setelah koneksi kembali.');
+        }
+    }
+
+    function showXpToast(message) {
+        document.querySelector('.xp-toast')?.remove();
+        const toast = document.createElement('div');
+        toast.className = 'xp-toast';
+        toast.setAttribute('role', 'status');
+        toast.textContent = message;
+        document.body.append(toast);
+        window.setTimeout(() => toast.remove(), 3200);
+    }
 
     function setBreathingPhase(phase) {
         const viewer = document.getElementById('lungViewerStage');
@@ -103,6 +138,7 @@
         const parts = explorationParts;
         const panel = document.getElementById('explorationActivityPanel');
         const completed = state.explorationIndex >= parts.length;
+        nextButton.disabled = !completed;
         if (completed) {
             document.querySelectorAll('.anatomy-hotspot').forEach((hotspot) => hotspot.classList.replace('is-active', 'is-inactive'));
             panel.innerHTML = `<h3 id="explorationActivityTitle">Hebat!</h3><p class="exploration-complete-copy">Kamu sudah mengenal bagian-bagian utama paru-paru.</p><button class="breath-toggle exploration-confirm" id="exploreAgainButton" type="button">Jelajahi Lagi</button><div class="exploration-progress-dots" aria-label="${parts.length} dari ${parts.length} bagian dipelajari">${parts.map(() => '<span class="is-complete"></span>').join('')}</div>`;
@@ -183,9 +219,18 @@
         const stageChanged = renderedStage !== null && renderedStage !== state.stage;
         breadcrumbActivity.textContent = stageNames[state.stage].toUpperCase();
         document.querySelectorAll('.activity-link').forEach((link) => link.classList.toggle('active', link.dataset.activity === state.stage));
+        document.querySelectorAll('.activity-link').forEach((link) => {
+            const locked = stages.indexOf(link.dataset.activity) > unlockedThrough;
+            link.disabled = locked;
+            link.setAttribute('aria-disabled', String(locked));
+        });
         document.querySelectorAll('.activity-step').forEach((step, index) => {
             step.classList.toggle('active', step.dataset.step === state.stage);
             step.classList.toggle('done', stages.indexOf(state.stage) > index || state.finished);
+            step.disabled = index > unlockedThrough;
+            step.setAttribute('aria-disabled', String(step.disabled));
+            if (step.dataset.step === state.stage) step.setAttribute('aria-current', 'step');
+            else step.removeAttribute('aria-current');
         });
         previousButton.disabled = state.stage === 'materi';
         nextButton.disabled = false;
@@ -205,17 +250,22 @@
 
     function goNext() {
         if (state.stage === 'materi') {
+            awardXp('materi');
             state.stage = 'eksplorasi';
         } else if (state.stage === 'eksplorasi') {
+            if (state.explorationIndex < explorationParts.length) return;
+            awardXp('eksplorasi');
             state.stage = 'rangkuman';
         } else if (state.stage === 'rangkuman') {
+            awardXp('rangkuman');
             state.stage = 'kuis'; state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false;
         }
         else if (state.stage === 'kuis') {
             if (state.finished) state.stage = 'materi';
             else if (state.evalIndex < questions.length - 1) { state.evalIndex += 1; state.evalChoice = null; state.evalChecked = false; }
-            else state.finished = true;
+            else { state.finished = true; awardXp('kuis'); }
         }
+        unlockedThrough = Math.max(unlockedThrough, stages.indexOf(state.stage));
         render();
     }
 
@@ -229,10 +279,22 @@
     previousButton.addEventListener('click', goPrevious);
     nextButton.addEventListener('click', goNext);
     document.querySelectorAll('.activity-link').forEach((link) => link.addEventListener('click', () => {
+        if (stages.indexOf(link.dataset.activity) > unlockedThrough) return;
         state.stage = link.dataset.activity;
         if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; }
         closeDrawer();
         render();
+    }));
+    document.querySelectorAll('.activity-step').forEach((step) => step.addEventListener('click', () => {
+        if (stages.indexOf(step.dataset.step) > unlockedThrough) return;
+        state.stage = step.dataset.step;
+        if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; }
+        render();
+    }));
+    document.querySelectorAll('[data-breadcrumb-home]').forEach((shortcut) => shortcut.addEventListener('click', () => {
+        state.stage = 'materi';
+        render();
+        document.querySelector('.lesson-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }));
 
     function closeDrawer() { sidebar.classList.remove('open'); scrim.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); }

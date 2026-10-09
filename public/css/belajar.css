@@ -76,3 +76,16 @@
 .anatomy-hotspot.is-inactive{opacity:0;pointer-events:none}.anatomy-hotspot.is-active{pointer-events:none}
 
 .brand-logo{display:block;width:100%;max-width:220px;height:76px;object-fit:contain;object-position:left center}
+.activity-step{padding:0;border:0;background:transparent;font:inherit;cursor:pointer}
+.activity-step:not(.active):hover{color:#568fc7}
+.activity-step:not(.active):hover span{border-color:#8bb7df;color:#568fc7}
+.activity-step:focus-visible{outline:3px solid #6fa8dc88;outline-offset:4px;border-radius:8px}
+.activity-step:disabled{cursor:not-allowed;opacity:.5}
+.activity-step:disabled span{background:#f4f7fa;color:#a3afba}
+.activity-link:disabled{cursor:not-allowed;opacity:.45}
+.breadcrumb-shortcut{padding:3px 0;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;letter-spacing:inherit;cursor:pointer}
+.breadcrumb-shortcut:hover{color:#568fc7;text-decoration:underline;text-underline-offset:3px}
+.breadcrumb-shortcut:focus-visible{outline:2px solid #6fa8dc88;outline-offset:3px;border-radius:3px}
+.xp-toast{position:fixed;right:22px;bottom:22px;z-index:60;padding:12px 16px;border:1px solid #d7ece5;border-radius:11px;background:#fff;color:#4c8d7f;box-shadow:0 8px 24px #243b5a1a;font-size:12px;font-weight:900}
+.button-next:disabled{box-shadow:none;opacity:.5}
+@media(max-width:560px){.xp-toast{right:12px;bottom:12px;left:12px;text-align:center}}

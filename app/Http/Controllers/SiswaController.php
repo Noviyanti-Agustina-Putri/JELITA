@@ -6,18 +6,24 @@ use App\Models\Kelas;
 use App\Models\Siswa;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class SiswaController extends Controller
 {
     public function dashboardSiswa(Request $request): View
     {
+        $siswa = Siswa::with('kelas')->where('nama', 'Dika')->firstOrFail();
+        session(['active_siswa_id' => $siswa->siswa_id]);
         $kelasList = Kelas::orderBy('nama_kelas')->get();
         $requestedKelasId = $request->query('kelas_id');
         $selectedKelas = $kelasList->firstWhere('kelas_id', (int) $requestedKelasId)
+            ?? $kelasList->firstWhere('kelas_id', $siswa->kelas_id)
             ?? $kelasList->first();
 
         return view('dashboard-siswa', [
+            'siswa' => $siswa,
+            'totalXp' => (int) (DB::table('xp_siswa')->where('siswa_id', $siswa->siswa_id)->value('total_xp') ?? 0),
             'kelasList' => $kelasList,
             'selectedKelas' => $selectedKelas,
             'leaderboard' => $selectedKelas ? $this->leaderboardFor($selectedKelas->kelas_id) : collect(),

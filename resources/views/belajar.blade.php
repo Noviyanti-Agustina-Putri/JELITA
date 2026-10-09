@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#F5FAFF">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Belajar Sistem Pernapasan — JELITA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +13,7 @@
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/belajar.js') }}" defer></script>
 </head>
-<body data-base-url="{{ route('belajar') }}" data-model-url="{{ asset('models/lungs_3d_model.glb') }}" data-initial-activity="{{ $aktivitas }}" data-initial-subtopic="{{ $subtopik }}">
+<body data-base-url="{{ route('belajar') }}" data-xp-url="{{ route('belajar.xp') }}" data-model-url="{{ asset('models/lungs_3d_model.glb') }}" data-initial-activity="{{ $aktivitas }}" data-initial-subtopic="{{ $subtopik }}">
     <div class="learning-app">
         <div class="drawer-scrim" id="drawerScrim"></div>
         <aside class="sidebar" id="learningSidebar" aria-label="Navigasi pembelajaran">
@@ -45,7 +46,7 @@
             </nav>
 
             <div class="sidebar-bottom">
-                <div class="xp-card"><span class="xp-icon" aria-hidden="true">⚡</span><span><small>Total XP</small><strong>120 XP</strong></span><span class="xp-spark" aria-hidden="true">✦</span></div>
+                <div class="xp-card"><span class="xp-icon" aria-hidden="true">⚡</span><span><small>Total XP</small><strong id="totalXp">{{ number_format($totalXp, 0, ',', '.') }} XP</strong></span><span class="xp-spark" aria-hidden="true">✦</span></div>
                 <a class="exit-link" href="{{ url('/') }}" aria-label="Keluar dari pembelajaran dan kembali ke beranda"><span aria-hidden="true">↩</span> Keluar</a>
             </div>
         </aside>
@@ -53,8 +54,8 @@
         <main class="main-area">
             <header class="topbar">
                 <button class="mobile-menu" id="menuToggle" type="button" aria-label="Buka navigasi pembelajaran" aria-controls="learningSidebar" aria-expanded="false"><span></span><span></span><span></span></button>
-                <div class="breadcrumb" aria-label="Lokasi saat ini"><span>TOPIK A</span><i>/</i><span>SUBTOPIK 1</span><i>/</i><strong id="breadcrumbActivity">MATERI</strong></div>
-                <div class="learner-chip"><span class="learner-avatar" aria-hidden="true">S</span><span><small>Body Explorer</small><strong>Siswa</strong></span></div>
+                <nav class="breadcrumb" aria-label="Lokasi saat ini"><button type="button" class="breadcrumb-shortcut" data-breadcrumb-home>TOPIK A</button><i>/</i><button type="button" class="breadcrumb-shortcut" data-breadcrumb-home>SUBTOPIK 1</button><i>/</i><strong id="breadcrumbActivity" aria-current="location">MATERI</strong></nav>
+                <div class="learner-chip"><span class="learner-avatar" aria-hidden="true">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($siswa->nama, 0, 1)) }}</span><span><small>Body Explorer</small><strong>{{ $siswa->nama }}</strong></span></div>
             </header>
 
             <div class="page-content">
@@ -64,7 +65,7 @@
                 </section>
 
                 <section class="activity-progress" aria-label="Progres aktivitas subtopik">
-                    <div class="activity-step active" data-step="materi"><span>1</span><strong>Materi</strong></div><div class="step-connector"></div><div class="activity-step" data-step="eksplorasi"><span>2</span><strong>Eksplorasi</strong></div><div class="step-connector"></div><div class="activity-step" data-step="rangkuman"><span>3</span><strong>Rangkuman</strong></div><div class="step-connector"></div><div class="activity-step" data-step="kuis"><span>4</span><strong>Kuis</strong></div></section>
+                    <button class="activity-step active" type="button" data-step="materi" aria-current="step"><span>1</span><strong>Materi</strong></button><div class="step-connector"></div><button class="activity-step" type="button" data-step="eksplorasi"><span>2</span><strong>Eksplorasi</strong></button><div class="step-connector"></div><button class="activity-step" type="button" data-step="rangkuman"><span>3</span><strong>Rangkuman</strong></button><div class="step-connector"></div><button class="activity-step" type="button" data-step="kuis"><span>4</span><strong>Kuis</strong></button></section>
 
                 <section class="lesson-card" aria-live="polite">
                     <div class="lesson-card-top"><div><span class="section-eyebrow" id="contentEyebrow">MATERI PEMBELAJARAN</span><h2 id="contentTitle">Organ Pernapasan Manusia</h2></div><span class="page-count" id="pageCount">1 dari 6</span></div>
