@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Kelas;
+use App\Models\Siswa;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class SiswaController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $sections = [
+            'kelas' => ['title' => 'Kelas Saya', 'description' => 'Kelola kelas dan data siswa.'],
+            'materi' => ['title' => 'Materi', 'description' => 'Pilih media pembelajaran untuk digunakan di kelas.'],
+            'kuis' => ['title' => 'Kuis & Evaluasi', 'description' => 'Pantau kuis dan evaluasi belajar siswa.'],
+            'aktivitas' => ['title' => 'Aktivitas Siswa', 'description' => 'Aktivitas dan hasil belajar terbaru.'],
+            'perhatian' => ['title' => 'Perlu Perhatian', 'description' => 'Hal yang dapat ditindaklanjuti oleh guru.'],
+            'pengaturan' => ['title' => 'Pengaturan', 'description' => 'Preferensi ruang guru JELITA.'],
+        ];
+        $bagian = $request->route('bagian');
+        abort_unless(isset($sections[$bagian]), 404);
+
+        $data = ['bagian' => $bagian, 'section' => $sections[$bagian]];
+        if ($bagian === 'kelas') {
+            $search = trim((string) $request->query('q', ''));
+            $data += [
+                'kelasList' => Kelas::withCount('siswa')->orderBy('nama_kelas')->get(),
+                'siswaList' => Siswa::with('kelas')
+                    ->when($search !== '', fn ($query) => $query->where(fn ($query) => $query
+                        ->where('nama', 'like', "%{$search}%")
+                        ->orWhere('nisn', 'like', "%{$search}%")))
+                    ->orderBy('nama')->paginate(10)->withQueryString(),
+                'search' => $search,
+                'kelasOptions' => Kelas::orderBy('nama_kelas')->get(),
+                'formSiswa' => $request->query('form') === 'tambah' ? new Siswa() : null,
+            ];
+        }
+
+        return view('dashboard-guru-bagian', $data);
+    }
+
+    public function create(): View
+    {
+        return view('dashboard-guru-bagian', [
+            'bagian' => 'kelas', 'section' => ['title' => 'Kelas Saya', 'description' => 'Kelola kelas dan data siswa.'],
+            'kelasList' => Kelas::withCount('siswa')->orderBy('nama_kelas')->get(),
+            'siswaList' => Siswa::with('kelas')->orderBy('nama')->paginate(10),
+            'search' => '', 'kelasOptions' => Kelas::orderBy('nama_kelas')->get(), 'formSiswa' => new Siswa(),
+        ]);
+    }
+
+    public function edit(Siswa $siswa): View
+    {
+        return view('dashboard-guru-bagian', [
+            'bagian' => 'kelas', 'section' => ['title' => 'Kelas Saya', 'description' => 'Kelola kelas dan data siswa.'],
+            'kelasList' => Kelas::withCount('siswa')->orderBy('nama_kelas')->get(),
+            'siswaList' => Siswa::with('kelas')->orderBy('nama')->paginate(10),
+            'search' => '', 'kelasOptions' => Kelas::orderBy('nama_kelas')->get(), 'formSiswa' => $siswa,
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        Siswa::create($this->validatedData($request));
+        return redirect()->route('dashboard.guru.bagian', 'kelas')->with('success', 'Data siswa berhasil ditambahkan.');
+    }
+
+    public function update(Request $request, Siswa $siswa): RedirectResponse
+    {
+        $siswa->update($this->validatedData($request));
+        return redirect()->route('dashboard.guru.bagian', 'kelas')->with('success', 'Data siswa berhasil diperbarui.');
+    }
+
+    public function destroy(Siswa $siswa): RedirectResponse
+    {
+        $siswa->delete();
+        return redirect()->route('dashboard.guru.bagian', 'kelas')->with('success', 'Data siswa berhasil dihapus.');
+    }
+
+    private function validatedData(Request $request): array
+    {
+        return $request->validate([
+            'nisn' => ['required', 'string', 'max:20'],
+            'nama' => ['required', 'string', 'max:100'],
+            'kelas_id' => ['required', 'integer', 'exists:kelas,kelas_id'],
+            'kode_masuk' => ['required', 'string', 'max:20'],
+        ], [
+            'nisn.required' => 'NISN wajib diisi.', 'nisn.max' => 'NISN maksimal 20 karakter.',
+            'nama.required' => 'Nama siswa wajib diisi.', 'nama.max' => 'Nama siswa maksimal 100 karakter.',
+            'kelas_id.required' => 'Silakan pilih kelas.', 'kelas_id.exists' => 'Kelas yang dipilih tidak ditemukan.',
+            'kode_masuk.required' => 'Kode masuk wajib diisi.', 'kode_masuk.max' => 'Kode masuk maksimal 20 karakter.',
+        ]);
+    }
+}

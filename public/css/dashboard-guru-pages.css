@@ -30,7 +30,49 @@
 .empty-state strong{color:#6FA8DC;font-size:12px}
 .empty-state p{margin:0;font-size:10px}
 .breadcrumb a{color:#8292a6}
+.siswa-management{max-width:1100px;margin-bottom:14px;padding:21px}
+.siswa-management .panel-heading{margin-bottom:15px}
+.kelas-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.kelas-chip{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #e5eef6;border-radius:11px;background:#F5FAFF}
+.kelas-chip>span:last-child{display:grid;gap:4px;min-width:0}
+.kelas-chip strong{color:#526b83;font-size:11px}
+.kelas-chip small{color:#91a0b0;font-size:9px;overflow-wrap:anywhere}
+.siswa-directory{padding-bottom:14px}
+.siswa-heading{align-items:center;gap:12px}
+.siswa-heading .primary-button{white-space:nowrap}
+.siswa-search{display:grid;gap:7px;margin:15px 0;color:#73869b;font-size:10px;font-weight:800}
+.siswa-search>div{display:flex;align-items:center;gap:8px}
+.siswa-search input,.siswa-form-panel input,.siswa-form-panel select{width:100%;min-width:0;padding:10px 12px;border:1px solid #dfeaf3;border-radius:8px;background:#fff;color:#526b83;font:inherit;font-size:11px;outline-color:#6FA8DC}
+.siswa-search input{max-width:390px}
+.siswa-search button,.siswa-form-actions button{border:0;cursor:pointer}
+.siswa-search button,.siswa-search a,.edit-button,.delete-button,.cancel-button{padding:9px 12px;border:1px solid #e3edf5;border-radius:8px;background:#F5FAFF;color:#5d8fbd;font-size:10px;font-weight:900;cursor:pointer}
+.siswa-search a{background:#fff}
+.table-scroll{width:100%;overflow-x:auto}
+.siswa-table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+.siswa-table th{padding:11px 10px;border-bottom:1px solid #e8eff5;color:#8b9aab;font-size:9px;font-weight:900;letter-spacing:.35px}
+.siswa-table td{padding:12px 10px;border-bottom:1px solid #f0f4f7;color:#71849a;font-size:10px}
+.siswa-table td strong{color:#526b83;font-weight:900}
+.student-code{display:inline-block;padding:4px 7px;border-radius:6px;background:#FCE4EC;color:#bb7587;font-size:9px;font-weight:800}
+.student-actions{display:flex;align-items:center;gap:6px}
+.student-actions form{margin:0}
+.edit-button,.delete-button{display:inline-block;padding:6px 9px;text-decoration:none}
+.delete-button{border-color:#f4d9df;background:#fff5f7;color:#c87589}
+.siswa-pagination{margin-top:12px;color:#6b8faf;font-size:10px}
+.siswa-alert{max-width:1100px;margin-bottom:13px;padding:11px 14px;border-radius:9px;font-size:11px}
+.success-alert{border:1px solid #ccebe4;background:#f1fbf8;color:#397e72}
+.error-alert{border:1px solid #f3d7de;background:#fff5f7;color:#a65c6e}
+.error-alert ul{margin:5px 0 0;padding-left:18px}
+.siswa-modal-backdrop{position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow-y:auto;padding:18px;background:#435c764d}
+.siswa-form-panel{width:min(100%,470px);padding:22px;box-shadow:0 15px 45px #253e5733}
+.siswa-form-panel .panel-heading{margin-bottom:18px}
+.siswa-form-panel form{display:grid;gap:8px}
+.siswa-form-panel label{margin-top:5px;color:#687f96;font-size:10px;font-weight:900}
+.modal-close{color:#91a0b0;font-size:24px;line-height:1}
+.siswa-form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.siswa-form-actions .primary-button{box-shadow:none}
+.cancel-button{background:#fff;text-decoration:none}
 @media(max-width:700px){.dashboard-links{grid-template-columns:1fr;gap:9px;margin-top:12px}.dashboard-link-card{min-height:68px;padding:12px}.section-welcome{flex-direction:column}.section-welcome .text-link{font-size:9px}.detail-card,.resource-card{align-items:flex-start;flex-wrap:wrap;padding:15px}.detail-card-main{min-width:calc(100% - 55px)}.detail-card>.text-link{margin-left:50px}.resource-card .primary-button{margin-left:50px}.detail-list{padding:15px}.detail-list .todo-item{align-items:flex-start;flex-wrap:wrap}.detail-list .todo-item>.text-link{margin-left:38px}}
+@media(max-width:700px){.siswa-management{padding:15px}.siswa-heading{align-items:flex-start;flex-direction:column}.siswa-heading .primary-button{font-size:10px}.siswa-search>div{flex-wrap:wrap}.siswa-search input{flex:1 1 100%;max-width:none}.kelas-chips{grid-template-columns:1fr}.siswa-form-panel{padding:17px}}
 
 :root{--blue:#6FA8DC;--blue-dark:#6FA8DC;--blue-pale:#F5FAFF;--page:#F5FAFF;--pink:#F4A6B8;--blush:#FCE4EC;--teal:#8DD3C7;--yellow:#F9D77E}
 body{background-color:#F5FAFF}

@@ -74,3 +74,5 @@
 @media(max-width:900px){.exploration-viewer-shell{height:440px}.exploration-activity{padding:18px}}
 @media(max-width:560px){.exploration-viewer-shell{height:min(112vw,390px);min-height:280px}.anatomy-callout-label{max-width:125px;padding:6px 8px;font-size:10px}.anatomy-highlight{width:17px;height:17px}.exploration-camera-controls{gap:6px}.exploration-camera-button{padding-inline:9px;font-size:9px}.exploration-part-name{font-size:19px}}
 .anatomy-hotspot.is-inactive{opacity:0;pointer-events:none}.anatomy-hotspot.is-active{pointer-events:none}
+
+.brand-logo{display:block;width:100%;max-width:220px;height:76px;object-fit:contain;object-position:left center}
