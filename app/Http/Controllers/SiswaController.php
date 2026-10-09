@@ -26,8 +26,12 @@ class SiswaController extends Controller
         $data = ['bagian' => $bagian, 'section' => $sections[$bagian]];
         if ($bagian === 'kelas') {
             $search = trim((string) $request->query('q', ''));
+            $kelasList = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
+            $requestedKelasId = $request->query('leaderboard_kelas');
+            $selectedKelas = $kelasList->firstWhere('kelas_id', (int) $requestedKelasId)
+                ?? $kelasList->first();
             $data += [
-                'kelasList' => Kelas::withCount('siswa')->orderBy('nama_kelas')->get(),
+                'kelasList' => $kelasList,
                 'siswaList' => Siswa::with('kelas')
                     ->when($search !== '', fn ($query) => $query->where(fn ($query) => $query
                         ->where('nama', 'like', "%{$search}%")
@@ -36,6 +40,8 @@ class SiswaController extends Controller
                 'search' => $search,
                 'kelasOptions' => Kelas::orderBy('nama_kelas')->get(),
                 'formSiswa' => $request->query('form') === 'tambah' ? new Siswa() : null,
+                'selectedKelas' => $selectedKelas,
+                'leaderboard' => $selectedKelas ? $this->leaderboardFor($selectedKelas->kelas_id) : collect(),
             ];
         }
 
@@ -44,21 +50,29 @@ class SiswaController extends Controller
 
     public function create(): View
     {
+        $kelasList = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
+        $selectedKelas = $kelasList->first();
         return view('dashboard-guru-bagian', [
             'bagian' => 'kelas', 'section' => ['title' => 'Kelas Saya', 'description' => 'Kelola kelas dan data siswa.'],
-            'kelasList' => Kelas::withCount('siswa')->orderBy('nama_kelas')->get(),
+            'kelasList' => $kelasList,
             'siswaList' => Siswa::with('kelas')->orderBy('nama')->paginate(10),
             'search' => '', 'kelasOptions' => Kelas::orderBy('nama_kelas')->get(), 'formSiswa' => new Siswa(),
+            'selectedKelas' => $selectedKelas,
+            'leaderboard' => $selectedKelas ? $this->leaderboardFor($selectedKelas->kelas_id) : collect(),
         ]);
     }
 
     public function edit(Siswa $siswa): View
     {
+        $kelasList = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
+        $selectedKelas = $kelasList->first();
         return view('dashboard-guru-bagian', [
             'bagian' => 'kelas', 'section' => ['title' => 'Kelas Saya', 'description' => 'Kelola kelas dan data siswa.'],
-            'kelasList' => Kelas::withCount('siswa')->orderBy('nama_kelas')->get(),
+            'kelasList' => $kelasList,
             'siswaList' => Siswa::with('kelas')->orderBy('nama')->paginate(10),
             'search' => '', 'kelasOptions' => Kelas::orderBy('nama_kelas')->get(), 'formSiswa' => $siswa,
+            'selectedKelas' => $selectedKelas,
+            'leaderboard' => $selectedKelas ? $this->leaderboardFor($selectedKelas->kelas_id) : collect(),
         ]);
     }
 
@@ -93,5 +107,18 @@ class SiswaController extends Controller
             'kelas_id.required' => 'Silakan pilih kelas.', 'kelas_id.exists' => 'Kelas yang dipilih tidak ditemukan.',
             'kode_masuk.required' => 'Kode masuk wajib diisi.', 'kode_masuk.max' => 'Kode masuk maksimal 20 karakter.',
         ]);
+    }
+
+    private function leaderboardFor(int $kelasId)
+    {
+        return Siswa::query()
+            ->leftJoin('xp_siswa', 'xp_siswa.siswa_id', '=', 'siswa.siswa_id')
+            ->where('siswa.kelas_id', $kelasId)
+            ->orderByDesc('xp_siswa.total_xp')
+            ->orderBy('siswa.nama')
+            ->get([
+                'siswa.siswa_id', 'siswa.nama', 'siswa.nisn',
+                'xp_siswa.total_xp', 'xp_siswa.level',
+            ]);
     }
 }

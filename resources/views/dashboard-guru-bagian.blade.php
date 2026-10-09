@@ -44,6 +44,15 @@
                     @else <div class="kelas-chips">@foreach ($kelasList as $kelas)<div class="kelas-chip"><span class="class-emblem {{ $loop->even ? 'emblem-teal' : 'emblem-blue' }}">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($kelas->nama_kelas, 0, 2)) }}</span><span><strong>{{ $kelas->nama_kelas }}</strong><small>{{ $kelas->siswa_count }} siswa · Kode: {{ $kelas->kode_masuk }}</small></span></div>@endforeach</div>@endif
                 </section>
 
+                <section class="panel siswa-management leaderboard-panel">
+                    <div class="panel-heading leaderboard-heading"><div><h2>Leaderboard Kelas</h2><p>Peringkat siswa berdasarkan total XP yang terkumpul.</p></div>
+                        @if ($kelasList->isNotEmpty())<form method="GET" action="{{ route('dashboard.guru.bagian', 'kelas') }}" class="leaderboard-filter"><label for="leaderboard-kelas">Pilih kelas</label><select id="leaderboard-kelas" name="leaderboard_kelas" onchange="this.form.submit()">@foreach ($kelasList as $kelas)<option value="{{ $kelas->kelas_id }}" @selected($selectedKelas && $selectedKelas->kelas_id === $kelas->kelas_id)>{{ $kelas->nama_kelas }}</option>@endforeach</select></form>@endif
+                    </div>
+                    @if (!$selectedKelas)<div class="empty-state"><strong>Leaderboard belum tersedia</strong><p>Tambahkan kelas dan siswa terlebih dahulu.</p></div>
+                    @elseif ($leaderboard->isEmpty())<div class="empty-state"><strong>Belum ada siswa di kelas {{ $selectedKelas->nama_kelas }}</strong><p>Tambahkan siswa ke kelas ini untuk mulai melihat peringkatnya.</p></div>
+                    @else <div class="table-scroll"><table class="leaderboard-table"><thead><tr><th>Peringkat</th><th>Nama Siswa</th><th>Level</th><th>Total XP</th></tr></thead><tbody>@foreach ($leaderboard as $peserta)<tr><td><span class="rank-badge rank-{{ $loop->iteration <= 3 ? $loop->iteration : 'other' }}">{{ $loop->iteration }}</span></td><td><strong>{{ $peserta->nama }}</strong><small class="leaderboard-nisn">NISN {{ $peserta->nisn }}</small></td><td>Level {{ $peserta->level ?? 1 }}</td><td><strong class="xp-total">{{ number_format($peserta->total_xp ?? 0, 0, ',', '.') }} XP</strong></td></tr>@endforeach</tbody></table></div>@endif
+                </section>
+
                 <section class="panel siswa-management siswa-directory">
                     <div class="panel-heading siswa-heading"><div><h2>Data Siswa</h2><p>Kelola NISN, nama, kelas, dan kode masuk siswa.</p></div><a class="primary-button" href="{{ route('siswa.create') }}"><span>＋</span>Tambah Siswa</a></div>
                     <form class="siswa-search" method="GET" action="{{ route('dashboard.guru.bagian', 'kelas') }}"><label for="siswa-q">Cari nama atau NISN</label><div><input id="siswa-q" type="search" name="q" value="{{ $search }}" placeholder="Ketik nama atau NISN..."><button type="submit">Cari</button>@if ($search !== '')<a href="{{ route('dashboard.guru.bagian', 'kelas') }}">Reset</a>@endif</div></form>

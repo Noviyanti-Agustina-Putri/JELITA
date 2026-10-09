@@ -78,3 +78,19 @@
 body{background-color:#F5FAFF}
 
 body,.main-content{background:#fff!important}
+
+.leaderboard-heading{align-items:center;gap:12px}
+.leaderboard-filter{display:grid;gap:5px;min-width:140px;color:#8292a6;font-size:9px;font-weight:900}
+.leaderboard-filter select{padding:8px 10px;border:1px solid #dfeaf3;border-radius:8px;background:#fff;color:#526b83;font:inherit;font-size:10px}
+.leaderboard-table{width:100%;border-collapse:collapse;text-align:left}
+.leaderboard-table th{padding:10px;border-bottom:1px solid #e8eff5;color:#8b9aab;font-size:9px;font-weight:900}
+.leaderboard-table td{padding:11px 10px;border-bottom:1px solid #f0f4f7;color:#71849a;font-size:10px}
+.leaderboard-table td strong{color:#526b83;font-weight:900}
+.leaderboard-table td:nth-child(2){min-width:130px}
+.leaderboard-nisn{display:block;margin-top:3px;color:#99a6b4;font-size:8px}
+.rank-badge{display:grid;width:27px;height:27px;place-items:center;border-radius:9px;background:#F5FAFF;color:#6c94b8;font-size:10px;font-weight:900}
+.rank-1{background:#F9D77E;color:#8c6c20}
+.rank-2{background:#e7edf2;color:#637589}
+.rank-3{background:#FCE4EC;color:#a66d7c}
+.xp-total{color:#5b9e90!important;white-space:nowrap}
+@media(max-width:700px){.leaderboard-heading{align-items:flex-start;flex-direction:column}.leaderboard-filter{width:100%}}
