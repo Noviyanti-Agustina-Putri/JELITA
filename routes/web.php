@@ -22,9 +22,7 @@ Route::get('/dashboard/guru/kelas/siswa/{siswa}/edit', [SiswaController::class, 
 Route::put('/dashboard/guru/kelas/siswa/{siswa}', [SiswaController::class, 'update'])->name('siswa.update');
 Route::delete('/dashboard/guru/kelas/siswa/{siswa}', [SiswaController::class, 'destroy'])->name('siswa.destroy');
 
-Route::get('/dashboard/siswa', function () {
-    return view('dashboard-siswa');
-})->name('dashboard.siswa');
+Route::get('/dashboard/siswa', [SiswaController::class, 'dashboardSiswa'])->name('dashboard.siswa');
 
 Route::get('/belajar/{subtopik?}/{aktivitas?}', function ($subtopik = '1', $aktivitas = 'materi') {
     $allowedActivities = ['materi', 'eksplorasi', 'rangkuman', 'kuis', 'evaluasi'];

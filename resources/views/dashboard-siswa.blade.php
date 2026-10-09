@@ -20,6 +20,7 @@
             <p class="nav-label">MENU UTAMA</p>
             <a class="nav-item" href="{{ route('belajar') }}"><span class="nav-icon">▤</span>Belajar<span class="nav-arrow">›</span></a>
             <a class="nav-item active" href="{{ route('dashboard.siswa') }}"><span class="nav-icon">⌂</span>Dashboard</a>
+            <a class="nav-item" href="#leaderboard"><span class="nav-icon">★</span>Leaderboard Kelas</a>
             <a class="nav-item" href="#profil"><span class="nav-icon">⚙</span>Pengaturan</a>
             <a class="nav-item" href="#informasi"><span class="nav-icon">ⓘ</span>Informasi</a>
         </nav>
@@ -43,6 +44,14 @@
                     <tr><td>04</td><td><span class="type-dot yellow-dot"></span>Subtopik 4</td><td>Gangguan Sistem Pernapasan</td><td><span class="status status-soon">Segera</span></td></tr>
                     <tr><td>05</td><td><span class="type-dot pink-dot"></span>Subtopik 5</td><td>Menjaga Kesehatan Organ Pernapasan</td><td><span class="status status-soon">Segera</span></td></tr>
                 </tbody></table></div></article>
+            </section>
+            <section class="panel student-leaderboard" id="leaderboard">
+                <div class="panel-heading leaderboard-heading"><div><span class="section-icon yellow-icon">★</span><div><h2>Leaderboard Kelas</h2><p>Lihat peringkat teman sekelas berdasarkan total XP.</p></div></div>
+                    @if ($kelasList->isNotEmpty())<form method="GET" action="{{ route('dashboard.siswa') }}#leaderboard" class="student-leaderboard-filter"><label for="kelas-leaderboard">Pilih kelas</label><select id="kelas-leaderboard" name="kelas_id" onchange="this.form.submit()">@foreach ($kelasList as $kelas)<option value="{{ $kelas->kelas_id }}" @selected($selectedKelas && $selectedKelas->kelas_id === $kelas->kelas_id)>{{ $kelas->nama_kelas }}</option>@endforeach</select></form>@endif
+                </div>
+                @if (!$selectedKelas)<div class="student-leaderboard-empty"><strong>Leaderboard belum tersedia</strong><p>Belum ada kelas yang bisa ditampilkan.</p></div>
+                @elseif ($leaderboard->isEmpty())<div class="student-leaderboard-empty"><strong>Belum ada siswa di kelas {{ $selectedKelas->nama_kelas }}</strong><p>Begitu siswa bergabung dan mendapatkan XP, peringkatnya akan terlihat di sini.</p></div>
+                @else <div class="table-wrap"><table class="student-rank-table"><thead><tr><th>Peringkat</th><th>Nama Siswa</th><th>Level</th><th>Total XP</th></tr></thead><tbody>@foreach ($leaderboard as $peserta)<tr><td><span class="student-rank rank-{{ $loop->iteration <= 3 ? $loop->iteration : 'other' }}">{{ $loop->iteration }}</span></td><td><strong>{{ $peserta->nama }}</strong></td><td>Level {{ $peserta->level ?? 1 }}</td><td><strong class="student-xp">{{ number_format($peserta->total_xp ?? 0, 0, ',', '.') }} XP</strong></td></tr>@endforeach</tbody></table></div>@endif
             </section>
             <footer class="page-footer"><span>© 2025 JELITA · Jelajahi Tubuh Kita</span><span>Belajar dengan hati, tumbuh setiap hari <b>♡</b></span></footer>
         </div>

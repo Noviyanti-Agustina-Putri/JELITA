@@ -10,6 +10,20 @@ use Illuminate\View\View;
 
 class SiswaController extends Controller
 {
+    public function dashboardSiswa(Request $request): View
+    {
+        $kelasList = Kelas::orderBy('nama_kelas')->get();
+        $requestedKelasId = $request->query('kelas_id');
+        $selectedKelas = $kelasList->firstWhere('kelas_id', (int) $requestedKelasId)
+            ?? $kelasList->first();
+
+        return view('dashboard-siswa', [
+            'kelasList' => $kelasList,
+            'selectedKelas' => $selectedKelas,
+            'leaderboard' => $selectedKelas ? $this->leaderboardFor($selectedKelas->kelas_id) : collect(),
+        ]);
+    }
+
     public function index(Request $request): View
     {
         $sections = [

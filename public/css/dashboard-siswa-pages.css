@@ -2,5 +2,29 @@
 .status.status-soon{background:#fff7e5;color:#bd9946}
 @media(max-width:600px){.grade-summary strong.material-summary{font-size:12px}}
 
+.yellow-icon{background:#fff8e6;color:#c29a3d}
+.student-leaderboard{margin-top:20px}
+.leaderboard-heading{gap:14px}
+.leaderboard-heading>div:first-child{display:flex;align-items:center;gap:10px}
+.leaderboard-heading>div:first-child>div{display:grid;gap:3px}
+.leaderboard-heading p{margin:0;color:#9aa7b3;font-size:10px}
+.student-leaderboard-filter{display:grid;gap:5px;min-width:140px;color:#8292a6;font-size:9px;font-weight:900}
+.student-leaderboard-filter select{padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff;color:#526b83;font:inherit;font-size:10px}
+.student-rank-table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+.student-rank-table th{padding:11px 10px;background:#F5FAFF;color:#8292a6;font-size:9px;font-weight:900;text-transform:uppercase}
+.student-rank-table th:first-child{border-radius:8px 0 0 8px}
+.student-rank-table th:last-child{border-radius:0 8px 8px 0}
+.student-rank-table td{padding:11px 10px;border-bottom:1px solid #edf1f4;color:#6d7e8f;font-size:10px}
+.student-rank-table td strong{color:#566f86;font-weight:900}
+.student-rank{display:grid;width:27px;height:27px;place-items:center;border-radius:9px;background:#F5FAFF;color:#6c94b8;font-weight:900}
+.student-rank.rank-1{background:#F9D77E;color:#8c6c20}
+.student-rank.rank-2{background:#e7edf2;color:#637589}
+.student-rank.rank-3{background:#FCE4EC;color:#a66d7c}
+.student-xp{color:#5b9e90!important}
+.student-leaderboard-empty{margin-top:14px;padding:17px;border-radius:10px;background:#F5FAFF;color:#8292a6}
+.student-leaderboard-empty strong{color:#617b95;font-size:11px}
+.student-leaderboard-empty p{margin:5px 0 0;font-size:10px}
+@media(max-width:760px){.student-leaderboard{padding:15px}.leaderboard-heading{align-items:flex-start;flex-direction:column}.student-leaderboard-filter{width:100%}.student-rank-table th,.student-rank-table td{padding:9px 6px;font-size:8px}}
+
 :root{--blue:#6FA8DC;--blue-dark:#6FA8DC;--blue-pale:#F5FAFF;--page:#F5FAFF;--pink:#F4A6B8;--blush:#FCE4EC;--teal:#8DD3C7;--yellow:#F9D77E}
 body{background-color:#F5FAFF}
