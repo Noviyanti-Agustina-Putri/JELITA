@@ -28,3 +28,4 @@ Route::get('/dashboard/siswa', [SiswaController::class, 'dashboardSiswa'])->name
 Route::get('/belajar/{subtopik?}/{aktivitas?}', [BelajarController::class, 'show'])
     ->where(['subtopik' => '[1-5]', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar');
 Route::post('/belajar/xp', [BelajarController::class, 'awardXp'])->name('belajar.xp');
+Route::post('/belajar/kuis', [BelajarController::class, 'submitQuiz'])->name('belajar.kuis');

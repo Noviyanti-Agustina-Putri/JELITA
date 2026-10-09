@@ -89,3 +89,68 @@
 .xp-toast{position:fixed;right:22px;bottom:22px;z-index:60;padding:12px 16px;border:1px solid #d7ece5;border-radius:11px;background:#fff;color:#4c8d7f;box-shadow:0 8px 24px #243b5a1a;font-size:12px;font-weight:900}
 .button-next:disabled{box-shadow:none;opacity:.5}
 @media(max-width:560px){.xp-toast{right:12px;bottom:12px;left:12px;text-align:center}}
+
+/* Subtopik 2: proses inspirasi dan ekspirasi */
+.subtopic-button{cursor:pointer;text-decoration:none}
+.subtopic-button:hover .subtopic-name strong{color:#568fc7}
+.subtopic-two-material .material-reading{display:grid;gap:15px}
+.airway-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px;border:1px solid #dce9f4;border-radius:12px;background:#f5faff}
+.airway-flow span{padding:7px 10px;border:1px solid #dce9f4;border-radius:8px;background:#fff;color:#345a7b;font-size:10px;font-weight:900}
+.airway-flow b{color:#6fa8dc;font-size:16px}
+.breath-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.breath-info-card{padding:16px;border:1px solid #e3effa;border-radius:12px;background:#fff}
+.breath-info-card .section-eyebrow{font-size:9px}
+.breath-info-card h3,.gas-exchange-card h3{margin:6px 0;color:#243b5a;font-size:15px;font-weight:900}
+.breath-info-card p,.gas-exchange-card p{margin:0;color:#5e718a;font-size:11px;line-height:1.7}
+.inhale-info{border-top:3px solid #6fa8dc}
+.exhale-info{border-top:3px solid #f4a6b8}
+.gas-exchange-card{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid #d6eee8;border-radius:12px;background:#f3fbf8}
+.gas-exchange-icon{display:grid;min-width:74px;height:56px;place-items:center;border-radius:11px;background:#e1f4ef;color:#438d7f;font-size:14px;font-weight:900}
+.comparison-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #e3effa;border-radius:11px;background:#fff}
+.breath-comparison{width:100%;min-width:560px;border-collapse:collapse;color:#536a82;font-size:10px;line-height:1.5}
+.breath-comparison caption{padding:12px;text-align:left;color:#243b5a;font-size:12px;font-weight:900}
+.breath-comparison th,.breath-comparison td{padding:10px 12px;border-top:1px solid #e9f0f6;text-align:left;vertical-align:top}
+.breath-comparison thead th{background:#f5faff;color:#477fae;font-weight:900}
+.breath-comparison tbody th{color:#345a7b;font-weight:900}
+.breath-exploration{display:grid;gap:14px}
+.respiration-explorer{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);align-items:stretch;gap:14px}
+.respiration-diagram{min-width:0;padding:12px;border:1px solid #e3effa;border-radius:13px;background:#f5faff}
+.respiration-diagram svg{display:block;width:100%;max-height:390px}
+.torso-outline{fill:#fff;stroke:#d7e8f7;stroke-width:3}
+.airway{fill:none;stroke:#6fa8dc;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.lung-shape{fill:#fce4ec;stroke:#f4a6b8;stroke-width:4;transform-box:fill-box;transform-origin:center;transition:transform .45s ease}
+.diaphragm{fill:none;stroke:#8dd3c7;stroke-width:9;stroke-linecap:round;transition:opacity .25s ease}
+.diaphragm-curved{opacity:0}
+.airflow{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 8;animation:airflow-dash 1.1s linear infinite;display:none}
+.airflow-in{stroke:#6fa8dc;marker-end:url(#airArrowIn)}
+.airflow-out{stroke:#f4a6b8;marker-end:url(#airArrowOut)}
+.diagram-label{fill:#536a82;font-family:var(--font);font-size:15px;font-weight:900}
+.respiration-diagram.is-inhaling .airflow-in,.respiration-diagram.is-exhaling .airflow-out{display:block}
+.respiration-diagram.is-inhaling .lung-shape{transform:scale(1.08)}
+.respiration-diagram.is-inhaling .diaphragm-flat{opacity:1}
+.respiration-diagram.is-inhaling .diaphragm-curved{opacity:0}
+.respiration-diagram.is-exhaling .lung-shape{transform:scale(.91)}
+.respiration-diagram.is-exhaling .diaphragm-flat{opacity:0}
+.respiration-diagram.is-exhaling .diaphragm-curved{opacity:1}
+@keyframes airflow-dash{to{stroke-dashoffset:-36}}
+.airflow-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding-top:8px;color:#536a82;font-size:10px;font-weight:900}
+.legend-in{color:#568fc7}.legend-out{color:#c97f91}
+.respiration-state-panel{display:flex;flex-direction:column;align-items:flex-start;padding:19px;border:1px solid #e3effa;border-radius:13px;background:#fff}
+.respiration-state-panel h3{margin:8px 0;color:#243b5a;font-size:17px;font-weight:900;line-height:1.4}
+.respiration-state-panel>p{margin:0;color:#5e718a;font-size:11px;line-height:1.75}
+.exploration-breath-buttons{display:grid;width:100%;gap:8px;margin-top:auto;padding-top:18px}
+.exploration-breath-buttons .breath-toggle{margin:0;padding:10px 12px;font-size:10px}
+.exploration-breath-buttons .breath-reset{border:1px solid #dce9f4;background:#fff;color:#568fc7;box-shadow:none}
+.exploration-breath-buttons .breath-reset:hover{background:#f5faff}
+.subtopic-two-summary{padding-bottom:16px}
+.breathing-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px}
+.breathing-summary-item{padding:14px;border:1px solid #e3effa;border-radius:11px;background:#fff}
+.breathing-summary-item>span{color:#71839a;font-size:8px;font-weight:900;letter-spacing:.6px}
+.breathing-summary-item h4{margin:7px 0;color:#243b5a;font-size:13px;font-weight:900}
+.breathing-summary-item p{margin:0;color:#5e718a;font-size:10px;line-height:1.65}
+.gas-info{border-top:3px solid #8dd3c7}
+.remember-card{display:flex;gap:10px;margin:0 16px;padding:12px 14px;border:1px solid #f1df9e;border-radius:10px;background:#fff9e8;color:#6d5b2f;font-size:10px;line-height:1.6}
+.remember-card strong{color:#9b7926;font-weight:900;white-space:nowrap}
+@media(max-width:900px){.respiration-explorer{grid-template-columns:1fr}.respiration-state-panel{min-height:0}.exploration-breath-buttons{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}.breathing-summary-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.airway-flow{gap:5px;padding:10px}.airway-flow span{padding:6px 7px;font-size:8px}.airway-flow b{font-size:12px}.breath-compare-grid{grid-template-columns:1fr}.breath-info-card{padding:13px}.gas-exchange-card{align-items:flex-start;padding:12px}.gas-exchange-icon{min-width:62px;height:48px;font-size:12px}.respiration-diagram{padding:7px}.respiration-diagram svg{max-height:300px}.diagram-label{font-size:18px}.exploration-breath-buttons{grid-template-columns:1fr 1fr}.exploration-breath-buttons .breath-reset{grid-column:1/-1}.breathing-summary-grid{padding:12px}.remember-card{margin:0 12px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.airflow{animation:none}.lung-shape,.diaphragm{transition:none}}

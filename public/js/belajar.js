@@ -13,6 +13,7 @@
     const sidebar = document.getElementById('learningSidebar');
     const scrim = document.getElementById('drawerScrim');
     const menuToggle = document.getElementById('menuToggle');
+    const subtopicNumber = Number(body.dataset.initialSubtopic) || 1;
     let renderedStage = null;
     const state = {
         stage: stages.includes(body.dataset.initialActivity) ? body.dataset.initialActivity : 'materi',
@@ -22,7 +23,11 @@
         evalChoice: null,
         evalChecked: false,
         finished: false,
+        quizSubmitted: false,
+        evalAnswers: [],
         explorationIndex: 0,
+        explorationPhases: new Set(),
+        breathingPhase: 'normal',
     };
     let unlockedThrough = stages.indexOf(state.stage);
     const earnedStages = new Set();
@@ -58,6 +63,30 @@
         }
     }
 
+    async function submitQuizAttempt() {
+        if (subtopicNumber !== 2 || state.quizSubmitted) return;
+        state.quizSubmitted = true;
+        try {
+            const response = await fetch(body.dataset.quizUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                },
+                body: JSON.stringify({ subtopik: 2, answers: state.evalAnswers }),
+            });
+            if (!response.ok) throw new Error('Pengiriman jawaban kuis gagal.');
+            const result = await response.json();
+            state.evalScore = Number(result.correct_count);
+            render();
+            if (!result.saved) showXpToast(result.message);
+        } catch (error) {
+            state.quizSubmitted = false;
+            showXpToast('Nilai tampil, tetapi jawaban belum terkirim ke server.');
+        }
+    }
+
     function showXpToast(message) {
         document.querySelector('.xp-toast')?.remove();
         const toast = document.createElement('div');
@@ -86,6 +115,15 @@
     }
 
     function renderMaterial() {
+        if (subtopicNumber === 2) {
+            title.textContent = 'Proses Inspirasi dan Ekspirasi';
+            eyebrow.textContent = 'MATERI PEMBELAJARAN';
+            pageCount.textContent = 'Gulir ke bawah';
+            content.innerHTML = `<div class="material-stream subtopic-two-material"><article class="material-reading"><p>Bernapas terdiri atas dua gerakan: <strong>inspirasi</strong> (menarik napas) dan <strong>ekspirasi</strong> (mengembuskan napas). Perubahan gerak diafragma mengubah ukuran rongga dada sehingga udara bergerak masuk atau keluar.</p><div class="airway-flow" aria-label="Jalur udara saat inspirasi"><span>Hidung atau mulut</span><b aria-hidden="true">→</b><span>Tenggorokan</span><b aria-hidden="true">→</b><span>Bronkus</span><b aria-hidden="true">→</b><span>Paru-paru</span></div><div class="breath-compare-grid"><section class="breath-info-card inhale-info"><span class="section-eyebrow">SAAT MENARIK NAPAS</span><h3>Inspirasi</h3><p>Diafragma berkontraksi, turun, dan menjadi lebih mendatar. Rongga dada membesar, paru-paru mengembang, lalu udara masuk melalui hidung atau mulut menuju paru-paru.</p></section><section class="breath-info-card exhale-info"><span class="section-eyebrow">SAAT MENGEMBUSKAN NAPAS</span><h3>Ekspirasi</h3><p>Diafragma relaksasi, naik, dan kembali melengkung. Rongga dada mengecil, paru-paru mengempis, lalu udara keluar melalui saluran pernapasan dan hidung atau mulut.</p></section></div><section class="gas-exchange-card"><span class="gas-exchange-icon" aria-hidden="true">O₂ ⇄ CO₂</span><div><h3>Pertukaran gas di alveoli</h3><p>Di alveoli, oksigen dari udara berpindah ke darah. Karbon dioksida berpindah dari darah ke alveoli untuk dikeluarkan saat ekspirasi.</p></div></section><div class="comparison-table-wrap"><table class="breath-comparison"><caption>Perbandingan inspirasi dan ekspirasi</caption><thead><tr><th>Hal yang diamati</th><th>Inspirasi</th><th>Ekspirasi</th></tr></thead><tbody><tr><th>Arah udara</th><td>Masuk</td><td>Keluar</td></tr><tr><th>Diafragma</th><td>Berkontraksi, turun dan mendatar</td><td>Relaksasi, naik dan melengkung</td></tr><tr><th>Rongga dada</th><td>Membesar</td><td>Mengecil</td></tr><tr><th>Paru-paru</th><td>Mengembang</td><td>Mengempis</td></tr></tbody></table></div></article></div>`;
+            navigationHint.textContent = 'Selesai membaca materi? Lanjutkan ke eksplorasi napas.';
+            nextButton.innerHTML = 'Selanjutnya: Eksplorasi';
+            return;
+        }
         title.textContent = 'Organ Pernapasan Manusia';
         eyebrow.textContent = 'MATERI PEMBELAJARAN';
         pageCount.textContent = 'Gulir ke bawah';
@@ -111,6 +149,23 @@
     }
 
     function renderExplore() {
+        if (subtopicNumber === 2) {
+            title.textContent = 'Coba Tarik dan Embuskan Napas';
+            eyebrow.textContent = 'EKSPLORASI';
+            pageCount.textContent = '2 dari 4';
+            content.innerHTML = `<div class="breath-exploration"><p class="explore-instruction">Pilih salah satu tombol dan amati arah udara, perubahan paru-paru, serta gerak diafragma. Paru-paru mengikuti perubahan rongga dada; paru-paru bukan otot yang memompa udara.</p><div class="respiration-explorer"><div class="respiration-diagram is-normal" id="respirationDiagram"><svg viewBox="0 0 640 390" role="img" aria-labelledby="breathDiagramTitle breathDiagramDesc"><title id="breathDiagramTitle">Model gerak udara, paru-paru, dan diafragma</title><desc id="breathDiagramDesc">Saluran napas bercabang menuju paru-paru kanan dan kiri. Garis diafragma berada di bawah paru-paru.</desc><defs><marker id="airArrowIn" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6FA8DC"/></marker><marker id="airArrowOut" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F4A6B8"/></marker></defs><path class="torso-outline" d="M205 65 Q320 15 435 65 L470 285 Q320 350 170 285 Z"/><path class="airway" d="M320 54 L320 153 M320 153 L237 184 M320 153 L403 184"/><path class="lung-shape lung-left" d="M300 163 C263 151 216 169 203 219 C193 258 218 281 270 267 C300 258 306 212 300 163 Z"/><path class="lung-shape lung-right" d="M340 163 C377 151 424 169 437 219 C447 258 422 281 370 267 C340 258 334 212 340 163 Z"/><path class="airflow airflow-in" d="M320 18 L320 132 M315 145 L246 174 M325 145 L394 174"/><path class="airflow airflow-out" d="M246 174 L315 145 M394 174 L325 145 M320 132 L320 18"/><path class="diaphragm diaphragm-flat" d="M212 291 Q320 301 428 291"/><path class="diaphragm diaphragm-curved" d="M212 282 Q320 339 428 282"/><text x="320" y="35" text-anchor="middle" class="diagram-label">Hidung / mulut</text><text x="320" y="365" text-anchor="middle" class="diagram-label" id="diaphragmLabel">Diafragma: posisi istirahat</text></svg><div class="airflow-legend"><span class="legend-in">→ Udara masuk</span><span class="legend-out">← Udara keluar</span></div></div><aside class="respiration-state-panel"><span class="section-eyebrow">KONDISI SAAT INI</span><h3 id="breathPhaseTitle" aria-live="polite">Siap mencoba?</h3><p id="breathPhaseCopy" aria-live="polite">Pilih Tarik Napas atau Embuskan Napas untuk melihat perubahan.</p><div class="breathing-buttons exploration-breath-buttons"><button class="breath-toggle" id="exploreInhaleButton" type="button" aria-pressed="false">Tarik Napas</button><button class="breath-toggle breath-secondary" id="exploreExhaleButton" type="button" aria-pressed="false">Embuskan Napas</button><button class="breath-toggle breath-reset" id="exploreResetButton" type="button">Atur Ulang</button></div></aside></div></div>`;
+            navigationHint.textContent = state.explorationPhases.size === 2 ? 'Selesai mengamati kedua gerakan? Lanjutkan ke rangkuman.' : 'Coba kedua tombol untuk membuka rangkuman.';
+            nextButton.innerHTML = 'Selanjutnya: Rangkuman';
+            nextButton.disabled = state.explorationPhases.size < 2;
+            document.getElementById('exploreInhaleButton').addEventListener('click', () => setExplorationBreathingPhase('inhaling'));
+            document.getElementById('exploreExhaleButton').addEventListener('click', () => setExplorationBreathingPhase('exhaling'));
+            document.getElementById('exploreResetButton').addEventListener('click', () => {
+                state.explorationPhases.clear();
+                setExplorationBreathingPhase('normal');
+            });
+            setExplorationBreathingPhase(state.breathingPhase);
+            return;
+        }
         title.textContent = 'Kenali Bagian Paru-Paru';
         eyebrow.textContent = 'ANIMASI / EKSPLORASI';
         pageCount.textContent = '2 dari 4';
@@ -132,6 +187,29 @@
             model.jumpCameraToGoal();
         });
         updateExplorationStep();
+    }
+
+    function setExplorationBreathingPhase(phase) {
+        state.breathingPhase = phase;
+        const diagram = document.getElementById('respirationDiagram');
+        if (!diagram) return;
+        diagram.classList.remove('is-normal', 'is-inhaling', 'is-exhaling');
+        diagram.classList.add(phase === 'inhaling' ? 'is-inhaling' : phase === 'exhaling' ? 'is-exhaling' : 'is-normal');
+        const titleText = phase === 'inhaling' ? 'Inspirasi · Tarik napas' : phase === 'exhaling' ? 'Ekspirasi · Embuskan napas' : 'Siap mencoba?';
+        const copy = phase === 'inhaling'
+            ? 'Udara bergerak masuk. Diafragma berkontraksi lalu turun dan mendatar; rongga dada membesar sehingga paru-paru mengembang.'
+            : phase === 'exhaling'
+                ? 'Udara bergerak keluar. Diafragma relaksasi lalu naik dan melengkung; rongga dada mengecil sehingga paru-paru mengempis.'
+                : 'Pilih Tarik Napas atau Embuskan Napas untuk melihat perubahan.';
+        document.getElementById('breathPhaseTitle').textContent = titleText;
+        document.getElementById('breathPhaseCopy').textContent = copy;
+        document.getElementById('diaphragmLabel').textContent = phase === 'inhaling' ? 'Diafragma turun dan mendatar' : phase === 'exhaling' ? 'Diafragma naik dan melengkung' : 'Diafragma: posisi istirahat';
+        document.getElementById('exploreInhaleButton').setAttribute('aria-pressed', String(phase === 'inhaling'));
+        document.getElementById('exploreExhaleButton').setAttribute('aria-pressed', String(phase === 'exhaling'));
+        if (phase !== 'normal') state.explorationPhases.add(phase);
+        const complete = state.explorationPhases.size === 2;
+        nextButton.disabled = !complete;
+        navigationHint.textContent = complete ? 'Selesai mengamati kedua gerakan? Lanjutkan ke rangkuman.' : 'Coba kedua tombol untuk membuka rangkuman.';
     }
 
     function updateExplorationStep() {
@@ -163,6 +241,15 @@
     }
 
     function renderSummary() {
+        if (subtopicNumber === 2) {
+            title.textContent = 'Rangkuman Proses Bernapas';
+            eyebrow.textContent = 'RANGKUMAN';
+            pageCount.textContent = '3 dari 4';
+            content.innerHTML = `<div class="summary-card subtopic-two-summary"><div class="summary-banner"><span class="section-eyebrow">SUBTOPIK 2</span><h3>Tarik dan Embuskan Napas</h3></div><div class="breathing-summary-grid"><article class="breathing-summary-item inhale-info"><span>01 · INSPIRASI</span><h4>Udara masuk</h4><p>Diafragma turun dan mendatar, rongga dada membesar, lalu paru-paru mengembang.</p></article><article class="breathing-summary-item exhale-info"><span>02 · EKSPIRASI</span><h4>Udara keluar</h4><p>Diafragma naik dan melengkung, rongga dada mengecil, lalu paru-paru mengempis.</p></article><article class="breathing-summary-item gas-info"><span>03 · PERTUKARAN GAS</span><h4>Oksigen dan karbon dioksida</h4><p>Oksigen berpindah dari alveoli ke darah. Karbon dioksida berpindah dari darah ke alveoli untuk dikeluarkan.</p></article></div><aside class="remember-card"><strong>Ingat!</strong><span>Alveoli adalah tempat pertukaran oksigen dan karbon dioksida antara udara dan darah.</span></aside></div>`;
+            navigationHint.textContent = 'Selesai membaca rangkuman? Lanjutkan ke kuis.';
+            nextButton.innerHTML = 'Selanjutnya: Kuis';
+            return;
+        }
         title.textContent = 'Rangkuman Sistem Pernapasan';
         eyebrow.textContent = 'RANGKUMAN';
         pageCount.textContent = '3 dari 4';
@@ -171,11 +258,19 @@
         nextButton.innerHTML = 'Selanjutnya: Kuis';
     }
 
-    const questions = [
+    const subtopicOneQuestions = [
         { question: 'Organ apakah yang pertama kali dilewati udara saat kita bernapas?', options: ['Hidung', 'Paru-paru', 'Diafragma'], correct: 'Hidung' },
         { question: 'Di bagian manakah oksigen dan karbon dioksida bertukar?', options: ['Faring', 'Alveolus', 'Tenggorokan'], correct: 'Alveolus' },
         { question: 'Apa nama otot yang membantu paru-paru bergerak saat bernapas?', options: ['Bronkus', 'Diafragma', 'Hidung'], correct: 'Diafragma' },
     ];
+    const subtopicTwoQuestions = [
+        { question: 'Apa yang terjadi pada diafragma saat inspirasi?', options: ['Berkontraksi lalu turun dan mendatar', 'Relaksasi lalu naik dan melengkung', 'Tidak bergerak'], correct: 'Berkontraksi lalu turun dan mendatar' },
+        { question: 'Apa yang terjadi pada rongga dada ketika kita menarik napas?', options: ['Membesar', 'Mengecil', 'Tetap sama'], correct: 'Membesar' },
+        { question: 'Ke arah mana udara bergerak saat ekspirasi?', options: ['Keluar dari paru-paru menuju hidung atau mulut', 'Masuk dari hidung menuju paru-paru', 'Dari darah menuju bronkus'], correct: 'Keluar dari paru-paru menuju hidung atau mulut' },
+        { question: 'Apa yang terjadi pada diafragma ketika mengembuskan napas?', options: ['Relaksasi lalu naik dan melengkung', 'Berkontraksi lalu turun dan mendatar', 'Mendorong udara masuk ke paru-paru'], correct: 'Relaksasi lalu naik dan melengkung' },
+        { question: 'Di bagian mana oksigen dan karbon dioksida bertukar?', options: ['Alveoli', 'Hidung', 'Tenggorokan'], correct: 'Alveoli' },
+    ];
+    const questions = subtopicNumber === 2 ? subtopicTwoQuestions : subtopicOneQuestions;
 
     function renderQuiz() {
         eyebrow.textContent = 'KUIS';
@@ -192,7 +287,7 @@
             document.getElementById('completionContinue').addEventListener('click', () => {
                 document.querySelector('.quiz-completion-overlay')?.remove();
                 state.stage = passed ? 'materi' : 'rangkuman';
-                if (!passed) { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; }
+                if (!passed) { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; }
                 render();
             });
             return;
@@ -207,6 +302,7 @@
         content.querySelectorAll('[data-eval-answer]').forEach((option) => option.addEventListener('click', () => {
             if (state.evalChecked) return;
             state.evalChoice = option.dataset.evalAnswer;
+            state.evalAnswers[state.evalIndex] = state.evalChoice;
             state.evalChecked = true;
             if (state.evalChoice === item.correct) state.evalScore += 1;
             render();
@@ -245,7 +341,7 @@
 
     function updateUrl() {
         const basePath = new URL(body.dataset.baseUrl, window.location.href).pathname.replace(/\/$/, '');
-        history.replaceState({}, '', `${basePath}/1/${state.stage}`);
+        history.replaceState({}, '', `${basePath}/${subtopicNumber}/${state.stage}`);
     }
 
     function goNext() {
@@ -253,17 +349,17 @@
             awardXp('materi');
             state.stage = 'eksplorasi';
         } else if (state.stage === 'eksplorasi') {
-            if (state.explorationIndex < explorationParts.length) return;
+            if (subtopicNumber === 2 ? state.explorationPhases.size < 2 : state.explorationIndex < explorationParts.length) return;
             awardXp('eksplorasi');
             state.stage = 'rangkuman';
         } else if (state.stage === 'rangkuman') {
             awardXp('rangkuman');
-            state.stage = 'kuis'; state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false;
+            state.stage = 'kuis'; state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false;
         }
         else if (state.stage === 'kuis') {
             if (state.finished) state.stage = 'materi';
             else if (state.evalIndex < questions.length - 1) { state.evalIndex += 1; state.evalChoice = null; state.evalChecked = false; }
-            else { state.finished = true; awardXp('kuis'); }
+            else { state.finished = true; awardXp('kuis'); submitQuizAttempt(); }
         }
         unlockedThrough = Math.max(unlockedThrough, stages.indexOf(state.stage));
         render();
@@ -281,14 +377,14 @@
     document.querySelectorAll('.activity-link').forEach((link) => link.addEventListener('click', () => {
         if (stages.indexOf(link.dataset.activity) > unlockedThrough) return;
         state.stage = link.dataset.activity;
-        if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; }
+        if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; }
         closeDrawer();
         render();
     }));
     document.querySelectorAll('.activity-step').forEach((step) => step.addEventListener('click', () => {
         if (stages.indexOf(step.dataset.step) > unlockedThrough) return;
         state.stage = step.dataset.step;
-        if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; }
+        if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; }
         render();
     }));
     document.querySelectorAll('[data-breadcrumb-home]').forEach((shortcut) => shortcut.addEventListener('click', () => {
