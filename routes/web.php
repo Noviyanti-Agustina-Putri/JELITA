@@ -25,7 +25,12 @@ Route::delete('/dashboard/guru/kelas/siswa/{siswa}', [SiswaController::class, 'd
 
 Route::get('/dashboard/siswa', [SiswaController::class, 'dashboardSiswa'])->name('dashboard.siswa');
 
-Route::get('/belajar/{subtopik?}/{aktivitas?}', [BelajarController::class, 'show'])
-    ->where(['subtopik' => '[1-5]', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar');
+Route::get('/belajar/{bagian?}/{aktivitas?}', [BelajarController::class, 'show'])
+    ->where(['bagian' => 'a|b|c', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar');
+Route::get('/belajar/{legacySubtopik}', [BelajarController::class, 'show'])
+    ->where('legacySubtopik', '[1-5]')->name('belajar.legacy');
+Route::get('/belajar/{legacySubtopik}/{aktivitas}', [BelajarController::class, 'show'])
+    ->where(['legacySubtopik' => '[1-5]', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar.legacy.activity');
 Route::post('/belajar/xp', [BelajarController::class, 'awardXp'])->name('belajar.xp');
-Route::post('/belajar/kuis', [BelajarController::class, 'submitQuiz'])->name('belajar.kuis');
+Route::post('/belajar/kuis', [BelajarController::class, 'submitQuiz'])->name('belajar.kuis.legacy');
+Route::post('/belajar/kuis/submit', [BelajarController::class, 'submitSectionQuiz'])->name('belajar.kuis');

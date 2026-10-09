@@ -37,7 +37,7 @@
 
             <section class="stats-grid dashboard-stats" aria-label="Ringkasan kelas">
                 <article class="stat-card"><div class="stat-top"><span>Total Siswa</span><span class="stat-icon icon-blue">♧</span></div><div class="stat-value">64 <small>siswa</small></div><div class="stat-foot"><span class="trend">8%</span> dibanding bulan lalu</div><div class="mini-bars bars-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-                <article class="stat-card"><div class="stat-top"><span>Media Tersedia</span><span class="stat-icon icon-teal">▤</span></div><div class="stat-value">5 <small>subtopik</small></div><div class="stat-foot"><span class="soft-pill">Siap digunakan</span> oleh guru & murid</div><div class="mini-bars bars-teal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+                <article class="stat-card"><div class="stat-top"><span>Media Tersedia</span><span class="stat-icon icon-teal">3</span></div><div class="stat-value">3 <small>bagian</small></div><div class="stat-foot"><span class="soft-pill">IPAS Kelas VI SD</span> siap digunakan</div><div class="mini-bars bars-teal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
                 <article class="stat-card"><div class="stat-top"><span>Rata-rata Progres</span><span class="stat-icon icon-yellow">◷</span></div><div class="stat-value">78<small>%</small></div><div class="stat-foot"><span class="trend">12%</span> progres belajar siswa</div><div class="mini-bars bars-yellow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
             </section>
 
@@ -45,7 +45,7 @@
                 <a class="dashboard-link-card" href="{{ route('dashboard.guru.bagian', 'kelas') }}"><span class="dashboard-link-icon icon-blue">♧</span><span><strong>Kelas Saya</strong><small>Lihat 2 kelas dan progresnya</small></span></a>
                 <a class="dashboard-link-card" href="{{ route('dashboard.guru.bagian', 'aktivitas') }}"><span class="dashboard-link-icon icon-teal">◷</span><span><strong>Aktivitas Siswa</strong><small>Lihat hasil belajar terbaru</small></span></a>
                 <a class="dashboard-link-card" href="{{ route('dashboard.guru.bagian', 'perhatian') }}"><span class="dashboard-link-icon icon-pink">✎</span><span><strong>Perlu Perhatian</strong><small>3 siswa belum aktif minggu ini</small></span></a>
-                <a class="dashboard-link-card" href="{{ route('dashboard.guru.bagian', 'materi') }}"><span class="dashboard-link-icon icon-yellow">▤</span><span><strong>Materi Belajar</strong><small>5 subtopik siap digunakan</small></span></a>
+                <a class="dashboard-link-card" href="{{ route('dashboard.guru.bagian', 'materi') }}"><span class="dashboard-link-icon icon-yellow">▤</span><span><strong>Materi Belajar</strong><small>3 bagian IPAS Kelas VI SD</small></span></a>
             </section>
             <footer class="page-footer"><span>© 2026 JELITA · Jelajahi Tubuh Kita</span><span>Dibuat untuk pengalaman belajar yang lebih menyenangkan <b>♡</b></span></footer>
         </div>

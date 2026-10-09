@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Kelas;
 use App\Models\Siswa;
+use App\Support\LearningSections;
+use App\Support\LearningProgress;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +26,14 @@ class SiswaController extends Controller
         $selectedKelas = $kelasList->firstWhere('kelas_id', (int) $requestedKelasId)
             ?? $kelasList->firstWhere('kelas_id', $siswa->kelas_id)
             ?? $kelasList->first();
+        $learningSections = LearningSections::all();
+        $sectionProgress = [];
+        if ($siswa->exists) {
+            foreach ($learningSections as $key => $section) {
+                $sectionProgress[$key] = LearningProgress::sectionProgress($siswa->siswa_id, $key);
+            }
+        }
+        $overallProgress = $siswa->exists ? LearningProgress::overallProgress($siswa->siswa_id) : 0;
 
         return view('dashboard-siswa', [
             'siswa' => $siswa,
@@ -33,6 +43,9 @@ class SiswaController extends Controller
             'kelasList' => $kelasList,
             'selectedKelas' => $selectedKelas,
             'leaderboard' => $selectedKelas ? $this->leaderboardFor($selectedKelas->kelas_id) : collect(),
+            'learningSections' => $learningSections,
+            'sectionProgress' => $sectionProgress,
+            'overallProgress' => $overallProgress,
         ]);
     }
 
@@ -50,6 +63,9 @@ class SiswaController extends Controller
         abort_unless(isset($sections[$bagian]), 404);
 
         $data = ['bagian' => $bagian, 'section' => $sections[$bagian]];
+        if ($bagian === 'materi') {
+            $data['learningSections'] = LearningSections::all();
+        }
         if ($bagian === 'kelas') {
             $search = trim((string) $request->query('q', ''));
             $kelasList = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();

@@ -154,3 +154,41 @@
 @media(max-width:900px){.respiration-explorer{grid-template-columns:1fr}.respiration-state-panel{min-height:0}.exploration-breath-buttons{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}.breathing-summary-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.airway-flow{gap:5px;padding:10px}.airway-flow span{padding:6px 7px;font-size:8px}.airway-flow b{font-size:12px}.breath-compare-grid{grid-template-columns:1fr}.breath-info-card{padding:13px}.gas-exchange-card{align-items:flex-start;padding:12px}.gas-exchange-icon{min-width:62px;height:48px;font-size:12px}.respiration-diagram{padding:7px}.respiration-diagram svg{max-height:300px}.diagram-label{font-size:18px}.exploration-breath-buttons{grid-template-columns:1fr 1fr}.exploration-breath-buttons .breath-reset{grid-column:1/-1}.breathing-summary-grid{padding:12px}.remember-card{margin:0 12px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.airflow{animation:none}.lung-shape,.diaphragm{transition:none}}
+
+/* Three-section navigation and sourced lesson panels */
+.sidebar{padding-right:14px;scrollbar-gutter:stable;overscroll-behavior:contain}
+.subtopic-list{gap:8px;margin-top:8px}
+.subtopic-button{align-items:flex-start;min-width:0;gap:10px;padding:10px 7px;border-radius:10px;cursor:pointer}
+.subtopic-button:hover,.subtopic-group.active .subtopic-button{background:#eaf4fc}
+.subtopic-name{min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.subtopic-name strong{font-size:11px;line-height:1.4}
+.subtopic-name .section-progress-label{color:#568fc7;font-size:9px;letter-spacing:0}
+.current-marker{flex:none;padding:3px 6px;border-radius:999px;background:#dceefb;color:#477fae;font-size:8px;font-weight:900}
+.activity-list{margin-left:35px;padding:5px 0 3px 10px}
+.activity-link{min-width:0;min-height:34px;gap:9px;padding:7px 9px;color:#536a82;line-height:1.35}
+.activity-link.active{background:#dceefb;color:#315f89}
+.activity-link:disabled,.activity-step:disabled{opacity:1;color:#71839a;cursor:not-allowed}
+.activity-link:disabled .activity-icon,.activity-step:disabled span{color:#71839a;border-color:#dce9f4;background:#fff}
+.activity-icon{width:20px;height:20px;flex:none;border:1px solid #cfe2f3;border-radius:6px;background:#fff;color:#477fae;font-size:9px;font-weight:900}
+.activity-step{padding:3px 0;color:#536a82}
+.activity-step strong{color:inherit}
+.source-note{margin:12px 0 0;padding-top:9px;border-top:1px solid #e3effa;color:#71839a;font-size:9px;line-height:1.6}
+.organ-overview{margin:0 0 15px;padding:15px 17px;border:1px solid #dce9f4;border-radius:12px;background:#f5faff;color:#536a82;font-size:11px;line-height:1.65}
+.organ-overview h3{margin:0 0 8px;color:#243b5a;font-size:14px}
+.organ-overview ul{margin:0;padding-left:18px}
+.field-observation{padding:16px;border:1px solid #dce9f4;border-radius:13px;background:#f8fbfe;color:#536a82;font-size:12px;line-height:1.65}
+.observation-checklist{display:grid;gap:10px;margin-top:15px}
+.observation-record{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.observation-record label{display:grid;gap:6px;color:#536a82;font-size:10px;font-weight:800}
+.observation-input{width:100%;min-width:0;min-height:38px;padding:8px 9px;border:1px solid #dce9f4;border-radius:8px;background:#fff;color:#243b5a;font:inherit;font-weight:600}
+.observation-input:focus{border-color:#6fa8dc;outline:2px solid #6fa8dc33}
+.observation-checklist label{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #e3effa;border-radius:10px;background:#fff;cursor:pointer}
+.observation-checklist input{width:17px;height:17px;flex:none;margin:2px 0 0;accent-color:#6fa8dc}
+.material-reading{min-width:0;overflow-wrap:anywhere}
+.page-content,.lesson-heading,.activity-progress,.lesson-card,.lesson-content,.material-stream,.material-reading{min-width:0;max-width:100%}
+.material-reading p,.breath-info-card p,.gas-exchange-card p{overflow-wrap:anywhere}
+.activity-progress{width:100%}
+.activity-step{min-width:0;flex:0 1 auto}
+.step-connector{min-width:6px}
+@media(max-width:560px){.sidebar{padding-right:16px}.subtopic-button{padding:10px 7px}.subtopic-name strong{font-size:12px}.activity-list{margin-left:36px}.field-observation{padding:12px}.observation-checklist label{padding:10px;font-size:11px}}
+@media(max-width:560px){.activity-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.activity-step{width:100%;min-width:0;white-space:normal}.activity-step strong{white-space:normal;text-align:center}.step-connector{display:none}.lesson-card{width:100%}.lesson-content{width:100%}.observation-record{grid-template-columns:1fr}}

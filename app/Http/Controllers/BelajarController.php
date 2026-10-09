@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Siswa;
+use App\Support\LearningSections;
+use App\Support\LearningProgress;
 use App\Support\SubtopicTwoQuiz;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -11,8 +13,14 @@ use Illuminate\View\View;
 
 class BelajarController extends Controller
 {
-    public function show(string $subtopik = '1', string $aktivitas = 'materi'): View
+    public function show(string $bagian = 'a', string $aktivitas = 'materi'): View
     {
+        $sections = LearningSections::all();
+        $sectionKey = ctype_digit($bagian)
+            ? (LearningSections::legacyAliases()[(int) $bagian] ?? 'a')
+            : $bagian;
+        abort_unless(isset($sections[$sectionKey]), 404);
+
         $student = Siswa::find(session('active_siswa_id'))
             ?? Siswa::where('nama', 'Dika')->first()
             ?? Siswa::orderBy('siswa_id')->first();
@@ -22,10 +30,33 @@ class BelajarController extends Controller
         }
 
         $allowedActivities = ['materi', 'eksplorasi', 'rangkuman', 'kuis'];
+        $completedActivities = $student->exists
+            ? LearningProgress::completedActivities($student->siswa_id, $sectionKey)
+            : [];
+        $unlockedThrough = 0;
+        foreach (array_slice($allowedActivities, 1, 3) as $index => $nextActivity) {
+            if (!in_array($allowedActivities[$index], $completedActivities, true)) {
+                break;
+            }
+            $unlockedThrough = $index + 1;
+        }
+        $requestedActivity = $aktivitas === 'evaluasi' ? 'kuis' : (in_array($aktivitas, $allowedActivities, true) ? $aktivitas : 'materi');
+        if (array_search($requestedActivity, $allowedActivities, true) > $unlockedThrough) {
+            $requestedActivity = $allowedActivities[$unlockedThrough];
+        }
+        $sectionProgress = [];
+        if ($student->exists) {
+            foreach ($sections as $key => $section) {
+                $sectionProgress[$key] = LearningProgress::sectionProgress($student->siswa_id, $key);
+            }
+        }
 
         return view('belajar', [
-            'subtopik' => (int) $subtopik,
-            'aktivitas' => $aktivitas === 'evaluasi' ? 'kuis' : (in_array($aktivitas, $allowedActivities, true) ? $aktivitas : 'materi'),
+            'bagian' => $sectionKey,
+            'sections' => $sections,
+            'sectionProgress' => $sectionProgress,
+            'unlockedThrough' => $unlockedThrough,
+            'aktivitas' => $requestedActivity,
             'siswa' => $student,
             'totalXp' => $student->exists
                 ? (int) (DB::table('xp_siswa')->where('siswa_id', $student->siswa_id)->value('total_xp') ?? 0)
@@ -36,11 +67,11 @@ class BelajarController extends Controller
     public function awardXp(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'subtopik' => ['required', 'integer', 'between:1,5'],
+            'bagian' => ['required', 'in:a,b,c'],
             'aktivitas' => ['required', 'in:materi,eksplorasi,rangkuman,kuis'],
         ], [
-            'subtopik.required' => 'Subtopik wajib diisi.',
-            'subtopik.between' => 'Subtopik tidak valid.',
+            'bagian.required' => 'Bagian wajib diisi.',
+            'bagian.in' => 'Bagian tidak valid.',
             'aktivitas.required' => 'Aktivitas wajib diisi.',
             'aktivitas.in' => 'Aktivitas tidak valid.',
         ]);
@@ -57,10 +88,45 @@ class BelajarController extends Controller
 
         $points = 10;
         $awarded = false;
-        $totalXp = DB::transaction(function () use ($student, $validated, $points, &$awarded) {
+        $section = LearningSections::all()[$validated['bagian']];
+        $activityOrder = ['materi', 'eksplorasi', 'rangkuman', 'kuis'];
+        $requiredActivities = array_slice($activityOrder, 0, array_search($validated['aktivitas'], $activityOrder, true));
+        $completedActivities = LearningProgress::completedActivities($student->siswa_id, $validated['bagian']);
+        if (array_diff($requiredActivities, $completedActivities) !== []) {
+            return response()->json([
+                'awarded' => false, 'xp' => 0,
+                'total_xp' => (int) (DB::table('xp_siswa')->where('siswa_id', $student->siswa_id)->value('total_xp') ?? 0),
+                'message' => 'Selesaikan aktivitas sebelumnya terlebih dahulu.',
+            ], 409);
+        }
+        if ($validated['aktivitas'] === 'kuis' && session('quiz_completed_section') !== $validated['bagian']) {
+            return response()->json([
+                'awarded' => false, 'xp' => 0,
+                'total_xp' => (int) (DB::table('xp_siswa')->where('siswa_id', $student->siswa_id)->value('total_xp') ?? 0),
+                'message' => 'Selesaikan kuis pada bagian ini terlebih dahulu.',
+            ], 409);
+        }
+        $legacyActivities = DB::table('xp_aktivitas')->where('siswa_id', $student->siswa_id)
+            ->whereIn('subtopik', LearningSections::legacySources($validated['bagian']))
+            ->pluck('aktivitas')->all();
+        if (in_array($validated['aktivitas'], $legacyActivities, true)) {
+            if ($validated['aktivitas'] === 'kuis') {
+                $request->session()->forget('quiz_completed_section');
+            }
+            return response()->json([
+                'awarded' => false, 'xp' => 0,
+                'total_xp' => (int) (DB::table('xp_siswa')->where('siswa_id', $student->siswa_id)->value('total_xp') ?? 0),
+                'section_progress' => LearningProgress::sectionProgress($student->siswa_id, $validated['bagian']),
+                'overall_progress' => LearningProgress::overallProgress($student->siswa_id),
+                'message' => 'XP tahap ini sudah tercatat di riwayat belajar sebelumnya.',
+            ]);
+        }
+        $totalXp = DB::transaction(function () use ($student, $validated, $section, $points, &$awarded) {
             $inserted = DB::table('xp_aktivitas')->insertOrIgnore([
                 'siswa_id' => $student->siswa_id,
-                'subtopik' => $validated['subtopik'],
+                // New stable section IDs are 6–8; legacy rows 1–5 remain unchanged.
+                'subtopik' => $section['storage_id'],
+                'bagian' => $validated['bagian'],
                 'aktivitas' => $validated['aktivitas'],
                 'xp_didapat' => $points,
                 'created_at' => now(),
@@ -80,12 +146,105 @@ class BelajarController extends Controller
 
             return (int) ($xp->total_xp ?? 0);
         });
+        if ($validated['aktivitas'] === 'kuis') {
+            $request->session()->forget('quiz_completed_section');
+        }
+
+        $sectionProgress = LearningProgress::sectionProgress($student->siswa_id, $validated['bagian']);
+        $overallProgress = LearningProgress::overallProgress($student->siswa_id);
 
         return response()->json([
             'awarded' => $awarded,
             'xp' => $awarded ? $points : 0,
             'total_xp' => $totalXp,
+            'section_progress' => $sectionProgress,
+            'overall_progress' => $overallProgress,
             'message' => $awarded ? "Keren! Kamu mendapat {$points} XP." : 'XP untuk tahap ini sudah pernah diberikan.',
+        ]);
+    }
+
+    public function submitSectionQuiz(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'bagian' => ['required', 'in:a,b,c'],
+            'answers' => ['required', 'array', 'size:5'],
+            'answers.*' => ['required', 'string', 'max:160'],
+        ]);
+        if (!array_is_list($validated['answers'])) {
+            return response()->json(['message' => 'Urutan jawaban kuis tidak valid.'], 422);
+        }
+
+        if ($validated['bagian'] === 'a') {
+            $request->merge(['subtopik' => 2]);
+            $response = $this->submitQuiz($request);
+            if ($response->getStatusCode() === 200) {
+                $request->session()->put('quiz_completed_section', 'a');
+            }
+            return $response;
+        }
+
+        $questions = \App\Support\SectionQuiz::questions($validated['bagian']);
+        try {
+            $result = \App\Support\SectionQuiz::score($validated['bagian'], array_values($validated['answers']));
+        } catch (\InvalidArgumentException $exception) {
+            return response()->json(['message' => $exception->getMessage()], 422);
+        }
+        $request->session()->put('quiz_completed_section', $validated['bagian']);
+
+        $student = Siswa::whereKey(session('active_siswa_id'))->first();
+        $saved = false;
+        if ($student) {
+            $section = LearningSections::all()[$validated['bagian']];
+            $quizTitle = 'Kuis Bagian '.strtoupper($validated['bagian']).': '.$section['title'];
+            $topic = DB::table('topik')->where('urutan_topik', 1)->first();
+            $quiz = $topic ? DB::table('kuis')->where('topik_id', $topic->topik_id)->where('judul', $quizTitle)->first() : null;
+            $storedQuestions = $quiz ? DB::table('pertanyaan_kuis')->where('kuis_id', $quiz->kuis_id)->orderBy('pertanyaan_id')->get() : collect();
+            $answersToSave = [];
+            $matches = $storedQuestions->count() === count($questions);
+            if ($matches) {
+                foreach ($questions as $index => $expected) {
+                    $stored = $storedQuestions[$index];
+                    $options = DB::table('opsi_kuis')->where('pertanyaan_id', $stored->pertanyaan_id)->get();
+                    $optionTexts = $options->pluck('teks_opsi')->all();
+                    $expectedTexts = $expected['options'];
+                    sort($optionTexts);
+                    sort($expectedTexts);
+                    $selected = $options->firstWhere('teks_opsi', $validated['answers'][$index]);
+                    $correct = $options->firstWhere('is_correct', 1);
+                    if ($stored->teks_pertanyaan !== $expected['question'] || $stored->tipe_pertanyaan !== 'pilihan_ganda'
+                        || $optionTexts !== $expectedTexts || $options->where('is_correct', 1)->count() !== 1
+                        || !$selected || !$correct || $correct->teks_opsi !== $expected['correct']) {
+                        $matches = false;
+                        break;
+                    }
+                    $answersToSave[] = ['pertanyaan_id' => $stored->pertanyaan_id, 'opsi_id' => $selected->opsi_id, 'is_correct' => (bool) $selected->is_correct];
+                }
+            }
+            if ($matches) {
+                $result['correct_count'] = collect($answersToSave)->where('is_correct', true)->count();
+                $result['score'] = (int) round($result['correct_count'] / count($questions) * 100);
+                DB::transaction(function () use ($student, $quiz, $result, $answersToSave): void {
+                    $attemptId = DB::table('percobaan_kuis')->insertGetId([
+                        'kuis_id' => $quiz->kuis_id, 'siswa_id' => $student->siswa_id,
+                        'nilai' => $result['score'], 'dimulai_pada' => now(), 'selesai_pada' => now(),
+                    ], 'percobaan_id');
+                    foreach ($answersToSave as $answer) {
+                        DB::table('jawaban_kuis')->insert([
+                            'percobaan_id' => $attemptId, 'pertanyaan_id' => $answer['pertanyaan_id'],
+                            'opsi_id' => $answer['opsi_id'], 'is_correct' => $answer['is_correct'],
+                            'created_at' => now(), 'updated_at' => now(),
+                        ]);
+                    }
+                });
+                $saved = true;
+            }
+        }
+
+        return response()->json([
+            'correct_count' => $result['correct_count'],
+            'score' => $result['score'],
+            'saved' => $saved,
+            'message' => $saved ? 'Hasil kuis berhasil disimpan.' : 'Skor dihitung, tetapi kuis bagian ini belum dikonfigurasi dengan pertanyaan tersimpan yang cocok.',
         ]);
     }
 
@@ -115,6 +274,7 @@ class BelajarController extends Controller
         $score = $result['score'];
         $student = Siswa::whereKey(session('active_siswa_id'))->first();
         $saved = false;
+        $request->session()->put('quiz_completed_section', 'a');
 
         if ($student) {
             $topic = DB::table('topik')->where('urutan_topik', 1)->first();

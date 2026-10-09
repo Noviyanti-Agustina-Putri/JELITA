@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="JELITA — media pembelajaran interaktif sistem pernapasan untuk siswa kelas 5.">
+    <meta name="description" content="JELITA - media pembelajaran interaktif sistem pernapasan untuk siswa IPAS Kelas VI SD.">
     <title>JELITA — Jelajahi Tubuh Kita</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,15 +21,15 @@
     </header>
     <main id="beranda" class="container hero">
         <section class="hero-copy" id="tentang">
-            <p class="eyebrow">MEDIA PEMBELAJARAN INTERAKTIF · IPAS KELAS 5</p>
+            <p class="eyebrow">MEDIA PEMBELAJARAN INTERAKTIF | IPAS KELAS VI SD</p>
             <h1>Jelajahi <span>sistem</span><br><em>pernapasan</em> <strong>manusia!</strong></h1>
             <p class="hero-description">Kenali organ pernapasan dan pahami cara tubuh kita bernapas melalui materi, animasi, permainan, dan tantangan belajar yang seru.</p>
             <div class="hero-actions"><a class="start" href="{{ route('belajar') }}">MULAI BELAJAR</a><a class="learn-link" href="{{ route('materi.index') }}">Lihat daftar materi <b aria-hidden="true">→</b></a></div>
-            <div class="quick-facts" aria-label="Ringkasan materi"><div class="fact"><span class="fact-icon" aria-hidden="true">◉</span><span><strong>5 Subtopik</strong><small>Siap dijelajahi</small></span></div><div class="fact"><span class="fact-icon" aria-hidden="true">✦</span><span><strong>Belajar aktif</strong><small>Materi dan aktivitas</small></span></div></div>
+            <div class="quick-facts" aria-label="Ringkasan materi"><div class="fact"><span class="fact-icon" aria-hidden="true">3</span><span><strong>3 Bagian</strong><small>Siap dijelajahi</small></span></div><div class="fact"><span class="fact-icon" aria-hidden="true">IPAS</span><span><strong>Belajar aktif</strong><small>Materi dan aktivitas</small></span></div></div>
         </section>
         <div class="hero-art" aria-hidden="true"><img class="welcome-logo-art" src="{{ asset('img/jelita-logo.png') }}" alt=""></div>
     </main>
-    <footer class="footer"><strong>JELITA</strong><a href="{{ route('materi.index') }}">Materi</a><span>© {{ date('Y') }} · Media Pembelajaran IPAS Kelas 5</span></footer>
+    <footer class="footer"><strong>JELITA</strong><a href="{{ route('materi.index') }}">Materi</a><span>{{ date('Y') }} | Media Pembelajaran IPAS Kelas VI SD</span></footer>
 </body>
 </html>
 

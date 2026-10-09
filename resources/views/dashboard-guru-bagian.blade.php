@@ -74,19 +74,23 @@
                     </section></div>
                 @endif
             @elseif ($bagian === 'materi')
-                <section class="section-card-list"><article class="panel resource-card"><span class="stat-icon icon-teal">▤</span><div><h2>Sistem Pernapasan</h2><p>Media pembelajaran JELITA · 5 subtopik</p></div><a class="primary-button" href="{{ route('belajar') }}">Buka media belajar</a></article><article class="panel resource-card"><span class="stat-icon icon-blue">▤</span><div><h2>Siap digunakan di kelas</h2><p>Bagikan tautan media belajar kepada siswa.</p></div><a class="text-link" href="{{ route('belajar') }}">Lihat materi</a></article></section>
+                <section class="section-card-list">
+                    @foreach ($learningSections as $key => $learningSection)
+                    <article class="panel resource-card"><span class="stat-icon icon-{{ $loop->even ? 'blue' : 'teal' }}">{{ strtoupper($key) }}</span><div><h2>{{ $learningSection['title'] }}</h2><p>{{ $learningSection['description'] }}</p></div><a class="primary-button" href="{{ route('belajar', ['bagian' => $key]) }}">Buka Bagian {{ strtoupper($key) }}</a></article>
+                    @endforeach
+                </section>
             @elseif ($bagian === 'kuis' || $bagian === 'aktivitas')
                 <section class="panel detail-list"><div class="panel-heading"><div><h2>{{ $bagian === 'kuis' ? 'Hasil kuis terbaru' : 'Aktivitas terbaru' }}</h2><p>Ringkasan hasil belajar siswa</p></div><span class="soft-pill">{{ $bagian === 'kuis' ? '3 hasil' : 'Terbaru' }}</span></div>
                     <div class="activity-row"><div class="activity-avatar avatar-lavender">NA</div><div class="activity-copy"><p><strong>Nadia Aulia</strong> menyelesaikan <b>Kuis Sistem Pernapasan</b></p><small>Kelas 4A <span>·</span> 10 menit lalu</small></div><span class="score score-good">92</span></div>
                     <div class="activity-row"><div class="activity-avatar avatar-peach">RP</div><div class="activity-copy"><p><strong>Rizky Pratama</strong> menyelesaikan <b>Evaluasi Bab 2</b></p><small>Kelas 4B <span>·</span> 35 menit lalu</small></div><span class="score score-good">88</span></div>
                     <div class="activity-row"><div class="activity-avatar avatar-mint">DP</div><div class="activity-copy"><p><strong>Dina Putri</strong> menyelesaikan <b>Materi Organ Pernapasan</b></p><small>Kelas 4A <span>·</span> 1 jam lalu</small></div><span class="score score-good">100</span></div>
-                    <a class="primary-button detail-action" href="{{ route('belajar', ['subtopik' => 1, 'aktivitas' => 'kuis']) }}">Buka kuis & evaluasi</a>
+                    <a class="primary-button detail-action" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'kuis']) }}">Buka kuis & evaluasi</a>
                 </section>
             @elseif ($bagian === 'perhatian')
                 <section class="panel detail-list"><div class="panel-heading"><div><h2>Yang perlu ditindaklanjuti</h2><p>Pengingat untuk membantu memantau kelas</p></div><span class="todo-count">2</span></div>
                     <div class="todo-item"><span class="todo-icon todo-pink">✎</span><span><strong>Siswa belum aktif minggu ini</strong><small>3 siswa belum membuka media belajar</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'kelas') }}">Lihat kelas</a></div>
                     <div class="todo-item"><span class="todo-icon todo-yellow">◷</span><span><strong>Pantau progres kelas</strong><small>Progres rata-rata kelas saat ini 78%</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'kelas') }}">Lihat progres</a></div>
-                    <div class="todo-item"><span class="todo-icon todo-blue">▤</span><span><strong>Media pembelajaran tersedia</strong><small>Sistem Pernapasan · 5 subtopik siap dipelajari</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'materi') }}">Buka materi</a></div>
+                    <div class="todo-item"><span class="todo-icon todo-blue">▤</span><span><strong>Media pembelajaran tersedia</strong><small>Sistem Pernapasan · 3 bagian IPAS Kelas VI SD siap dipelajari</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'materi') }}">Buka materi</a></div>
                 </section>
             @else
                 <section class="panel detail-list"><div class="panel-heading"><div><h2>Preferensi Dashboard Guru</h2><p>Pengaturan akun dan tampilan akan tersedia di sini.</p></div></div><div class="empty-state"><span class="stat-icon icon-blue">⚙</span><strong>Pengaturan dasar</strong><p>Antarmuka pengaturan disiapkan untuk pengembangan berikutnya.</p></div></section>
