@@ -20,6 +20,7 @@
             <p class="nav-label">MENU UTAMA</p>
             <a class="nav-item" href="{{ route('dashboard.guru') }}"><span class="nav-icon">▦</span>Dashboard</a>
             <a class="nav-item {{ $bagian === 'kelas' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'kelas') }}"><span class="nav-icon">♧</span>Kelas Saya<span class="nav-count">2</span></a>
+            <a class="nav-item {{ $bagian === 'siswa' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'siswa') }}"><span class="nav-icon">♙</span>Data Siswa</a>
             <a class="nav-item {{ $bagian === 'materi' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'materi') }}"><span class="nav-icon">▤</span>Materi</a>
             <a class="nav-item {{ $bagian === 'kuis' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'kuis') }}"><span class="nav-icon">✎</span>Kuis & Evaluasi<span class="nav-count">3</span></a>
             <p class="nav-label nav-spaced">PREFERENSI</p>
@@ -35,9 +36,6 @@
             <section class="welcome-row section-welcome"><div><div class="eyebrow"><span class="eyebrow-dot"></span>Dashboard Guru JELITA</div><h1>{{ $section['title'] }}</h1><p>{{ $section['description'] }}</p></div><a class="text-link" href="{{ route('dashboard.guru') }}">Kembali ke dashboard</a></section>
 
             @if ($bagian === 'kelas')
-                @if (session('success'))<div class="siswa-alert success-alert" role="status">{{ session('success') }}</div>@endif
-                @if ($errors->any())<div class="siswa-alert error-alert" role="alert"><strong>Periksa kembali isian berikut:</strong><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
-
                 <section class="panel siswa-management">
                     <div class="panel-heading"><div><h2>Daftar Kelas</h2><p>Informasi kelas yang tersedia di JELITA</p></div></div>
                     @if ($kelasList->isEmpty())<div class="empty-state"><strong>Belum ada data kelas</strong><p>Tambahkan kelas terlebih dahulu agar siswa dapat dikelola.</p></div>
@@ -53,9 +51,12 @@
                     @else <div class="table-scroll"><table class="leaderboard-table"><thead><tr><th>Peringkat</th><th>Nama Siswa</th><th>Level</th><th>Total XP</th></tr></thead><tbody>@foreach ($leaderboard as $peserta)<tr><td><span class="rank-badge rank-{{ $loop->iteration <= 3 ? $loop->iteration : 'other' }}">{{ $loop->iteration }}</span></td><td><strong>{{ $peserta->nama }}</strong><small class="leaderboard-nisn">NISN {{ $peserta->nisn }}</small></td><td>Level {{ $peserta->level ?? 1 }}</td><td><strong class="xp-total">{{ number_format($peserta->total_xp ?? 0, 0, ',', '.') }} XP</strong></td></tr>@endforeach</tbody></table></div>@endif
                 </section>
 
+            @elseif ($bagian === 'siswa')
+                @if (session('success'))<div class="siswa-alert success-alert" role="status">{{ session('success') }}</div>@endif
+                @if ($errors->any())<div class="siswa-alert error-alert" role="alert"><strong>Periksa kembali isian berikut:</strong><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
                 <section class="panel siswa-management siswa-directory">
-                    <div class="panel-heading siswa-heading"><div><h2>Data Siswa</h2><p>Kelola NISN, nama, kelas, dan kode masuk siswa.</p></div><a class="primary-button" href="{{ route('siswa.create') }}"><span>＋</span>Tambah Siswa</a></div>
-                    <form class="siswa-search" method="GET" action="{{ route('dashboard.guru.bagian', 'kelas') }}"><label for="siswa-q">Cari nama atau NISN</label><div><input id="siswa-q" type="search" name="q" value="{{ $search }}" placeholder="Ketik nama atau NISN..."><button type="submit">Cari</button>@if ($search !== '')<a href="{{ route('dashboard.guru.bagian', 'kelas') }}">Reset</a>@endif</div></form>
+                    <div class="panel-heading siswa-heading"><div><h2>Daftar Siswa</h2><p>Kelola NISN, nama, kelas, dan kode masuk siswa.</p></div><a class="primary-button" href="{{ route('siswa.create') }}"><span>＋</span>Tambah Siswa</a></div>
+                    <form class="siswa-search" method="GET" action="{{ route('dashboard.guru.bagian', 'siswa') }}"><label for="siswa-q">Cari nama atau NISN</label><div><input id="siswa-q" type="search" name="q" value="{{ $search }}" placeholder="Ketik nama atau NISN..."><button type="submit">Cari</button>@if ($search !== '')<a href="{{ route('dashboard.guru.bagian', 'siswa') }}">Reset</a>@endif</div></form>
                     @if ($siswaList->isEmpty())<div class="empty-state"><strong>{{ $search !== '' ? 'Siswa tidak ditemukan' : 'Belum ada data siswa' }}</strong><p>{{ $search !== '' ? 'Coba kata kunci nama atau NISN yang lain.' : 'Gunakan tombol Tambah Siswa untuk memasukkan data pertama.' }}</p></div>
                     @else
                     <div class="table-scroll"><table class="siswa-table"><thead><tr><th>NISN</th><th>Nama Siswa</th><th>Kelas</th><th>Kode Masuk</th><th>Aksi</th></tr></thead><tbody>@foreach ($siswaList as $siswa)<tr><td>{{ $siswa->nisn }}</td><td><strong>{{ $siswa->nama }}</strong></td><td>{{ $siswa->kelas?->nama_kelas ?? '—' }}</td><td><span class="student-code">{{ $siswa->kode_masuk }}</span></td><td><div class="student-actions"><a class="edit-button" href="{{ route('siswa.edit', $siswa) }}">Edit</a><form method="POST" action="{{ route('siswa.destroy', $siswa) }}" onsubmit="return confirm('Hapus data siswa {{ addslashes($siswa->nama) }}? Tindakan ini tidak dapat dibatalkan.');">@csrf @method('DELETE')<button class="delete-button" type="submit">Hapus</button></form></div></td></tr>@endforeach</tbody></table></div>
@@ -63,13 +64,13 @@
                 </section>
 
                 @if ($formSiswa)
-                    <div class="siswa-modal-backdrop"><section class="panel siswa-form-panel" role="dialog" aria-modal="true" aria-labelledby="siswa-form-title"><div class="panel-heading"><div><h2 id="siswa-form-title">{{ $formSiswa->exists ? 'Edit Data Siswa' : 'Tambah Siswa' }}</h2><p>Lengkapi informasi siswa di bawah ini.</p></div><a class="modal-close" href="{{ route('dashboard.guru.bagian', 'kelas') }}" aria-label="Tutup">×</a></div>
+                    <div class="siswa-modal-backdrop"><section class="panel siswa-form-panel" role="dialog" aria-modal="true" aria-labelledby="siswa-form-title"><div class="panel-heading"><div><h2 id="siswa-form-title">{{ $formSiswa->exists ? 'Edit Data Siswa' : 'Tambah Siswa' }}</h2><p>Lengkapi informasi siswa di bawah ini.</p></div><a class="modal-close" href="{{ route('dashboard.guru.bagian', 'siswa') }}" aria-label="Tutup">×</a></div>
                         <form method="POST" action="{{ $formSiswa->exists ? route('siswa.update', $formSiswa) : route('siswa.store') }}">@csrf @if ($formSiswa->exists) @method('PUT') @endif
                             <label for="nisn">NISN</label><input id="nisn" name="nisn" value="{{ old('nisn', $formSiswa->nisn) }}" maxlength="20" required>
                             <label for="nama">Nama siswa</label><input id="nama" name="nama" value="{{ old('nama', $formSiswa->nama) }}" maxlength="100" required>
                             <label for="kelas_id">Kelas</label><select id="kelas_id" name="kelas_id" required><option value="">Pilih kelas</option>@foreach ($kelasOptions as $kelas)<option value="{{ $kelas->kelas_id }}" @selected(old('kelas_id', $formSiswa->kelas_id) == $kelas->kelas_id)>{{ $kelas->nama_kelas }}</option>@endforeach</select>
                             <label for="kode_masuk">Kode masuk</label><input id="kode_masuk" name="kode_masuk" value="{{ old('kode_masuk', $formSiswa->kode_masuk) }}" maxlength="20" required>
-                            <div class="siswa-form-actions"><a class="cancel-button" href="{{ route('dashboard.guru.bagian', 'kelas') }}">Batal</a><button class="primary-button" type="submit">{{ $formSiswa->exists ? 'Simpan Perubahan' : 'Simpan Siswa' }}</button></div>
+                            <div class="siswa-form-actions"><a class="cancel-button" href="{{ route('dashboard.guru.bagian', 'siswa') }}">Batal</a><button class="primary-button" type="submit">{{ $formSiswa->exists ? 'Simpan Perubahan' : 'Simpan Siswa' }}</button></div>
                         </form>
                     </section></div>
                 @endif

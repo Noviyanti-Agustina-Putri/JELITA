@@ -12,9 +12,7 @@ Route::get('/materi', function () {
     return view('materi');
 })->name('materi.index');
 
-Route::get('/dashboard/guru', function () {
-    return view('dashboard-guru');
-})->name('dashboard.guru');
+Route::get('/dashboard/guru', [SiswaController::class, 'dashboardGuru'])->name('dashboard.guru');
 
 Route::get('/dashboard/guru/{bagian}', [SiswaController::class, 'index'])->name('dashboard.guru.bagian');
 Route::get('/dashboard/guru/kelas/siswa/tambah', [SiswaController::class, 'create'])->name('siswa.create');

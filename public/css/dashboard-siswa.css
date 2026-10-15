@@ -6,3 +6,5 @@
 
 :root{--blue:#6FA8DC;--blue-dark:#6FA8DC;--blue-pale:#F5FAFF;--page:#F5FAFF;--pink:#F4A6B8;--blush:#FCE4EC;--teal:#8DD3C7;--yellow:#F9D77E}
 body{background-color:#F5FAFF}
+
+.back-home{display:inline-flex;align-items:center;margin-left:auto;color:#6FA8DC;font-size:11px;font-weight:900;white-space:nowrap}.topbar .top-user{margin-left:0}@media(max-width:760px){.back-home{font-size:10px}}

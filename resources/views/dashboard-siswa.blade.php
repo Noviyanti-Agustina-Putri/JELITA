@@ -28,7 +28,7 @@
     </aside>
 
     <main class="main-content">
-        <header class="topbar"><div><span class="crumb-muted">Halaman</span><span class="crumb-separator">/</span><strong>Dashboard</strong></div><button class="menu-button" aria-label="Menu">☰</button><div class="top-user"><span class="avatar">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($siswa->nama, 0, 1)) }}</span><span><strong>{{ $siswa->nama }}</strong><small>Siswa</small></span><span class="chevron">⌄</span></div></header>
+        <header class="topbar"><div><span class="crumb-muted">Halaman</span><span class="crumb-separator">/</span><strong>Dashboard</strong></div><button class="menu-button" aria-label="Menu">☰</button><a class="back-home" href="{{ url('/') }}">Kembali</a><div class="top-user"><span class="avatar">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($siswa->nama, 0, 1)) }}</span><span><strong>{{ $siswa->nama }}</strong><small>Siswa</small></span><span class="chevron">⌄</span></div></header>
         <div class="content-wrap">
             <section class="page-heading"><div><span class="eyebrow"><i></i>RUANG BELAJAR SISWA</span><h1>Hai, {{ $siswa->nama }}! <span>🌷</span></h1><p>Yuk, kenali sistem pernapasan dan cara menjaga kesehatannya.</p></div><a class="primary-button" href="{{ route('belajar') }}"><span>▶</span> Lanjutkan belajar</a></section>
 

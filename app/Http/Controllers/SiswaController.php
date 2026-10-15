@@ -13,6 +13,37 @@ use Illuminate\View\View;
 
 class SiswaController extends Controller
 {
+    public function dashboardGuru(Request $request): View
+    {
+        $kelasList = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
+        $selectedKelas = $kelasList->firstWhere('kelas_id', (int) $request->query('kelas_id'))
+            ?? $kelasList->first();
+        $siswaList = collect();
+
+        if ($selectedKelas) {
+            $siswaList = Siswa::query()
+                ->leftJoin('xp_siswa', 'xp_siswa.siswa_id', '=', 'siswa.siswa_id')
+                ->where('siswa.kelas_id', $selectedKelas->kelas_id)
+                ->orderBy('siswa.nama')
+                ->get(['siswa.siswa_id', 'siswa.nama', 'xp_siswa.total_xp'])
+                ->map(function ($siswa): object {
+                    $siswa->progress = LearningProgress::overallProgress((int) $siswa->siswa_id);
+                    $siswa->aktivitasTerakhir = DB::table('xp_aktivitas')
+                        ->where('siswa_id', $siswa->siswa_id)
+                        ->latest('updated_at')->value('updated_at');
+                    return $siswa;
+                });
+        }
+
+        return view('dashboard-guru', [
+            'kelasList' => $kelasList,
+            'selectedKelas' => $selectedKelas,
+            'siswaList' => $siswaList,
+            'totalSiswa' => $siswaList->count(),
+            'rataRataProgres' => $siswaList->isEmpty() ? 0 : (int) round($siswaList->avg('progress')),
+        ]);
+    }
+
     public function dashboardSiswa(Request $request): View
     {
         $siswa = Siswa::with('kelas')->where('nama', 'Dika')->first()
@@ -53,6 +84,7 @@ class SiswaController extends Controller
     {
         $sections = [
             'kelas' => ['title' => 'Kelas Saya', 'description' => 'Kelola kelas dan data siswa.'],
+            'siswa' => ['title' => 'Data Siswa', 'description' => 'Kelola data siswa dan kelasnya.'],
             'materi' => ['title' => 'Materi', 'description' => 'Pilih media pembelajaran untuk digunakan di kelas.'],
             'kuis' => ['title' => 'Kuis & Evaluasi', 'description' => 'Pantau kuis dan evaluasi belajar siswa.'],
             'aktivitas' => ['title' => 'Aktivitas Siswa', 'description' => 'Aktivitas dan hasil belajar terbaru.'],
@@ -66,7 +98,7 @@ class SiswaController extends Controller
         if ($bagian === 'materi') {
             $data['learningSections'] = LearningSections::all();
         }
-        if ($bagian === 'kelas') {
+        if (in_array($bagian, ['kelas', 'siswa'], true)) {
             $search = trim((string) $request->query('q', ''));
             $kelasList = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
             $requestedKelasId = $request->query('leaderboard_kelas');
@@ -95,7 +127,7 @@ class SiswaController extends Controller
         $kelasList = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
         $selectedKelas = $kelasList->first();
         return view('dashboard-guru-bagian', [
-            'bagian' => 'kelas', 'section' => ['title' => 'Kelas Saya', 'description' => 'Kelola kelas dan data siswa.'],
+            'bagian' => 'siswa', 'section' => ['title' => 'Data Siswa', 'description' => 'Kelola data siswa dan kelasnya.'],
             'kelasList' => $kelasList,
             'siswaList' => Siswa::with('kelas')->orderBy('nama')->paginate(10),
             'search' => '', 'kelasOptions' => Kelas::orderBy('nama_kelas')->get(), 'formSiswa' => new Siswa(),
@@ -109,7 +141,7 @@ class SiswaController extends Controller
         $kelasList = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
         $selectedKelas = $kelasList->first();
         return view('dashboard-guru-bagian', [
-            'bagian' => 'kelas', 'section' => ['title' => 'Kelas Saya', 'description' => 'Kelola kelas dan data siswa.'],
+            'bagian' => 'siswa', 'section' => ['title' => 'Data Siswa', 'description' => 'Kelola data siswa dan kelasnya.'],
             'kelasList' => $kelasList,
             'siswaList' => Siswa::with('kelas')->orderBy('nama')->paginate(10),
             'search' => '', 'kelasOptions' => Kelas::orderBy('nama_kelas')->get(), 'formSiswa' => $siswa,
@@ -121,19 +153,19 @@ class SiswaController extends Controller
     public function store(Request $request): RedirectResponse
     {
         Siswa::create($this->validatedData($request));
-        return redirect()->route('dashboard.guru.bagian', 'kelas')->with('success', 'Data siswa berhasil ditambahkan.');
+        return redirect()->route('dashboard.guru.bagian', 'siswa')->with('success', 'Data siswa berhasil ditambahkan.');
     }
 
     public function update(Request $request, Siswa $siswa): RedirectResponse
     {
         $siswa->update($this->validatedData($request));
-        return redirect()->route('dashboard.guru.bagian', 'kelas')->with('success', 'Data siswa berhasil diperbarui.');
+        return redirect()->route('dashboard.guru.bagian', 'siswa')->with('success', 'Data siswa berhasil diperbarui.');
     }
 
     public function destroy(Siswa $siswa): RedirectResponse
     {
         $siswa->delete();
-        return redirect()->route('dashboard.guru.bagian', 'kelas')->with('success', 'Data siswa berhasil dihapus.');
+        return redirect()->route('dashboard.guru.bagian', 'siswa')->with('success', 'Data siswa berhasil dihapus.');
     }
 
     private function validatedData(Request $request): array
