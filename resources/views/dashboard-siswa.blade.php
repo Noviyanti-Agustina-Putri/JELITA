@@ -18,13 +18,13 @@
         <section class="student-card"><span class="welcome-label">Profil siswa</span><strong>{{ $siswa->nama }} <span>🎉</span></strong><small>Siswa · {{ $siswa->kelas?->nama_kelas ?? 'Kelas belum ditentukan' }}</small></section>
         <nav aria-label="Navigasi utama">
             <p class="nav-label">MENU UTAMA</p>
-            <a class="nav-item" href="{{ route('belajar') }}"><span class="nav-icon">▤</span>Belajar<span class="nav-arrow">›</span></a>
+            <a class="nav-item" href="{{ route('belajar') }}"><span class="nav-icon">▤</span>Belajar</a>
             <a class="nav-item active" href="{{ route('dashboard.siswa') }}"><span class="nav-icon">⌂</span>Dashboard</a>
             <a class="nav-item" href="#leaderboard"><span class="nav-icon">★</span>Leaderboard Kelas</a>
             <a class="nav-item" href="#profil"><span class="nav-icon">⚙</span>Pengaturan</a>
             <a class="nav-item" href="#informasi"><span class="nav-icon">ⓘ</span>Informasi</a>
         </nav>
-        <div class="sidebar-bottom"><a class="logout" href="{{ url('/') }}"><span>↪</span>Keluar</a><small>JELITA · Media Belajar IPAS</small></div>
+        <div class="sidebar-bottom"><a class="logout" href="{{ url('/') }}">Keluar</a><small>JELITA · Media Belajar IPAS</small></div>
     </aside>
 
     <main class="main-content">
@@ -35,7 +35,7 @@
             <section class="progress-card"><div class="progress-copy"><div><span class="section-icon blue-icon">3</span><div><h2>Materi yang tersedia</h2><p>IPAS Kelas VI SD | Sistem Pernapasan</p></div></div><span class="progress-percent">{{ $overallProgress }}<small>% selesai</small></span></div><div class="progress-track"><span style="width: {{ $overallProgress }}%"></span></div><div class="progress-foot"><span>Progres tiga bagian pembelajaran</span><strong>Ayo mulai belajar!</strong></div></section>
 
             <section class="dashboard-grid">
-                <article class="panel profile-panel" id="profil"><div class="panel-heading"><div><span class="section-icon pink-icon">♡</span><h2>Profil Siswa</h2></div><button class="dots" aria-label="Opsi profil">•••</button></div><div class="profile-art"><div class="portrait"><span class="hair"></span><span class="face"></span><span class="body"></span></div><span class="art-sparkle sparkle-one">✦</span><span class="art-sparkle sparkle-two">✧</span></div><div class="profile-details"><div><strong>Nama</strong><span>{{ $siswa->nama }}</span></div><div><strong>NISN</strong><span>{{ $siswa->nisn }}</span></div><div><strong>Status</strong><span>Siswa</span></div><div><strong>Kelas</strong><span>{{ $siswa->kelas?->nama_kelas ?? 'Belum ditentukan' }}</span></div><div><strong>Total XP</strong><span>{{ number_format($totalXp, 0, ',', '.') }} XP</span></div></div><a class="edit-link" href="#profil">Lihat profil <span>→</span></a></article>
+                <article class="panel profile-panel" id="profil"><div class="panel-heading"><div><span class="section-icon pink-icon">♡</span><h2>Profil Siswa</h2></div><button class="dots" aria-label="Opsi profil">•••</button></div><div class="profile-art"><div class="portrait"><span class="hair"></span><span class="face"></span><span class="body"></span></div><span class="art-sparkle sparkle-one">✦</span><span class="art-sparkle sparkle-two">✧</span></div><div class="profile-details"><div><strong>Nama</strong><span>{{ $siswa->nama }}</span></div><div><strong>NISN</strong><span>{{ $siswa->nisn }}</span></div><div><strong>Status</strong><span>Siswa</span></div><div><strong>Kelas</strong><span>{{ $siswa->kelas?->nama_kelas ?? 'Belum ditentukan' }}</span></div><div><strong>Total XP</strong><span>{{ number_format($totalXp, 0, ',', '.') }} XP</span></div></div><a class="edit-link" href="#profil">Lihat profil</a></article>
 
                 <article class="panel grades-panel" id="materi"><div class="panel-heading"><div><span class="section-icon teal-icon">3</span><h2>Materi Belajar</h2></div><a class="text-link" href="{{ route('materi.index') }}">Lihat daftar materi</a></div><div class="grade-summary"><div><small>IPAS Kelas VI SD</small><strong class="material-summary">Sistem Pernapasan</strong></div><div class="grade-badge">3 bagian</div></div><div class="table-wrap"><table><thead><tr><th>Bagian</th><th>Fokus Materi</th><th>Progres</th><th>Akses</th></tr></thead><tbody>
                     @foreach ($learningSections as $key => $section)<tr><td><span class="type-dot pink-dot"></span>Bagian {{ strtoupper($key) }}</td><td>{{ $section['title'] }}</td><td>{{ $sectionProgress[$key] ?? 0 }}%</td><td><a class="status" href="{{ route('belajar', ['bagian' => $key]) }}">Mulai belajar</a></td></tr>@endforeach
