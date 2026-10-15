@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo.png') }}">
     <meta name="theme-color" content="#F5FAFF">
     <meta name="description" content="Materi IPAS Kelas VI SD tentang sistem pernapasan manusia.">
     <title>Daftar Materi - JELITA</title>
