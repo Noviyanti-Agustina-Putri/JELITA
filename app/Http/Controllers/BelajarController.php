@@ -13,8 +13,14 @@ use Illuminate\View\View;
 
 class BelajarController extends Controller
 {
-    public function show(string $bagian = 'a', string $aktivitas = 'materi'): View
+    public function show(?string $bagian = null, ?string $aktivitas = null): View
     {
+        if ($bagian === null && $aktivitas === null) {
+            return view('belajar-pendahuluan');
+        }
+
+        $bagian ??= 'a';
+        $aktivitas ??= 'materi';
         $sections = LearningSections::all();
         $sectionKey = ctype_digit($bagian)
             ? (LearningSections::legacyAliases()[(int) $bagian] ?? 'a')
