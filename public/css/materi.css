@@ -8,3 +8,6 @@
 
 :root{--blue:#6FA8DC;--blue-dark:#6FA8DC;--blue-pale:#F5FAFF;--page:#F5FAFF;--pink:#F4A6B8;--blush:#FCE4EC;--teal:#8DD3C7;--yellow:#F9D77E}
 body{background-color:#F5FAFF}
+
+/* Ukuran teks yang lebih nyaman dibaca pada kartu materi. */
+.eyebrow{font-size:10px}.intro-copy{font-size:14px;line-height:1.65}.topic-heading h2{font-size:16px}.topic-heading small{font-size:9px}.lesson-card,.activity-card{padding:20px}.lesson-tag{font-size:10px}.lesson-card h3,.activity-card h3{font-size:17px;line-height:1.4}.lesson-card p,.activity-card p{font-size:12px;line-height:1.7}.lesson-card ul{gap:8px;font-size:11px;line-height:1.5}.lesson-card>a,.activity-card>a{font-size:11px}@media(max-width:560px){.intro-copy{font-size:13px}.lesson-card,.activity-card{padding:18px}.lesson-card h3,.activity-card h3{font-size:17px}.lesson-card p,.activity-card p{font-size:12px}.lesson-card ul{font-size:11px}}
