@@ -108,6 +108,100 @@
 .gas-exchange-icon{display:grid;min-width:74px;height:56px;place-items:center;border-radius:11px;background:#e1f4ef;color:#438d7f;font-size:14px;font-weight:900}
 .comparison-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #e3effa;border-radius:11px;background:#fff}
 .breath-comparison{width:100%;min-width:560px;border-collapse:collapse;color:#536a82;font-size:10px;line-height:1.5}
+
+/* Bagian A: model anatomi dan indikator pernapasan interaktif */
+.anatomy-material{max-width:none;gap:16px}
+.anatomy-intro{margin:0;color:#536a82;font-size:12px;line-height:1.65}
+.anatomy-dashboard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);align-items:stretch;gap:14px}
+.anatomy-model-card,.breathing-control-card,.organ-picker-card{min-width:0;padding:16px;border:1px solid #e3effa;border-radius:14px;background:#fff}
+.anatomy-model-card{display:flex;flex-direction:column;gap:11px}
+.anatomy-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.anatomy-card-heading h3,.breathing-control-card h3,.organ-picker-card h3{margin:3px 0 0;color:#263B5E;font-size:15px;font-weight:900}
+.anatomy-card-heading .exploration-camera-button{min-height:34px;font-size:10px}
+.anatomy-viewer-wrap{position:relative;isolation:isolate;display:grid;min-height:390px;overflow:hidden;place-items:center;border:1px solid #e3effa;border-radius:13px;background:#F5FAFF}
+.anatomy-viewer-wrap model-viewer{position:relative;z-index:1;display:block;width:100%;height:390px;--poster-color:transparent;--min-hotspot-opacity:1;--max-hotspot-opacity:1;background:transparent}
+.anatomy-organ-hotspot{position:absolute;z-index:3;display:grid;width:20px;height:20px;min-width:20px;padding:0;place-items:center;overflow:visible;border:0;border-radius:50%;background:transparent;transform:translate(-50%,-50%);cursor:pointer}
+.anatomy-organ-hotspot[hidden]{display:none!important}
+.anatomy-marker-dot{display:block;width:10px;height:10px;border:2px solid #fff;border-radius:50%;background:#F4A6B8;box-shadow:0 1px 6px #263b5e66;transition:width .18s ease,height .18s ease,background .18s ease}
+.anatomy-organ-hotspot.is-selected .anatomy-marker-dot{width:16px;height:16px;background:#6FA8DC;box-shadow:0 0 0 5px #6fa8dc44,0 1px 6px #263b5e66;animation:organ-marker-pulse 1.5s ease-in-out infinite}
+.anatomy-marker-label{position:absolute;left:50%;bottom:19px;visibility:hidden;width:max-content;max-width:150px;padding:5px 8px;border:1px solid #cfe2f2;border-radius:8px;background:#fff;color:#263B5E;box-shadow:0 3px 9px #243b5a20;font-family:var(--font);font-size:10px;font-weight:900;line-height:1.25;text-align:center;transform:translateX(-50%);pointer-events:none}
+.anatomy-organ-hotspot.is-selected .anatomy-marker-label{visibility:visible}
+.airflow-route-anchor{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.airflow-route-overlay{position:absolute;inset:0;z-index:2;width:100%;height:100%;overflow:visible;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.anatomy-viewer-wrap.has-airflow .airflow-route-overlay{opacity:1}
+.airflow-stream-base,.airflow-stream-glint{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.airflow-stream-base{stroke:#65b6ed;stroke-width:7;opacity:.62;filter:drop-shadow(0 0 5px #65b6edaa)}
+.airflow-stream-glint{stroke:#087fe0;stroke-width:3;stroke-dasharray:24 700;animation:airflow-stream-flow 1.5s linear infinite}
+.airflow-display[data-phase="exhaling"]~.model-limit-note{color:#718096}
+@keyframes organ-marker-pulse{50%{box-shadow:0 0 0 8px #6fa8dc1c,0 1px 6px #263b5e66}}
+.torso-silhouette{position:absolute;z-index:0;inset:4% 13%;width:74%;height:92%;fill:#A8D8F0;fill-opacity:.11;stroke:#6FA8DC;stroke-opacity:.24;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.torso-silhouette,.anatomy-viewer-wrap model-viewer{transform-origin:50% 54%;transition:transform .9s ease-in-out}
+.silhouette-diaphragm{fill:none;stroke:#F9D77E;stroke-width:7;stroke-linecap:round;transition:opacity .55s ease-in-out}
+.silhouette-diaphragm.diaphragm-inhale{opacity:0}
+.silhouette-diaphragm.diaphragm-rest{opacity:1}
+.anatomy-viewer-wrap.is-inhaling .torso-silhouette{transform:scaleX(1.035) scaleY(1.01)}
+.anatomy-viewer-wrap.is-exhaling .torso-silhouette{transform:scaleX(.99) scaleY(.995)}
+.anatomy-viewer-wrap.is-inhaling model-viewer{transform:scale(1.025,1.015)}
+.anatomy-viewer-wrap.is-exhaling model-viewer{transform:scale(.99,.99)}
+.anatomy-viewer-wrap.is-inhaling .diaphragm-rest{opacity:0}
+.anatomy-viewer-wrap.is-inhaling .diaphragm-inhale{opacity:1}
+.anatomy-viewer-wrap.is-exhaling .diaphragm-rest{opacity:1}
+.anatomy-viewer-wrap.is-exhaling .diaphragm-inhale{opacity:0}
+.silhouette-caption{position:absolute;right:9px;bottom:8px;z-index:2;padding:4px 7px;border-radius:7px;background:#ffffffdc;color:#718096;font-size:9px;font-weight:800;pointer-events:none}
+.model-loading{position:absolute;z-index:2;top:12px;left:12px;max-width:80%;margin:0;padding:7px 10px;border:1px solid #dceaf6;border-radius:8px;background:#ffffffeb;color:#526b87;font-size:10px;line-height:1.4;pointer-events:none}
+.model-loading.is-loaded{opacity:0;transition:opacity .4s ease}
+.model-loading.is-error{top:auto;right:12px;bottom:38px;left:12px;max-width:none;border-color:#f0d8dc;background:#fff8f8;color:#9a5361;text-align:center;opacity:1}
+.airflow-display{display:grid;grid-template-columns:minmax(130px,.7fr) minmax(150px,1fr);align-items:center;gap:10px;padding:10px 12px;border:1px solid #dcecf7;border-radius:11px;background:#F5FAFF;color:#6FA8DC}
+.airflow-copy{display:grid;gap:4px}
+.airflow-copy strong{color:#263B5E;font-size:11px}.airflow-copy span{color:#718096;font-size:10px;line-height:1.45}
+.airflow-visual{width:100%;height:62px;overflow:visible;color:#6FA8DC}
+.airway-guide,.airflow-dashes{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.airway-guide{stroke-width:6;opacity:.2}.airflow-dashes{stroke-width:4;stroke-dasharray:24 700;animation:airflow-move 1.1s linear infinite;animation-play-state:paused}.airflow-display[data-phase="inhaling"] .airflow-dashes,.airflow-display[data-phase="exhaling"] .airflow-dashes{animation-play-state:running}
+.airflow-display[data-phase="exhaling"]{color:#F4A6B8}.airflow-display[data-phase="exhaling"] .airflow-dashes{animation-direction:reverse}.anatomy-viewer-wrap.is-exhaling .airflow-stream-base{stroke:#f3a2b5;filter:drop-shadow(0 0 5px #f3a2b5aa)}.anatomy-viewer-wrap.is-exhaling .airflow-stream-glint{stroke:#e85d83;animation-direction:reverse}
+.airflow-labels{grid-column:1/-1;display:flex;justify-content:space-between;gap:5px;color:#718096;font-size:9px;line-height:1.35;text-align:center}
+@keyframes airflow-move{to{stroke-dashoffset:-22}}
+@keyframes airflow-stream-flow{to{stroke-dashoffset:-724}}
+.model-limit-note{margin:0;color:#718096;font-size:10px;line-height:1.55}
+.anatomy-side-panel{display:grid;align-content:start;gap:12px;min-width:0}
+.breathing-control-card h3,.organ-picker-card h3{margin:0 0 11px}
+.anatomy-breath-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.anatomy-breath-buttons .breath-toggle{min-height:39px;margin:0;padding:8px;font-size:10px}
+.anatomy-breath-buttons #anatomyResetButton{grid-column:1/-1;border:1px solid #dce9f4;background:#fff;color:#568fc7}
+.anatomy-breath-buttons .breath-toggle[aria-pressed="true"]{outline:3px solid #6FA8DC55;outline-offset:1px;box-shadow:0 0 0 1px #fff inset}
+.breathing-explanation{margin-top:11px;padding:11px 12px;border-radius:10px;background:#FCE4EC}
+.breathing-explanation strong{color:#263B5E;font-size:11px}.breathing-explanation p{margin:4px 0 0;color:#52647c;font-size:10px;line-height:1.55}
+.organ-picker-card{display:grid;gap:10px}
+.organ-picker-card h3{margin:0}
+.anatomy-part-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.anatomy-part-button{min-width:0;min-height:34px;padding:6px 8px;border:1px solid #e3effa;border-radius:8px;background:#fff;color:#536a82;font:inherit;font-size:10px;font-weight:800;line-height:1.3;text-align:left;cursor:pointer}
+.anatomy-part-button:hover{border-color:#a8d8f0;background:#f5faff}
+.anatomy-part-button.is-selected{border-color:#6FA8DC;background:#eaf4fc;color:#286d9e;box-shadow:0 0 0 1px #6FA8DC inset}
+.anatomy-part-button:focus-visible,.detail-zoom-button:focus-visible,.zoom-dialog-close:focus-visible{outline:3px solid #6FA8DC77;outline-offset:2px}
+.anatomy-detail{min-height:142px;padding:12px;border:1px solid #e3effa;border-radius:10px;background:#F5FAFF}
+.detail-kicker{color:#8295a8;font-size:8px;font-weight:900;letter-spacing:1px}
+.anatomy-detail h4{margin:4px 0;color:#263B5E;font-size:15px;font-weight:900}
+.anatomy-detail p{margin:0;color:#536a82;font-size:10px;line-height:1.6}
+.detail-zoom-button{margin-top:9px;padding:7px 10px;border:1px solid #b9d9ed;border-radius:8px;background:#fff;color:#347ba9;font:inherit;font-size:10px;font-weight:900;cursor:pointer}
+.detail-zoom-button[hidden]{display:none}
+.anatomy-reading{display:grid;gap:13px;max-width:none;padding:17px;border:1px solid #e3effa;border-radius:13px;background:#fff}
+.anatomy-reading>h3{margin:0;color:#263B5E;font-size:16px;font-weight:900}
+.anatomy-reading>p{margin:0}
+.anatomy-reading .breath-compare-grid{margin:0}
+.anatomy-zoom-dialog{width:min(92vw,500px);max-width:500px;padding:22px;border:1px solid #dceaf6;border-radius:16px;background:#fff;color:#263B5E;box-shadow:0 18px 60px #263b5e30}
+.anatomy-zoom-dialog::backdrop{background:#263b5e66}
+.anatomy-zoom-dialog form{display:flex;justify-content:flex-end;margin:0 0 7px}
+.zoom-dialog-close{padding:6px 9px;border:1px solid #dce9f4;border-radius:8px;background:#fff;color:#526b87;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.anatomy-zoom-dialog h3{margin:5px 0 10px;color:#263B5E;font-size:18px}
+.anatomy-zoom-dialog>p{margin:9px 0 0;color:#536a82;font-size:11px;line-height:1.6}
+.anatomy-zoom-art{display:grid;min-height:200px;place-items:center;overflow:hidden;border-radius:12px;background:#F5FAFF}
+.anatomy-zoom-art svg{width:100%;max-height:250px}
+.zoom-branch{fill:none;stroke:#6FA8DC;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.alveoli-cluster circle{fill:#F4A6B8;stroke:#d67e95;stroke-width:2}
+.zoom-capillary{fill:none;stroke:#e57f83;stroke-width:5;stroke-linecap:round}
+.anatomy-zoom-art text{fill:#263B5E;font:12px 'Nunito',sans-serif;font-weight:800}
+@media(max-width:950px){.anatomy-dashboard{grid-template-columns:1fr}.anatomy-viewer-wrap,.anatomy-viewer-wrap model-viewer{height:420px;min-height:420px}.anatomy-side-panel{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}.airflow-display{grid-template-columns:1fr minmax(130px,.8fr)}}
+@media(max-width:560px){.anatomy-material{gap:12px}.anatomy-dashboard{gap:10px}.anatomy-model-card,.breathing-control-card,.organ-picker-card{padding:12px}.anatomy-card-heading h3,.breathing-control-card h3,.organ-picker-card h3{font-size:14px}.anatomy-viewer-wrap,.anatomy-viewer-wrap model-viewer{height:min(112vw,380px);min-height:280px}.anatomy-side-panel{grid-template-columns:1fr}.airflow-display{grid-template-columns:1fr minmax(100px,.8fr);gap:6px;padding:9px}.airflow-labels{font-size:8px}.anatomy-reading{padding:13px}.anatomy-reading .breath-compare-grid{grid-template-columns:1fr}.anatomy-zoom-dialog{padding:17px}.anatomy-zoom-art{min-height:165px}.anatomy-marker-label{max-width:115px;padding:4px 6px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.airflow-dashes,.airflow-stream-glint,.anatomy-organ-hotspot.is-selected .anatomy-marker-dot{animation:none}.model-loading.is-loaded,.torso-silhouette,.anatomy-viewer-wrap model-viewer,.silhouette-diaphragm,.anatomy-marker-dot{transition:none}}
 .breath-comparison caption{padding:12px;text-align:left;color:#243b5a;font-size:12px;font-weight:900}
 .breath-comparison th,.breath-comparison td{padding:10px 12px;border-top:1px solid #e9f0f6;text-align:left;vertical-align:top}
 .breath-comparison thead th{background:#f5faff;color:#477fae;font-weight:900}
@@ -192,3 +286,18 @@
 .step-connector{min-width:6px}
 @media(max-width:560px){.sidebar{padding-right:16px}.subtopic-button{padding:10px 7px}.subtopic-name strong{font-size:12px}.activity-list{margin-left:36px}.field-observation{padding:12px}.observation-checklist label{padding:10px;font-size:11px}}
 @media(max-width:560px){.activity-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.activity-step{width:100%;min-width:0;white-space:normal}.activity-step strong{white-space:normal;text-align:center}.step-connector{display:none}.lesson-card{width:100%}.lesson-content{width:100%}.observation-record{grid-template-columns:1fr}}
+
+/* Bagian A: daftar organ yang dapat dipilih pada tahap Eksplorasi */
+.exploration-viewer-shell .anatomy-hotspot{width:26px;height:26px;min-width:26px;pointer-events:auto;cursor:pointer}
+.exploration-viewer-shell .anatomy-hotspot.is-active{pointer-events:auto}
+.exploration-viewer-shell .anatomy-hotspot:not(.is-active) .anatomy-callout-label{visibility:hidden}
+.respiratory-exploration-panel{display:grid;align-content:start;gap:10px}
+.respiratory-exploration-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.respiratory-explore-part-button{min-width:0;min-height:36px;padding:7px 9px;border:1px solid #dce9f4;border-radius:8px;background:#fff;color:#536a82;font:inherit;font-size:10px;font-weight:800;line-height:1.3;text-align:left;cursor:pointer}
+.respiratory-explore-part-button:hover{border-color:#a8d8f0;background:#f5faff}
+.respiratory-explore-part-button.is-active{border-color:#6fa8dc;background:#eaf4fc;color:#286d9e;box-shadow:0 0 0 1px #6fa8dc inset}
+.respiratory-explore-part-button.is-visited:not(.is-active)::after{content:'✓';float:right;color:#438d7f}
+.respiratory-organ-detail{padding:12px;border:1px solid #e3effa;border-radius:10px;background:#fff}
+.respiratory-organ-detail h4{margin:5px 0;color:#243b5a;font-size:16px;font-weight:900}
+.respiratory-organ-detail p{margin:0;color:#536a82;font-size:11px;line-height:1.6}
+@media(max-width:560px){.respiratory-exploration-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

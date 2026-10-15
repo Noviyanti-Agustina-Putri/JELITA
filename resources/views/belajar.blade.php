@@ -14,7 +14,7 @@
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/belajar.js') }}" defer></script>
 </head>
-<body data-base-url="{{ route('belajar') }}" data-xp-url="{{ route('belajar.xp') }}" data-quiz-url="{{ route('belajar.kuis') }}" data-model-url="{{ asset('models/lungs_3d_model.glb') }}" data-initial-activity="{{ $aktivitas }}" data-initial-section="{{ $bagian }}" data-unlocked-through="{{ $unlockedThrough }}" data-section-title="{{ $sections[$bagian]['title'] }}">
+<body data-base-url="{{ route('belajar') }}" data-xp-url="{{ route('belajar.xp') }}" data-quiz-url="{{ route('belajar.kuis') }}" data-model-url="{{ asset('models/lungs_3d_model.glb') }}" data-materi-model-url="{{ asset('models/lung-anatomy-3d-model.glb') }}" data-initial-activity="{{ $aktivitas }}" data-initial-section="{{ $bagian }}" data-unlocked-through="{{ $unlockedThrough }}" data-section-title="{{ $sections[$bagian]['title'] }}">
     <div class="learning-app">
         <div class="drawer-scrim" id="drawerScrim"></div>
         <aside class="sidebar" id="learningSidebar" aria-label="Navigasi pembelajaran">

@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
     const stages = ['materi', 'eksplorasi', 'rangkuman', 'kuis'];
     const stageNames = { materi: 'Materi', eksplorasi: 'Eksplorasi', rangkuman: 'Rangkuman', kuis: 'Kuis' };
     const body = document.body;
@@ -26,12 +26,13 @@
         quizSubmitted: false,
         evalAnswers: [],
         explorationIndex: 0,
+        exploredOrganIndexes: new Set(),
         explorationPhases: new Set(),
         breathingPhase: 'normal',
     };
     let unlockedThrough = Number(body.dataset.unlockedThrough) || 0;
     const earnedStages = new Set();
-    const explorationParts = [
+    let explorationParts = [
         { name: 'Trakea', position: '0 0.83 0.19', normal: '0 0 1' },
         { name: 'Paru-paru kanan', position: '-0.27 0.37 0.16', normal: '0 0 1' },
         { name: 'Paru-paru kiri', position: '0.27 0.37 0.16', normal: '0 0 1' },
@@ -118,7 +119,7 @@
         if (breathingTimer !== null) window.clearTimeout(breathingTimer);
         breathingTimer = null;
         const toggle = document.getElementById('automaticBreathingToggle');
-        if (toggle) toggle.textContent = '▶ Mulai Bernapas';
+        if (toggle) toggle.textContent = 'â–¶ Mulai Bernapas';
         if (reset) setBreathingPhase('normal');
     }
 
@@ -141,22 +142,140 @@
         });
     }
 
-    function setMateriBreathingPhase(phase) {
-        const diagram = document.getElementById('materiRespirationDiagram');
-        if (!diagram) return;
-        diagram.classList.remove('is-normal', 'is-inhaling', 'is-exhaling');
-        diagram.classList.add(phase === 'inhaling' ? 'is-inhaling' : phase === 'exhaling' ? 'is-exhaling' : 'is-normal');
-        document.getElementById('materiBreathStatus').textContent = phase === 'inhaling'
-            ? 'Inspirasi: udara masuk'
-            : phase === 'exhaling' ? 'Ekspirasi: udara keluar' : 'Pilih gerakan untuk mulai mengamati.';
-        document.getElementById('materiInhaleButton').setAttribute('aria-pressed', String(phase === 'inhaling'));
-        document.getElementById('materiExhaleButton').setAttribute('aria-pressed', String(phase === 'exhaling'));
-    }
+    const respiratoryParts = [
+        { name: 'Hidung', position: '-0.18 0.84 0.15', description: 'Udara dapat masuk melalui hidung. Rambut halus dan lendir membantu menyaring sebagian debu, sementara udara juga dihangatkan dan dilembapkan.' },
+        { name: 'Faring', position: '-0.08 0.77 0.15', description: 'Faring adalah bagian di belakang rongga hidung dan mulut yang menjadi jalur udara menuju laring.' },
+        { name: 'Laring', position: '-0.025 0.68 0.15', description: 'Laring menghubungkan faring dengan trakea dan menjadi bagian dari saluran udara.' },
+        { name: 'Trakea', position: '0 0.55 0.15', description: 'Trakea adalah saluran yang membawa udara dari laring menuju bronkus. Di dalamnya terdapat lendir dan rambut getar yang membantu menangkap partikel.' },
+        { name: 'Paru-paru kanan', position: '-0.12 0.34 0.14', description: 'Paru-paru kanan berada di sisi kanan tubuh orang yang bernapas. Di dalam paru-paru, bronkus bercabang menjadi saluran yang lebih kecil.' },
+        { name: 'Paru-paru kiri', position: '0.12 0.34 0.14', description: 'Paru-paru kiri berada di sisi kiri tubuh orang yang bernapas. Kedua paru-paru menjadi tempat berakhirnya cabang saluran udara.' },
+        { name: 'Bronkiolus', position: '-0.10 0.42 0.15', description: 'Bronkiolus adalah cabang kecil dari bronkus di dalam paru-paru. Saluran ini membawa udara menuju alveoli.', zoom: 'bronkiolus' },
+        { name: 'Alveolus', position: '0.16 0.34 0.15', description: 'Alveolus (jamak: alveoli) adalah kantung udara kecil di paru-paru. Di sinilah oksigen berpindah ke darah dan karbon dioksida berpindah dari darah ke udara. Titik ini menunjukkan area di paru-paru; alveolus tidak tampak terpisah pada model torso.', zoom: 'alveolus' },
+        { name: 'Diafragma', position: '0 0.13 0.14', description: 'Diafragma adalah otot di bawah paru-paru. Saat inspirasi diafragma berkontraksi, turun, dan mendatar; saat ekspirasi diafragma relaksasi dan naik kembali.' },
+    ];
+    explorationParts = respiratoryParts.map((part) => ({ ...part, normal: '0 0 1' }));
 
-    function bindMateriBreathingAnimation() {
-        document.getElementById('materiInhaleButton')?.addEventListener('click', () => setMateriBreathingPhase('inhaling'));
-        document.getElementById('materiExhaleButton')?.addEventListener('click', () => setMateriBreathingPhase('exhaling'));
-        document.getElementById('materiBreathResetButton')?.addEventListener('click', () => setMateriBreathingPhase('normal'));
+    function renderAnatomyMaterial() {
+        title.textContent = 'Proses Tarik dan Embuskan Napas';
+        eyebrow.textContent = 'MATERI PEMBELAJARAN';
+        pageCount.textContent = 'Gulir ke bawah';
+        const airflowRoutes = [
+            [[-.18, .84, .155], [-.12, .80, .155], [-.08, .77, .155], [-.025, .68, .155], [0, .55, .155], [-.075, .45, .15], [-.16, .34, .14]],
+            [[-.18, .84, .155], [-.12, .80, .155], [-.08, .77, .155], [-.025, .68, .155], [0, .55, .155], [.075, .45, .15], [.16, .34, .14]],
+        ];
+        const airflowAnchors = airflowRoutes.map((route, routeIndex) => route.map((point, pointIndex) => `<span class="airflow-route-anchor" slot="hotspot-flow-${routeIndex}-${pointIndex}" data-position="${point.join(' ')}" data-normal="0 0 1" aria-hidden="true"></span>`).join('')).join('');
+        const airflowStreams = airflowRoutes.map((_, index) => `<path class="airflow-stream-base" data-flow-path="${index}"/><path class="airflow-stream-glint" data-flow-path="${index}"/>`).join('');
+        content.innerHTML = `<div class="material-stream subtopic-two-material anatomy-material">
+            <p class="anatomy-intro">Pilih gerakan untuk melihat arah aliran udara dan perubahan saat bernapas. Putar atau perbesar model untuk mengamatinya dari berbagai sisi.</p>
+            <div class="anatomy-dashboard">
+                <section class="anatomy-model-card" aria-label="Model 3D sistem pernapasan">
+                    <div class="anatomy-card-heading"><div><span class="section-eyebrow">MODEL 3D</span><h3>Sistem Pernapasan</h3></div><button class="exploration-camera-button" id="resetAnatomyViewButton" type="button">Atur ulang tampilan</button></div>
+                    <div class="anatomy-viewer-wrap">
+                        <svg class="torso-silhouette" viewBox="0 0 420 440" aria-hidden="true"><path class="torso-outline" d="M174 24 C174 55 168 67 152 77 C132 88 100 87 77 103 C55 118 49 151 40 188 C29 233 17 278 27 307 C35 329 59 339 88 344 L104 422 L316 422 L332 344 C361 339 385 329 393 307 C403 278 391 233 380 188 C371 151 365 118 343 103 C320 87 288 88 268 77 C252 67 246 55 246 24 L228 24 C226 53 221 69 210 70 C199 69 194 53 192 24 Z"/><path class="silhouette-diaphragm diaphragm-rest" d="M112 320 Q210 275 308 320"/><path class="silhouette-diaphragm diaphragm-inhale" d="M112 320 Q210 333 308 320"/></svg>
+                        <model-viewer id="anatomyModel" src="${body.dataset.materiModelUrl}" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.25" camera-orbit="0deg 75deg auto" loading="lazy" alt="Model 3D anatomi sistem pernapasan dari file GLB JeLiTa">${airflowAnchors}</model-viewer>
+                        <svg class="airflow-route-overlay" id="airflowRouteOverlay" aria-hidden="true" preserveAspectRatio="none">${airflowStreams}</svg>
+                        <p class="model-loading" id="anatomyModelMessage" role="status" aria-live="polite">Memuat model 3Dâ€¦</p>
+                        <span class="silhouette-caption">Siluet tubuh bagian atas</span>
+                    </div>
+                    <div class="airflow-display" id="airflowDisplay" data-phase="normal">
+                        <div class="airflow-copy"><strong>Indikator alur udara</strong><span id="airflowStatus" aria-live="polite">Pilih gerakan untuk mulai mengamati.</span></div>
+                        <svg class="airflow-visual" viewBox="0 0 320 86" role="img" aria-label="Ilustrasi bercabang jalur udara dari hidung melalui saluran napas menuju paru-paru"><defs><marker id="airflowArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="currentColor"/></marker></defs><path class="airway-guide" d="M160 8 V42 M160 42 C160 56 96 53 82 75 M160 42 C160 56 224 53 238 75"/><path class="airflow-dashes" d="M160 8 V42 M160 42 C160 56 96 53 82 75 M160 42 C160 56 224 53 238 75" marker-end="url(#airflowArrow)"/></svg>
+                        <div class="airflow-labels"><span>Hidung</span><span>Faring Â· laring Â· trakea</span><span>Bronkus dan cabangnya di paru-paru</span></div>
+                    </div>
+                    <p class="model-limit-note">Garis aliran menunjukkan jalur udara dari hidung melewati saluran napas hingga menuju paru-paru. Tekan tombol napas untuk mengamati prosesnya.</p>
+                </section>
+                <aside class="anatomy-side-panel">
+                    <section class="breathing-control-card" aria-labelledby="breathingControlTitle">
+                        <h3 id="breathingControlTitle">Gerak Pernapasan</h3>
+                        <div class="breathing-buttons anatomy-breath-buttons"><button class="breath-toggle" id="anatomyInhaleButton" type="button" aria-pressed="false">Tarik Napas</button><button class="breath-toggle breath-secondary" id="anatomyExhaleButton" type="button" aria-pressed="false">Embuskan Napas</button><button class="breath-toggle breath-reset" id="anatomyResetButton" type="button">Atur Ulang</button></div>
+                        <div class="breathing-explanation" aria-live="polite"><strong id="breathingStateTitle">Pilih gerakan napas</strong><p id="breathingStateCopy">Gunakan tombol untuk mengamati arah udara dan membaca perubahan pada diafragma serta rongga dada.</p></div>
+                    </section>
+                </aside>
+            </div>
+            <p class="source-note">Keterangan anatomi diringkas untuk pembelajaran; mohon cocokkan redaksinya dengan buku IPAS Kelas VI Bab 2 sebelum digunakan sebagai materi final.</p>
+            <article class="material-reading anatomy-reading"><h3>Bagaimana udara bergerak?</h3><p>Udara masuk melalui hidung atau mulut, lalu melewati faring, laring, dan trakea. Trakea bercabang menjadi bronkus, kemudian menjadi bronkiolus yang lebih kecil di dalam paru-paru. Udara mencapai alveoli melalui banyak cabang saluran tersebut.</p><div class="breath-compare-grid"><section class="breath-info-card inhale-info"><span class="section-eyebrow">SAAT MENARIK NAPAS</span><h3>Inspirasi</h3><p>Diafragma berkontraksi, turun, dan menjadi lebih mendatar. Rongga dada membesar sehingga paru-paru mengembang dan udara bergerak masuk.</p></section><section class="breath-info-card exhale-info"><span class="section-eyebrow">SAAT MENGEMBUSKAN NAPAS</span><h3>Ekspirasi</h3><p>Diafragma relaksasi dan naik kembali. Rongga dada mengecil sehingga paru-paru mengempis dan udara bergerak keluar.</p></section></div><section class="gas-exchange-card"><span class="gas-exchange-icon" aria-hidden="true">Oâ‚‚ â†” COâ‚‚</span><div><h3>Pertukaran gas di alveoli</h3><p>Oksigen dari udara berpindah ke darah, sementara karbon dioksida berpindah dari darah ke alveoli untuk dikeluarkan.</p></div></section></article>
+
+        </div>`;
+        const model = document.getElementById('anatomyModel');
+        const modelMessage = document.getElementById('anatomyModelMessage');
+        model.addEventListener('load', () => {
+            modelReady = true;
+            if (state.breathingPhase !== 'normal' && flowFrame === null) flowFrame = window.requestAnimationFrame(animateAirflow);
+            modelMessage.textContent = 'Model 3D siap. Geser untuk memutar, cubit atau gunakan scroll untuk memperbesar.';
+            modelMessage.classList.add('is-loaded');
+        });
+        model.addEventListener('progress', (event) => {
+            const progress = Math.round((event.detail?.totalProgress ?? 0) * 100);
+            if (progress > 0 && progress < 100) modelMessage.textContent = `Memuat model 3Dâ€¦ ${progress}%`;
+        });
+        model.addEventListener('error', () => { modelMessage.textContent = 'Model 3D belum dapat dimuat. Keterangan bagian dan materi tetap dapat digunakan.'; modelMessage.classList.add('is-error'); });
+        const airflowAnchorsOnModel = airflowRoutes.map((route, routeIndex) => route.map((_, pointIndex) => model.querySelector(`[slot="hotspot-flow-${routeIndex}-${pointIndex}"]`)));
+        const airflowOverlay = document.getElementById('airflowRouteOverlay');
+        const airflowPaths = [...airflowOverlay.querySelectorAll('[data-flow-path]')];
+        let modelReady = false;
+        let flowFrame = null;
+        const drawAirflowRoutes = () => {
+            if (!modelReady) return;
+            const bounds = airflowOverlay.getBoundingClientRect();
+            airflowOverlay.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
+            airflowAnchorsOnModel.forEach((anchors, routeIndex) => {
+                const points = anchors.map((anchor) => {
+                    const pointBounds = anchor.getBoundingClientRect();
+                    return [pointBounds.left + pointBounds.width / 2 - bounds.left, pointBounds.top + pointBounds.height / 2 - bounds.top];
+                });
+                if (points.some(([x, y]) => !Number.isFinite(x) || !Number.isFinite(y))) return;
+                let d = `M ${points[0][0]} ${points[0][1]}`;
+                for (let index = 1; index < points.length - 1; index++) {
+                    const midpoint = [(points[index][0] + points[index + 1][0]) / 2, (points[index][1] + points[index + 1][1]) / 2];
+                    d += ` Q ${points[index][0]} ${points[index][1]} ${midpoint[0]} ${midpoint[1]}`;
+                }
+                d += ` L ${points.at(-1)[0]} ${points.at(-1)[1]}`;
+                airflowPaths.filter((path) => Number(path.dataset.flowPath) === routeIndex).forEach((path) => path.setAttribute('d', d));
+            });
+        };
+        const animateAirflow = (time) => {
+            if (!model.isConnected || state.breathingPhase === 'normal') { flowFrame = null; return; }
+            drawAirflowRoutes();
+            flowFrame = window.requestAnimationFrame(animateAirflow);
+        };
+        const syncAirflow = (phase) => {
+            document.querySelector('.anatomy-viewer-wrap')?.classList.toggle('has-airflow', phase !== 'normal');
+            if (phase === 'normal') {
+                if (flowFrame !== null) window.cancelAnimationFrame(flowFrame);
+                flowFrame = null;
+            } else {
+                if (flowFrame === null) flowFrame = window.requestAnimationFrame(animateAirflow);
+            }
+        };
+        const setBreathing = (phase) => {
+            state.breathingPhase = phase;
+            const inhale = phase === 'inhaling';
+            const exhale = phase === 'exhaling';
+            const display = document.getElementById('airflowDisplay');
+            const viewerWrap = document.querySelector('.anatomy-viewer-wrap');
+            display.dataset.phase = phase;
+            viewerWrap.classList.toggle('is-inhaling', inhale);
+            viewerWrap.classList.toggle('is-exhaling', exhale);
+            syncAirflow(phase);
+            document.getElementById('anatomyInhaleButton').setAttribute('aria-pressed', String(inhale));
+            document.getElementById('anatomyExhaleButton').setAttribute('aria-pressed', String(exhale));
+            document.getElementById('breathingStateTitle').textContent = inhale ? 'Tarik napas (inspirasi)' : exhale ? 'Embuskan napas (ekspirasi)' : 'Pilih gerakan napas';
+            document.getElementById('breathingStateCopy').textContent = inhale
+                ? 'Udara bergerak masuk dari hidung, melewati faring, laring, dan trakea, lalu bercabang menuju kedua paru-paru. Diafragma berkontraksi, turun, dan mendatar; rongga dada membesar.'
+                : exhale
+                    ? 'Udara bergerak dari paru-paru melalui cabang saluran pernapasan, trakea, lalu keluar melalui hidung. Diafragma relaksasi dan naik; rongga dada mengecil.'
+                : 'Pilih gerakan napas. Garis aliran udara akan tampak bergerak mulai dari hidung pada model.';
+            document.getElementById('airflowStatus').textContent = inhale ? 'Dari hidung, udara bergerak menuju paru-paru.' : exhale ? 'Udara bergerak dari paru-paru keluar melalui hidung.' : 'Pilih gerakan untuk mulai mengamati.';
+        };
+        document.getElementById('anatomyInhaleButton').addEventListener('click', () => setBreathing('inhaling'));
+        document.getElementById('anatomyExhaleButton').addEventListener('click', () => setBreathing('exhaling'));
+        document.getElementById('anatomyResetButton').addEventListener('click', () => setBreathing('normal'));
+        setBreathing('normal');
+        document.getElementById('resetAnatomyViewButton').addEventListener('click', () => {
+            model.cameraOrbit = '0deg 75deg auto'; model.cameraTarget = 'auto'; model.fieldOfView = 'auto'; model.jumpCameraToGoal(); setBreathing('normal');
+        });
+        navigationHint.textContent = 'Selesai mengamati proses napas? Lanjutkan ke eksplorasi organ.';
+        nextButton.innerHTML = 'Selanjutnya: Eksplorasi Organ';
     }
 
     function renderMaterial() {
@@ -179,31 +298,21 @@
             return;
         }
         if (sectionKey === 'a') {
-            title.textContent = 'Proses Inspirasi dan Ekspirasi';
-            eyebrow.textContent = 'MATERI PEMBELAJARAN';
-            pageCount.textContent = 'Gulir ke bawah';
-            content.innerHTML = `<div class="material-stream subtopic-two-material"><article class="material-reading"><p>Bernapas terdiri atas dua gerakan: <strong>inspirasi</strong> (menarik napas) dan <strong>ekspirasi</strong> (mengembuskan napas). Perubahan gerak diafragma mengubah ukuran rongga dada sehingga udara bergerak masuk atau keluar.</p><div class="airway-flow" aria-label="Jalur udara saat inspirasi"><span>Hidung atau mulut</span><b aria-hidden="true">→</b><span>Tenggorokan</span><b aria-hidden="true">→</b><span>Bronkus</span><b aria-hidden="true">→</b><span>Paru-paru</span></div><div class="breath-compare-grid"><section class="breath-info-card inhale-info"><span class="section-eyebrow">SAAT MENARIK NAPAS</span><h3>Inspirasi</h3><p>Diafragma berkontraksi, turun, dan menjadi lebih mendatar. Rongga dada membesar, paru-paru mengembang, lalu udara masuk melalui hidung atau mulut menuju paru-paru.</p></section><section class="breath-info-card exhale-info"><span class="section-eyebrow">SAAT MENGEMBUSKAN NAPAS</span><h3>Ekspirasi</h3><p>Diafragma relaksasi, naik, dan kembali melengkung. Rongga dada mengecil, paru-paru mengempis, lalu udara keluar melalui saluran pernapasan dan hidung atau mulut.</p></section></div><section class="gas-exchange-card"><span class="gas-exchange-icon" aria-hidden="true">O₂ ⇄ CO₂</span><div><h3>Pertukaran gas di alveoli</h3><p>Di alveoli, oksigen dari udara berpindah ke darah. Karbon dioksida berpindah dari darah ke alveoli untuk dikeluarkan saat ekspirasi.</p></div></section><div class="comparison-table-wrap"><table class="breath-comparison"><caption>Perbandingan inspirasi dan ekspirasi</caption><thead><tr><th>Hal yang diamati</th><th>Inspirasi</th><th>Ekspirasi</th></tr></thead><tbody><tr><th>Arah udara</th><td>Masuk</td><td>Keluar</td></tr><tr><th>Diafragma</th><td>Berkontraksi, turun dan mendatar</td><td>Relaksasi, naik dan melengkung</td></tr><tr><th>Rongga dada</th><td>Membesar</td><td>Mengecil</td></tr><tr><th>Paru-paru</th><td>Mengembang</td><td>Mengempis</td></tr></tbody></table></div></article></div>`;
-            content.insertAdjacentHTML('afterbegin', `<section class="organ-overview"><h3>Organ yang dilalui udara</h3><ul><li><strong>Hidung</strong> menyaring, menghangatkan, dan melembapkan udara.</li><li><strong>Laring dan trakea</strong> menjadi saluran udara menuju bronkus.</li><li><strong>Bronkus dan bronkiolus</strong> menyalurkan udara ke paru-paru dan alveoli.</li><li><strong>Alveoli</strong> menjadi tempat pertukaran gas.</li></ul><p class="source-note">Sumber: Buku IPAS untuk SD/MI Kelas VI, Bab 2, halaman 37-43.</p></section>`);
-            content.querySelector('.material-reading').insertAdjacentHTML('beforeend', `<section class="breath-exploration materi-breathing-animation" aria-labelledby="materiBreathingTitle"><div><span class="section-eyebrow">ANIMASI ALUR PERNAPASAN</span><h3 id="materiBreathingTitle">Amati Inspirasi dan Ekspirasi</h3><p class="explore-instruction">Pilih gerakan untuk melihat arah aliran udara dan perubahan paru-paru serta diafragma.</p></div><div class="respiration-explorer"><div class="respiration-diagram is-normal" id="materiRespirationDiagram"><svg viewBox="0 0 640 390" role="img" aria-labelledby="materiDiagramTitle materiDiagramDesc"><title id="materiDiagramTitle">Animasi alur udara saat bernapas</title><desc id="materiDiagramDesc">Udara melewati hidung dan saluran napas ke paru-paru. Paru-paru dan diafragma berubah saat inspirasi dan ekspirasi.</desc><defs><marker id="airArrowIn" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6FA8DC"/></marker><marker id="airArrowOut" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F4A6B8"/></marker></defs><path class="torso-outline" d="M205 65 Q320 15 435 65 L470 285 Q320 350 170 285 Z"/><path class="airway" d="M320 54 L320 153 M320 153 L237 184 M320 153 L403 184"/><path class="lung-shape lung-left" d="M300 163 C263 151 216 169 203 219 C193 258 218 281 270 267 C300 258 306 212 300 163 Z"/><path class="lung-shape lung-right" d="M340 163 C377 151 424 169 437 219 C447 258 422 281 370 267 C340 258 334 212 340 163 Z"/><path class="airflow airflow-in" marker-end="url(#airArrowIn)" d="M320 18 L320 132 M315 145 L246 174 M325 145 L394 174"/><path class="airflow airflow-out" marker-end="url(#airArrowOut)" d="M246 174 L315 145 M394 174 L325 145 M320 132 L320 18"/><path class="diaphragm diaphragm-flat" d="M212 291 Q320 301 428 291"/><path class="diaphragm diaphragm-curved" d="M212 282 Q320 339 428 282"/><text x="320" y="35" text-anchor="middle" class="diagram-label">Hidung / mulut</text><text x="320" y="365" text-anchor="middle" class="diagram-label">Diafragma</text></svg><div class="airflow-legend"><span class="legend-in">Udara masuk</span><span class="legend-out">Udara keluar</span></div></div><aside class="respiration-state-panel"><span class="section-eyebrow">GERAK PERNAPASAN</span><p id="materiBreathStatus" aria-live="polite">Pilih gerakan untuk mulai mengamati.</p><div class="breathing-buttons exploration-breath-buttons"><button class="breath-toggle" id="materiInhaleButton" type="button" aria-pressed="false">Tarik Napas</button><button class="breath-toggle breath-secondary" id="materiExhaleButton" type="button" aria-pressed="false">Embuskan Napas</button><button class="breath-toggle breath-reset" id="materiBreathResetButton" type="button">Atur Ulang</button></div></aside></div></section>`);
-            bindMateriBreathingAnimation();
-            content.insertAdjacentHTML('beforeend', `<section class="inline-animation interactive-lungs" aria-labelledby="animationHeading"><div class="interactive-lungs-copy"><span class="section-eyebrow">MODEL 3D INTERAKTIF</span><h3 id="animationHeading">Jelajahi Paru-Paru</h3><p>Putar paru-paru untuk melihat bentuknya dari berbagai sisi dan amati bagaimana paru-paru mengembang saat menarik napas.</p></div><div class="lung-viewer-shell"><div class="lung-viewer-stage" id="lungViewerStage"><model-viewer src="${body.dataset.modelUrl}" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D interaktif paru-paru"></model-viewer></div><span class="viewer-hint" aria-hidden="true">Dapat diputar 360°</span></div><div class="breathing-controls"><div class="breathing-status" aria-live="polite"><span>Status Pernapasan</span><strong id="breathingStatus">Normal</strong></div><div class="breathing-buttons"><button class="breath-toggle" id="inhaleButton" type="button">Tarik Napas</button><button class="breath-toggle breath-secondary" id="exhaleButton" type="button">Embuskan Napas</button><button class="breath-toggle breath-automatic" id="automaticBreathingToggle" type="button">Mulai Bernapas Otomatis</button></div></div></section>`);
-            navigationHint.textContent = 'Selesai membaca materi? Lanjutkan ke eksplorasi napas.';
-            nextButton.innerHTML = 'Selanjutnya: Eksplorasi';
-            bindLungAnimationControls();
+            renderAnatomyMaterial();
             return;
         }
         title.textContent = 'Organ Pernapasan Manusia';
         eyebrow.textContent = 'MATERI PEMBELAJARAN';
         pageCount.textContent = 'Gulir ke bawah';
-        content.innerHTML = `<div class="material-stream"><article class="material-reading"><p>Manusia bernapas dengan bantuan beberapa organ yang bekerja bersama. Udara masuk melalui <strong>hidung</strong>, tempat debu disaring oleh rambut halus dan lendir. Setelah itu, udara melewati <strong>faring</strong> di belakang hidung dan mulut.</p><p>Dari faring, udara bergerak melalui <strong>tenggorokan</strong> menuju dua cabang yang disebut <strong>bronkus</strong>. Bronkus membawa udara ke paru-paru kanan dan kiri. Di dalam paru-paru, salurannya bercabang menjadi bagian-bagian yang lebih kecil.</p><p>Di ujung saluran kecil itu terdapat <strong>alveolus</strong>, kantung udara tempat oksigen masuk ke darah dan karbon dioksida berpindah dari darah untuk dikeluarkan.</p><p>Di bawah paru-paru terdapat <strong>diafragma</strong>, otot yang membantu proses bernapas. Saat menarik napas, diafragma bergerak turun dan paru-paru mengembang. Saat membuang napas, diafragma bergerak naik dan paru-paru mengempis.</p></article><section class="inline-animation interactive-lungs" aria-labelledby="animationHeading"><div class="interactive-lungs-copy"><span class="section-eyebrow">MODEL 3D INTERAKTIF</span><h3 id="animationHeading">Jelajahi Paru-Paru</h3><p>Putar paru-paru untuk melihat bentuknya dari berbagai sisi dan amati bagaimana paru-paru mengembang saat menarik napas.</p></div><div class="lung-viewer-shell"><div class="lung-viewer-stage" id="lungViewerStage"><model-viewer src="${body.dataset.modelUrl}" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D interaktif paru-paru"></model-viewer></div><span class="viewer-hint" aria-hidden="true">↻ Dapat diputar 360°</span></div><div class="breathing-controls"><div class="breathing-status" aria-live="polite"><span>Status Pernapasan</span><strong id="breathingStatus">Normal</strong></div><div class="breathing-buttons"><button class="breath-toggle" id="inhaleButton" type="button">Tarik Napas</button><button class="breath-toggle breath-secondary" id="exhaleButton" type="button">Hembuskan Napas</button><button class="breath-toggle breath-automatic" id="automaticBreathingToggle" type="button">▶ Mulai Bernapas</button></div></div></section></div>`;
+        content.innerHTML = `<div class="material-stream"><article class="material-reading"><p>Manusia bernapas dengan bantuan beberapa organ yang bekerja bersama. Udara masuk melalui <strong>hidung</strong>, tempat debu disaring oleh rambut halus dan lendir. Setelah itu, udara melewati <strong>faring</strong> di belakang hidung dan mulut.</p><p>Dari faring, udara bergerak melalui <strong>tenggorokan</strong> menuju dua cabang yang disebut <strong>bronkus</strong>. Bronkus membawa udara ke paru-paru kanan dan kiri. Di dalam paru-paru, salurannya bercabang menjadi bagian-bagian yang lebih kecil.</p><p>Di ujung saluran kecil itu terdapat <strong>alveolus</strong>, kantung udara tempat oksigen masuk ke darah dan karbon dioksida berpindah dari darah untuk dikeluarkan.</p><p>Di bawah paru-paru terdapat <strong>diafragma</strong>, otot yang membantu proses bernapas. Saat menarik napas, diafragma bergerak turun dan paru-paru mengembang. Saat membuang napas, diafragma bergerak naik dan paru-paru mengempis.</p></article><section class="inline-animation interactive-lungs" aria-labelledby="animationHeading"><div class="interactive-lungs-copy"><span class="section-eyebrow">MODEL 3D INTERAKTIF</span><h3 id="animationHeading">Jelajahi Paru-Paru</h3><p>Putar paru-paru untuk melihat bentuknya dari berbagai sisi dan amati bagaimana paru-paru mengembang saat menarik napas.</p></div><div class="lung-viewer-shell"><div class="lung-viewer-stage" id="lungViewerStage"><model-viewer src="${body.dataset.modelUrl}" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D interaktif paru-paru"></model-viewer></div><span class="viewer-hint" aria-hidden="true">â†» Dapat diputar 360Â°</span></div><div class="breathing-controls"><div class="breathing-status" aria-live="polite"><span>Status Pernapasan</span><strong id="breathingStatus">Normal</strong></div><div class="breathing-buttons"><button class="breath-toggle" id="inhaleButton" type="button">Tarik Napas</button><button class="breath-toggle breath-secondary" id="exhaleButton" type="button">Hembuskan Napas</button><button class="breath-toggle breath-automatic" id="automaticBreathingToggle" type="button">â–¶ Mulai Bernapas</button></div></div></section></div>`;
         navigationHint.textContent = 'Selesai membaca materi dan mencoba animasinya? Lanjutkan ke eksplorasi.';
-        nextButton.innerHTML = 'Selanjutnya: Eksplorasi';
+        nextButton.innerHTML = 'Selanjutnya: Eksplorasi Organ';
         document.getElementById('inhaleButton').addEventListener('click', () => { stopAutomaticBreathing(false); setBreathingPhase('inhaling'); });
         document.getElementById('exhaleButton').addEventListener('click', () => { stopAutomaticBreathing(false); setBreathingPhase('exhaling'); });
         document.getElementById('automaticBreathingToggle').addEventListener('click', (event) => {
             if (breathingTimer !== null) { stopAutomaticBreathing(); return; }
             const toggle = event.currentTarget;
-            toggle.textContent = '■ Berhenti Bernapas';
+            toggle.textContent = 'â–  Berhenti Bernapas';
             const cycle = () => {
                 if (!document.getElementById('lungViewerStage')) { stopAutomaticBreathing(false); return; }
                 setBreathingPhase('inhaling');
@@ -244,7 +353,7 @@
             title.textContent = 'Coba Tarik dan Embuskan Napas';
             eyebrow.textContent = 'EKSPLORASI';
             pageCount.textContent = '2 dari 4';
-            content.innerHTML = `<div class="breath-exploration"><p class="explore-instruction">Pilih salah satu tombol dan amati arah udara, perubahan paru-paru, serta gerak diafragma. Paru-paru mengikuti perubahan rongga dada; paru-paru bukan otot yang memompa udara.</p><div class="respiration-explorer"><div class="respiration-diagram is-normal" id="respirationDiagram"><svg viewBox="0 0 640 390" role="img" aria-labelledby="breathDiagramTitle breathDiagramDesc"><title id="breathDiagramTitle">Model gerak udara, paru-paru, dan diafragma</title><desc id="breathDiagramDesc">Saluran napas bercabang menuju paru-paru kanan dan kiri. Garis diafragma berada di bawah paru-paru.</desc><defs><marker id="airArrowIn" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6FA8DC"/></marker><marker id="airArrowOut" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F4A6B8"/></marker></defs><path class="torso-outline" d="M205 65 Q320 15 435 65 L470 285 Q320 350 170 285 Z"/><path class="airway" d="M320 54 L320 153 M320 153 L237 184 M320 153 L403 184"/><path class="lung-shape lung-left" d="M300 163 C263 151 216 169 203 219 C193 258 218 281 270 267 C300 258 306 212 300 163 Z"/><path class="lung-shape lung-right" d="M340 163 C377 151 424 169 437 219 C447 258 422 281 370 267 C340 258 334 212 340 163 Z"/><path class="airflow airflow-in" d="M320 18 L320 132 M315 145 L246 174 M325 145 L394 174"/><path class="airflow airflow-out" d="M246 174 L315 145 M394 174 L325 145 M320 132 L320 18"/><path class="diaphragm diaphragm-flat" d="M212 291 Q320 301 428 291"/><path class="diaphragm diaphragm-curved" d="M212 282 Q320 339 428 282"/><text x="320" y="35" text-anchor="middle" class="diagram-label">Hidung / mulut</text><text x="320" y="365" text-anchor="middle" class="diagram-label" id="diaphragmLabel">Diafragma: posisi istirahat</text></svg><div class="airflow-legend"><span class="legend-in">→ Udara masuk</span><span class="legend-out">← Udara keluar</span></div></div><aside class="respiration-state-panel"><span class="section-eyebrow">KONDISI SAAT INI</span><h3 id="breathPhaseTitle" aria-live="polite">Siap mencoba?</h3><p id="breathPhaseCopy" aria-live="polite">Pilih Tarik Napas atau Embuskan Napas untuk melihat perubahan.</p><div class="breathing-buttons exploration-breath-buttons"><button class="breath-toggle" id="exploreInhaleButton" type="button" aria-pressed="false">Tarik Napas</button><button class="breath-toggle breath-secondary" id="exploreExhaleButton" type="button" aria-pressed="false">Embuskan Napas</button><button class="breath-toggle breath-reset" id="exploreResetButton" type="button">Atur Ulang</button></div></aside></div></div>`;
+            content.innerHTML = `<div class="breath-exploration"><p class="explore-instruction">Pilih salah satu tombol dan amati arah udara, perubahan paru-paru, serta gerak diafragma. Paru-paru mengikuti perubahan rongga dada; paru-paru bukan otot yang memompa udara.</p><div class="respiration-explorer"><div class="respiration-diagram is-normal" id="respirationDiagram"><svg viewBox="0 0 640 390" role="img" aria-labelledby="breathDiagramTitle breathDiagramDesc"><title id="breathDiagramTitle">Model gerak udara, paru-paru, dan diafragma</title><desc id="breathDiagramDesc">Saluran napas bercabang menuju paru-paru kanan dan kiri. Garis diafragma berada di bawah paru-paru.</desc><defs><marker id="airArrowIn" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6FA8DC"/></marker><marker id="airArrowOut" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F4A6B8"/></marker></defs><path class="torso-outline" d="M205 65 Q320 15 435 65 L470 285 Q320 350 170 285 Z"/><path class="airway" d="M320 54 L320 153 M320 153 L237 184 M320 153 L403 184"/><path class="lung-shape lung-left" d="M300 163 C263 151 216 169 203 219 C193 258 218 281 270 267 C300 258 306 212 300 163 Z"/><path class="lung-shape lung-right" d="M340 163 C377 151 424 169 437 219 C447 258 422 281 370 267 C340 258 334 212 340 163 Z"/><path class="airflow airflow-in" d="M320 18 L320 132 M315 145 L246 174 M325 145 L394 174"/><path class="airflow airflow-out" d="M246 174 L315 145 M394 174 L325 145 M320 132 L320 18"/><path class="diaphragm diaphragm-flat" d="M212 291 Q320 301 428 291"/><path class="diaphragm diaphragm-curved" d="M212 282 Q320 339 428 282"/><text x="320" y="35" text-anchor="middle" class="diagram-label">Hidung / mulut</text><text x="320" y="365" text-anchor="middle" class="diagram-label" id="diaphragmLabel">Diafragma: posisi istirahat</text></svg><div class="airflow-legend"><span class="legend-in">â†’ Udara masuk</span><span class="legend-out">â† Udara keluar</span></div></div><aside class="respiration-state-panel"><span class="section-eyebrow">KONDISI SAAT INI</span><h3 id="breathPhaseTitle" aria-live="polite">Siap mencoba?</h3><p id="breathPhaseCopy" aria-live="polite">Pilih Tarik Napas atau Embuskan Napas untuk melihat perubahan.</p><div class="breathing-buttons exploration-breath-buttons"><button class="breath-toggle" id="exploreInhaleButton" type="button" aria-pressed="false">Tarik Napas</button><button class="breath-toggle breath-secondary" id="exploreExhaleButton" type="button" aria-pressed="false">Embuskan Napas</button><button class="breath-toggle breath-reset" id="exploreResetButton" type="button">Atur Ulang</button></div></aside></div></div>`;
             navigationHint.textContent = state.explorationPhases.size === 2 ? 'Selesai mengamati kedua gerakan? Lanjutkan ke rangkuman.' : 'Coba kedua tombol untuk membuka rangkuman.';
             nextButton.innerHTML = 'Selanjutnya: Rangkuman';
             nextButton.disabled = state.explorationPhases.size < 2;
@@ -258,10 +367,11 @@
             return;
         }
         title.textContent = 'Jelajahi Organ Pernapasan';
-        eyebrow.textContent = 'ANIMASI / EKSPLORASI';
+        eyebrow.textContent = 'EKSPLORASI ORGAN';
         pageCount.textContent = '2 dari 4';
-        const hotspotMarkup = explorationParts.map((part, index) => `<button class="anatomy-hotspot ${index === state.explorationIndex ? 'is-active' : 'is-inactive'}" id="anatomyHotspot${index}" slot="hotspot-${index}" data-position="${part.position}" data-normal="${part.normal}" aria-label="${part.name}"><span class="anatomy-callout-label">${part.name}</span><span class="anatomy-callout-stem" aria-hidden="true"></span><span class="anatomy-callout-arrow" aria-hidden="true"></span><span class="anatomy-highlight" aria-hidden="true"></span></button>`).join('');
-        content.innerHTML = `<div class="exploration-discovery"><div class="exploration-model-column"><p class="exploration-subtitle">Putar dan amati model 3D. Ikuti petunjuk untuk mengenali bagian yang dilalui udara pada sistem pernapasan.</p><div class="lung-viewer-shell exploration-viewer-shell"><model-viewer id="explorationModel" src="${body.dataset.modelUrl}" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D paru-paru dengan petunjuk anatomi">${hotspotMarkup}</model-viewer></div><div class="exploration-hints"><span>Geser model untuk melihat dari berbagai sisi.</span><span>Gunakan scroll atau pinch untuk memperbesar.</span></div><div class="exploration-camera-controls"><button class="exploration-camera-button" id="frontViewButton" type="button">Tampilan Depan</button><button class="exploration-camera-button" id="resetViewButton" type="button">Reset Tampilan</button></div></div><aside class="exploration-activity" id="explorationActivityPanel" aria-labelledby="explorationActivityTitle"></aside></div>`;
+        const hotspotMarkup = explorationParts.map((part, index) => `<button class="anatomy-hotspot ${index === state.explorationIndex ? 'is-active' : ''}" id="anatomyHotspot${index}" slot="hotspot-${index}" data-position="${part.position}" data-normal="${part.normal}" data-organ-index="${index}" aria-label="Pilih ${part.name}"><span class="anatomy-callout-label">${part.name}</span><span class="anatomy-highlight" aria-hidden="true"></span></button>`).join('');
+        const explorationButtons = explorationParts.map((part, index) => `<button class="respiratory-explore-part-button" type="button" data-organ-index="${index}" aria-pressed="false">${part.name}</button>`).join('');
+        content.innerHTML = `<div class="exploration-discovery"><div class="exploration-model-column"><p class="exploration-subtitle">Klik titik organ pada model atau pilih namanya untuk membaca fungsi dan jalur udara secara lebih rinci.</p><div class="lung-viewer-shell exploration-viewer-shell"><model-viewer id="explorationModel" src="${body.dataset.materiModelUrl}" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D sistem pernapasan dengan titik organ yang dapat dipilih">${hotspotMarkup}</model-viewer></div><div class="exploration-hints"><span>Geser model untuk melihat dari berbagai sisi.</span><span>Gunakan scroll atau pinch untuk memperbesar.</span></div><div class="exploration-camera-controls"><button class="exploration-camera-button" id="frontViewButton" type="button">Tampilan Depan</button><button class="exploration-camera-button" id="resetViewButton" type="button">Reset Tampilan</button></div></div><aside class="exploration-activity respiratory-exploration-panel" id="explorationActivityPanel" aria-labelledby="explorationActivityTitle"><h3 id="explorationActivityTitle">Pilih Organ Pernapasan</h3><p class="exploration-step-count" id="explorationProgressText"></p><div class="respiratory-exploration-list">${explorationButtons}</div><section class="respiratory-organ-detail" aria-live="polite"><span class="detail-kicker">BAGIAN DIPILIH</span><h4 id="explorationPartName"></h4><p id="explorationPartDescription"></p><button class="detail-zoom-button" id="explorationZoomButton" type="button" hidden>Lihat pembesaran skematis</button></section><p class="exploration-complete-copy" id="explorationCompleteMessage" hidden>Kamu sudah memilih semua bagian. Lanjutkan ke rangkuman.</p></aside></div><dialog class="anatomy-zoom-dialog" id="explorationZoomDialog" aria-labelledby="explorationZoomTitle"><form method="dialog"><button class="zoom-dialog-close" aria-label="Tutup pembesaran">Tutup</button></form><span class="section-eyebrow">ILUSTRASI PEMBESARAN · BUKAN SKALA SEBENARNYA</span><h3 id="explorationZoomTitle"></h3><div class="anatomy-zoom-art" id="explorationZoomArt"></div><p id="explorationZoomDescription"></p></dialog>`;
         navigationHint.textContent = 'Eksplorasi selesai? Baca rangkuman sebelum kuis.';
         nextButton.innerHTML = 'Selanjutnya: Rangkuman';
         document.getElementById('frontViewButton').addEventListener('click', () => {
@@ -277,6 +387,23 @@
             model.fieldOfView = 'auto';
             model.jumpCameraToGoal();
         });
+        document.querySelectorAll('.respiratory-explore-part-button, .anatomy-hotspot').forEach((button) => button.addEventListener('click', () => {
+            state.explorationIndex = Number(button.dataset.organIndex);
+            state.exploredOrganIndexes.add(state.explorationIndex);
+            updateExplorationStep();
+        }));
+        document.getElementById('explorationZoomButton').addEventListener('click', () => {
+            const part = explorationParts[state.explorationIndex];
+            const alveolus = part.zoom === 'alveolus';
+            document.getElementById('explorationZoomTitle').textContent = alveolus ? 'Alveoli di dalam paru-paru' : 'Cabang bronkiolus di dalam paru-paru';
+            document.getElementById('explorationZoomDescription').textContent = alveolus
+                ? 'Alveoli adalah kantung-kantung udara kecil tempat oksigen berpindah ke darah dan karbon dioksida berpindah ke udara.'
+                : 'Bronkiolus adalah cabang kecil saluran udara di dalam paru-paru yang menuju alveoli.';
+            document.getElementById('explorationZoomArt').innerHTML = alveolus
+                ? `<svg viewBox="0 0 420 220" role="img" aria-label="Ilustrasi skematis alveoli dan pembuluh darah"><path class="zoom-branch" d="M15 110 H105 M105 110 C130 110 133 73 160 73 M105 110 C130 110 133 147 160 147"/><g class="alveoli-cluster"><circle cx="190" cy="65" r="30"/><circle cx="230" cy="74" r="30"/><circle cx="258" cy="108" r="30"/><circle cx="230" cy="145" r="30"/><circle cx="190" cy="153" r="30"/><circle cx="168" cy="109" r="30"/></g><path class="zoom-capillary" d="M155 195 C192 171 222 192 255 181 S315 180 355 199"/><text x="286" y="50">Alveoli</text><text x="281" y="216">Kapiler darah</text></svg>`
+                : `<svg viewBox="0 0 420 220" role="img" aria-label="Ilustrasi skematis saluran bronkiolus bercabang"><path class="zoom-branch" d="M30 110 H145 M145 110 C175 110 177 60 210 60 M145 110 C175 110 177 160 210 160 M210 60 C238 60 239 32 267 32 M210 60 C238 60 239 87 267 87 M210 160 C238 160 239 133 267 133 M210 160 C238 160 239 188 267 188 M267 32 H330 M267 87 H330 M267 133 H330 M267 188 H330"/><text x="325" y="114">menuju alveoli</text></svg>`;
+            document.getElementById('explorationZoomDialog').showModal();
+        });
         updateExplorationStep();
     }
 
@@ -286,7 +413,7 @@
         if (!diagram) return;
         diagram.classList.remove('is-normal', 'is-inhaling', 'is-exhaling');
         diagram.classList.add(phase === 'inhaling' ? 'is-inhaling' : phase === 'exhaling' ? 'is-exhaling' : 'is-normal');
-        const titleText = phase === 'inhaling' ? 'Inspirasi · Tarik napas' : phase === 'exhaling' ? 'Ekspirasi · Embuskan napas' : 'Siap mencoba?';
+        const titleText = phase === 'inhaling' ? 'Inspirasi Â· Tarik napas' : phase === 'exhaling' ? 'Ekspirasi Â· Embuskan napas' : 'Siap mencoba?';
         const copy = phase === 'inhaling'
             ? 'Udara bergerak masuk. Diafragma berkontraksi lalu turun dan mendatar; rongga dada membesar sehingga paru-paru mengembang.'
             : phase === 'exhaling'
@@ -305,30 +432,26 @@
 
     function updateExplorationStep() {
         const parts = explorationParts;
-        const panel = document.getElementById('explorationActivityPanel');
-        const completed = state.explorationIndex >= parts.length;
+        const completed = state.exploredOrganIndexes.size === parts.length;
         nextButton.disabled = !completed;
-        if (completed) {
-            document.querySelectorAll('.anatomy-hotspot').forEach((hotspot) => hotspot.classList.replace('is-active', 'is-inactive'));
-            panel.innerHTML = `<h3 id="explorationActivityTitle">Hebat!</h3><p class="exploration-complete-copy">Kamu sudah mengenal bagian-bagian utama paru-paru.</p><button class="breath-toggle exploration-confirm" id="exploreAgainButton" type="button">Jelajahi Lagi</button><div class="exploration-progress-dots" aria-label="${parts.length} dari ${parts.length} bagian dipelajari">${parts.map(() => '<span class="is-complete"></span>').join('')}</div>`;
-            document.getElementById('exploreAgainButton').addEventListener('click', () => {
-                state.explorationIndex = 0;
-                const model = document.getElementById('explorationModel');
-                model.cameraOrbit = '0deg 75deg auto';
-                model.cameraTarget = 'auto';
-                model.fieldOfView = 'auto';
-                model.jumpCameraToGoal();
-                updateExplorationStep();
-            });
-            return;
-        }
         const part = parts[state.explorationIndex];
-        document.querySelectorAll('.anatomy-hotspot').forEach((hotspot, index) => {
-            hotspot.classList.toggle('is-active', index === state.explorationIndex);
-            hotspot.classList.toggle('is-inactive', index !== state.explorationIndex);
+        document.querySelectorAll('.anatomy-hotspot, .respiratory-explore-part-button').forEach((item) => {
+            const selected = Number(item.dataset.organIndex) === state.explorationIndex;
+            item.classList.toggle('is-active', selected);
+            item.classList.toggle('is-visited', state.exploredOrganIndexes.has(Number(item.dataset.organIndex)));
+            if (item.classList.contains('respiratory-explore-part-button')) item.setAttribute('aria-pressed', String(selected));
         });
-        panel.innerHTML = `<h3 id="explorationActivityTitle">Kenali Bagian Paru-Paru</h3><p class="exploration-step-count">Bagian ${state.explorationIndex + 1} dari ${parts.length}</p><strong class="exploration-part-name">${part.name}</strong><p class="exploration-prompt">Perhatikan panah pada model untuk mengetahui letaknya.</p><button class="breath-toggle exploration-confirm" id="explorationConfirm" type="button">Sudah Tahu</button><div class="exploration-progress-dots" aria-label="Bagian ${state.explorationIndex + 1} dari ${parts.length}">${parts.map((item, index) => `<span class="${index <= state.explorationIndex ? 'is-complete' : ''}"></span>`).join('')}</div>`;
-        document.getElementById('explorationConfirm').addEventListener('click', () => { state.explorationIndex += 1; updateExplorationStep(); });
+        document.getElementById('explorationProgressText').textContent = `Sudah dijelajahi ${state.exploredOrganIndexes.size} dari ${parts.length} bagian`;
+        document.getElementById('explorationPartName').textContent = part.name;
+        document.getElementById('explorationPartDescription').textContent = part.description;
+        document.getElementById('explorationCompleteMessage').hidden = !completed;
+        const zoomButton = document.getElementById('explorationZoomButton');
+        zoomButton.hidden = !part.zoom;
+        if (!completed) {
+            navigationHint.textContent = 'Pilih semua bagian pada model atau daftar untuk membuka rangkuman.';
+        } else {
+            navigationHint.textContent = 'Semua organ sudah dijelajahi. Lanjutkan ke rangkuman.';
+        }
     }
 
     function renderSummary() {
@@ -354,7 +477,7 @@
             title.textContent = 'Rangkuman Proses Bernapas';
             eyebrow.textContent = 'RANGKUMAN';
             pageCount.textContent = '3 dari 4';
-            content.innerHTML = `<div class="summary-card subtopic-two-summary"><div class="summary-banner"><span class="section-eyebrow">SUBTOPIK 2</span><h3>Tarik dan Embuskan Napas</h3></div><div class="breathing-summary-grid"><article class="breathing-summary-item inhale-info"><span>01 · INSPIRASI</span><h4>Udara masuk</h4><p>Diafragma turun dan mendatar, rongga dada membesar, lalu paru-paru mengembang.</p></article><article class="breathing-summary-item exhale-info"><span>02 · EKSPIRASI</span><h4>Udara keluar</h4><p>Diafragma naik dan melengkung, rongga dada mengecil, lalu paru-paru mengempis.</p></article><article class="breathing-summary-item gas-info"><span>03 · PERTUKARAN GAS</span><h4>Oksigen dan karbon dioksida</h4><p>Oksigen berpindah dari alveoli ke darah. Karbon dioksida berpindah dari darah ke alveoli untuk dikeluarkan.</p></article></div><aside class="remember-card"><strong>Ingat!</strong><span>Alveoli adalah tempat pertukaran oksigen dan karbon dioksida antara udara dan darah.</span></aside></div>`;
+            content.innerHTML = `<div class="summary-card subtopic-two-summary"><div class="summary-banner"><span class="section-eyebrow">SUBTOPIK 2</span><h3>Tarik dan Embuskan Napas</h3></div><div class="breathing-summary-grid"><article class="breathing-summary-item inhale-info"><span>01 Â· INSPIRASI</span><h4>Udara masuk</h4><p>Diafragma turun dan mendatar, rongga dada membesar, lalu paru-paru mengembang.</p></article><article class="breathing-summary-item exhale-info"><span>02 Â· EKSPIRASI</span><h4>Udara keluar</h4><p>Diafragma naik dan melengkung, rongga dada mengecil, lalu paru-paru mengempis.</p></article><article class="breathing-summary-item gas-info"><span>03 Â· PERTUKARAN GAS</span><h4>Oksigen dan karbon dioksida</h4><p>Oksigen berpindah dari alveoli ke darah. Karbon dioksida berpindah dari darah ke alveoli untuk dikeluarkan.</p></article></div><aside class="remember-card"><strong>Ingat!</strong><span>Alveoli adalah tempat pertukaran oksigen dan karbon dioksida antara udara dan darah.</span></aside></div>`;
             navigationHint.textContent = 'Selesai membaca rangkuman? Lanjutkan ke kuis.';
             nextButton.innerHTML = 'Selanjutnya: Kuis';
             return;
@@ -400,10 +523,10 @@
             const wrongAnswers = questions.length - state.evalScore;
             const score = Math.round((state.evalScore / questions.length) * 100);
             const passed = state.evalScore >= Math.ceil(questions.length * 0.6);
-            content.innerHTML = `<div class="result-panel"><span class="result-mark" aria-hidden="true">✓</span><h3>Kuis sudah selesai</h3><p>Nilaimu <strong>${score}</strong></p><p>Jawaban benar: <strong>${state.evalScore}</strong> · Jawaban salah: <strong>${wrongAnswers}</strong></p></div>`;
+            content.innerHTML = `<div class="result-panel"><span class="result-mark" aria-hidden="true">âœ“</span><h3>Kuis sudah selesai</h3><p>Nilaimu <strong>${score}</strong></p><p>Jawaban benar: <strong>${state.evalScore}</strong> Â· Jawaban salah: <strong>${wrongAnswers}</strong></p></div>`;
             navigationHint.textContent = 'Hasil kuis sudah siap.';
             nextButton.innerHTML = 'Lihat Materi Lagi';
-            document.body.insertAdjacentHTML('beforeend', `<div class="quiz-completion-overlay"><section class="quiz-completion-dialog" role="dialog" aria-modal="true" aria-labelledby="quizCompletionTitle"><div class="completion-check" aria-hidden="true"><span>✓</span></div><h2 id="quizCompletionTitle">Kuis Selesai!</h2><div class="completion-score"><p>Nilai <strong>${score}</strong></p><p>Jawaban Benar: <strong>${state.evalScore}</strong></p><p>Jawaban Salah: <strong>${wrongAnswers}</strong></p><div class="completion-message ${passed ? 'is-success' : 'is-encouragement'}">${passed ? 'Hebat! Kamu bisa melanjutkan belajar ke materi berikutnya.' : 'Tetap semangat! Kamu bisa mengulang materi dan mencoba kuis lagi.'}</div></div><button class="completion-continue" id="completionContinue" type="button">${passed ? 'Lanjut Belajar' : 'Ulangi Materi'}</button></section></div>`);
+            document.body.insertAdjacentHTML('beforeend', `<div class="quiz-completion-overlay"><section class="quiz-completion-dialog" role="dialog" aria-modal="true" aria-labelledby="quizCompletionTitle"><div class="completion-check" aria-hidden="true"><span>âœ“</span></div><h2 id="quizCompletionTitle">Kuis Selesai!</h2><div class="completion-score"><p>Nilai <strong>${score}</strong></p><p>Jawaban Benar: <strong>${state.evalScore}</strong></p><p>Jawaban Salah: <strong>${wrongAnswers}</strong></p><div class="completion-message ${passed ? 'is-success' : 'is-encouragement'}">${passed ? 'Hebat! Kamu bisa melanjutkan belajar ke materi berikutnya.' : 'Tetap semangat! Kamu bisa mengulang materi dan mencoba kuis lagi.'}</div></div><button class="completion-continue" id="completionContinue" type="button">${passed ? 'Lanjut Belajar' : 'Ulangi Materi'}</button></section></div>`);
             document.getElementById('completionContinue').addEventListener('click', () => {
                 document.querySelector('.quiz-completion-overlay')?.remove();
                 state.stage = passed ? 'materi' : 'rangkuman';
@@ -471,7 +594,7 @@
             awardXp('materi');
             state.stage = 'eksplorasi';
         } else if (state.stage === 'eksplorasi') {
-            if (sectionKey === 'a' && state.explorationIndex < explorationParts.length) return;
+            if (sectionKey === 'a' && state.exploredOrganIndexes.size < explorationParts.length) return;
             awardXp('eksplorasi');
             state.stage = 'rangkuman';
         } else if (state.stage === 'rangkuman') {
