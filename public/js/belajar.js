@@ -401,7 +401,7 @@
                 : 'Bronkiolus adalah cabang kecil saluran udara di dalam paru-paru yang menuju alveoli.';
             document.getElementById('explorationZoomEyebrow').textContent = alveolus ? 'ILUSTRASI PEMBESARAN · BUKAN SKALA SEBENARNYA' : 'MODEL 3D INTERAKTIF · BRONKIOLUS';
             document.getElementById('explorationZoomArt').innerHTML = alveolus
-                ? `<svg viewBox="0 0 420 220" role="img" aria-label="Ilustrasi skematis alveoli dan pembuluh darah"><path class="zoom-branch" d="M15 110 H105 M105 110 C130 110 133 73 160 73 M105 110 C130 110 133 147 160 147"/><g class="alveoli-cluster"><circle cx="190" cy="65" r="30"/><circle cx="230" cy="74" r="30"/><circle cx="258" cy="108" r="30"/><circle cx="230" cy="145" r="30"/><circle cx="190" cy="153" r="30"/><circle cx="168" cy="109" r="30"/></g><path class="zoom-capillary" d="M155 195 C192 171 222 192 255 181 S315 180 355 199"/><text x="286" y="50">Alveoli</text><text x="281" y="216">Kapiler darah</text></svg>`
+                ? `<model-viewer class="bronchiole-detail-model" src="${body.dataset.alveolusModelUrl}" autoplay camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Animasi 3D detail alveolus"></model-viewer>`
                 : `<model-viewer class="bronchiole-detail-model" src="${body.dataset.explorationModelUrl}" autoplay camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Animasi 3D detail bronkiolus"></model-viewer>`;
             document.getElementById('explorationZoomDialog').showModal();
         });
