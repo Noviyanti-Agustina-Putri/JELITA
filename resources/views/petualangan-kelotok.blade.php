@@ -1,0 +1,20 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F5FAFF">
+<title>Petualangan Kelotok: Misi Udara Bersih | JeLiTa</title>
+<link rel="icon" href="{{ asset('img/jelita-logo.png') }}"><link rel="stylesheet" href="{{ asset('css/kelotok.css') }}">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script><script type="module" src="{{ asset('js/kelotok.js') }}"></script>
+</head>
+<body data-model-url="{{ asset('models/lung-anatomy-3d-model.glb') }}">
+<header class="bar"><a href="{{ route('home') }}"><img src="{{ asset('img/jelita-logo.png') }}" alt="JeLiTa"></a><div><b>Petualangan Kelotok</b><small>Misi Udara Bersih</small></div><span class="xp">⭐ <b id="xp">0 XP</b></span><a class="home" href="{{ route('mini-game') }}">Menu Mini Game</a></header>
+<main><div class="hud"><div><small id="missionLabel">PETUALANGAN BODY EXPLORER</small><h1 id="missionTitle">Petualangan Kelotok: Misi Udara Bersih</h1></div><div class="progress"><span id="progressText">0 dari 5 misi</span><i><b id="progressBar"></b></i></div></div>
+<section class="layout"><div class="scene-wrap"><div id="scene" aria-label="Lingkungan sungai 3D Kalimantan"></div><div class="scene-label" id="sceneLabel">Sungai Kalimantan</div><div class="target" id="target" hidden>🌿 Tujuan udara lebih bersih</div><div id="oxygenSymbols" class="oxygen-symbols" hidden aria-label="Tiga simbol oksigen"><button type="button" data-oxygen="0" aria-label="Ambil simbol oksigen pertama">O₂</button><button type="button" data-oxygen="1" aria-label="Ambil simbol oksigen kedua">O₂</button><button type="button" data-oxygen="2" aria-label="Ambil simbol oksigen ketiga">O₂</button></div><div class="controls" id="controls" hidden><button data-move="left" aria-label="Belok kiri">◀</button><button data-move="backward" aria-label="Mundur">▼</button><button data-move="forward" aria-label="Maju">▲</button><button data-move="right" aria-label="Belok kanan">▶</button></div><div class="keys">Gerakkan kelotok dengan tombol panah / WASD atau kontrol sentuh</div></div>
+<aside class="guide"><div class="avatar">🧑🏽‍🚀<small>BODY<br>EXPLORER</small></div><span class="tag">PANDUAN MISI</span><h2 id="guideTitle">Halo, Penjelajah!</h2><p id="dialogue">Hari ini kita menyusuri sungai Kalimantan untuk mencari tahu bagaimana udara memengaruhi pernapasan.</p><div class="fact" id="fact">Gunakan tombol untuk memulai petualangan.</div><button class="primary" id="action">Mulai Petualangan →</button><div id="missions" class="missions"></div></aside></section>
+<section class="anatomy" id="anatomy" hidden><div class="anatomy-copy"><span class="tag">MODEL 3D ASLI JELITA</span><h2 id="anatomyTitle">Ikuti perjalanan udara</h2><p id="anatomyText">Seret partikel udara menuju hidung pada model 3D. Amati jalur pernapasan.</p><div class="pathway">Hidung → Faring → Laring → Trakea → Bronkus → Bronkiolus → Alveolus</div><div class="particle-row"><button id="particle" draggable="true">● ● ● <span>Partikel udara bersih</span></button><button id="runAir">Mulai perjalanan udara</button></div><p id="airStatus" aria-live="polite"></p></div><div class="modelbox"><model-viewer id="anatomyModel" camera-controls touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.3" camera-orbit="0deg 75deg auto" alt="Model anatomi sistem pernapasan 3D JeLiTa"></model-viewer><svg id="flowOverlay" aria-hidden="true"><path id="flowLine"/><circle id="flowDot" r="8"/></svg><button id="noseTarget" class="nose-target">Target Hidung · jatuhkan di sini</button></div></section>
+<section class="quiz" id="quiz" hidden></section><section class="finish" id="finish" hidden><div>🌟</div><h2>Hebat! Kamu berhasil menyelesaikan petualangan dan menjadi Penjaga Udara Bersih!</h2><p id="finishText"></p><button class="primary" id="replay">Main Lagi</button> <a class="home" href="{{ route('mini-game') }}">Kembali ke menu mini game</a></section>
+</main><script>window.kelotokModelUrl=document.body.dataset.modelUrl;</script>
+</body></html>
+
+
+

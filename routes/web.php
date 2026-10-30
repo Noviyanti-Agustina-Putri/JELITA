@@ -8,7 +8,9 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-Route::view('/mini-game', 'mini-game-v2')->name('mini-game');
+Route::view('/mini-game', 'mini-game-hub')->name('mini-game');
+Route::view('/mini-game/paru-paruku', 'mini-game-v2')->name('mini-game.paru-paruku');
+Route::view('/mini-game/petualangan-kelotok', 'petualangan-kelotok')->name('mini-game.kelotok');
 
 Route::get('/materi', function () {
     return view('materi');

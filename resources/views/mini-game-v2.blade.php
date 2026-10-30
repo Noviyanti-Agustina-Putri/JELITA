@@ -20,7 +20,7 @@
         <div class="mg-header-title"><strong>Mini Game</strong><span>Apa yang Terjadi pada Paru-Paruku?</span></div>
         <div class="mg-header-actions">
             <span class="mg-account">XP Mini Game · <b><span id="totalXp">0</span> XP</b></span>
-            <a class="mg-exit" href="{{ route('home') }}">Beranda</a>
+            <a class="mg-exit" href="{{ route('mini-game') }}">Semua Mini Game</a>
         </div>
     </header>
 
