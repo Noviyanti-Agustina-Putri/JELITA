@@ -8,6 +8,8 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+Route::view('/mini-game', 'mini-game-v2')->name('mini-game');
+
 Route::get('/materi', function () {
     return view('materi');
 })->name('materi.index');

@@ -27,10 +27,9 @@ class BelajarController extends Controller
             : $bagian;
         abort_unless(isset($sections[$sectionKey]), 404);
 
-        $student = Siswa::find(session('active_siswa_id'))
-            ?? Siswa::where('nama', 'Dika')->first()
-            ?? Siswa::orderBy('siswa_id')->first();
-        $student ??= new Siswa(['nama' => 'Siswa']);
+        $studentId = session('active_siswa_id');
+        $student = $studentId ? Siswa::find($studentId) : null;
+        $student ??= new Siswa(['nama' => 'Pengunjung']);
         if ($student->exists) {
             session(['active_siswa_id' => $student->siswa_id]);
         }
@@ -82,7 +81,8 @@ class BelajarController extends Controller
             'aktivitas.in' => 'Aktivitas tidak valid.',
         ]);
 
-        $student = Siswa::whereKey(session('active_siswa_id'))->first();
+        $studentId = session('active_siswa_id');
+        $student = $studentId ? Siswa::whereKey($studentId)->first() : null;
         if (!$student) {
             return response()->json([
                 'awarded' => false,
@@ -197,7 +197,8 @@ class BelajarController extends Controller
         }
         $request->session()->put('quiz_completed_section', $validated['bagian']);
 
-        $student = Siswa::whereKey(session('active_siswa_id'))->first();
+        $studentId = session('active_siswa_id');
+        $student = $studentId ? Siswa::whereKey($studentId)->first() : null;
         $saved = false;
         if ($student) {
             $section = LearningSections::all()[$validated['bagian']];
@@ -278,7 +279,8 @@ class BelajarController extends Controller
         $quizQuestions = SubtopicTwoQuiz::questions();
         $correctCount = $result['correct_count'];
         $score = $result['score'];
-        $student = Siswa::whereKey(session('active_siswa_id'))->first();
+        $studentId = session('active_siswa_id');
+        $student = $studentId ? Siswa::whereKey($studentId)->first() : null;
         $saved = false;
         $request->session()->put('quiz_completed_section', 'a');
 
