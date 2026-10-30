@@ -195,6 +195,7 @@
 .anatomy-zoom-dialog>p{margin:9px 0 0;color:#536a82;font-size:11px;line-height:1.6}
 .anatomy-zoom-art{display:grid;min-height:200px;place-items:center;overflow:hidden;border-radius:12px;background:#F5FAFF}
 .anatomy-zoom-art svg{width:100%;max-height:250px}
+.anatomy-zoom-art .bronchiole-detail-model{display:block;width:100%;height:300px;--poster-color:transparent;background:transparent}
 .zoom-branch{fill:none;stroke:#6FA8DC;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
 .alveoli-cluster circle{fill:#F4A6B8;stroke:#d67e95;stroke-width:2}
 .zoom-capillary{fill:none;stroke:#e57f83;stroke-width:5;stroke-linecap:round}
