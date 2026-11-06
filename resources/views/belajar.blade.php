@@ -57,8 +57,7 @@
                     <div class="heading-art"><span class="art-cloud cloud-one" aria-hidden="true"></span><span class="art-cloud cloud-two" aria-hidden="true"></span><img src="{{ asset('img/pernapasan.jpg') }}" alt="Sistem Pernapasan Manusia"></div>
                 </section>
                 <section class="activity-progress" aria-label="Progres aktivitas bagian">
-                    @fore
-                    ach (['materi' => 'Materi', 'eksplorasi' => 'Eksplorasi', 'rangkuman' => 'Rangkuman', 'kuis' => 'Kuis'] as $stepKey => $stepLabel)
+                    @foreach (['materi' => 'Materi', 'eksplorasi' => 'Eksplorasi', 'rangkuman' => 'Rangkuman', 'kuis' => 'Kuis'] as $stepKey => $stepLabel)
                     <button class="activity-step {{ $aktivitas === $stepKey ? 'active' : '' }}" type="button" data-step="{{ $stepKey }}" @if ($aktivitas === $stepKey) aria-current="step" @endif><span>{{ strtoupper(substr($stepLabel, 0, 1)) }}</span><strong>{{ $stepLabel }}</strong></button>
                     @if (!$loop->last)<div class="step-connector"></div>@endif
                     @endforeach
