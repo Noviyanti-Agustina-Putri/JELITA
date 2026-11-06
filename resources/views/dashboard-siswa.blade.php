@@ -43,8 +43,7 @@
                 </tbody></table></div></article>
             </section>
             <section class="panel student-leaderboard" id="leaderboard">
-                <div class="panel-heading leaderboard-heading"><div><span class="section-icon yellow-icon">★</span><div><h2>Leaderboard Kelas</h2></div></div>
-                    @if ($kelasList->isNotEmpty())<form method="GET" action="{{ route('dashboard.siswa') }}#leaderboard" class="student-leaderboard-filter"><label for="kelas-leaderboard">Pilih kelas</label><select id="kelas-leaderboard" name="kelas_id" onchange="this.form.submit()">@foreach ($kelasList as $kelas)<option value="{{ $kelas->kelas_id }}" @selected($selectedKelas && $selectedKelas->kelas_id === $kelas->kelas_id)>{{ $kelas->nama_kelas }}</option>@endforeach</select></form>@endif
+                <div class="panel-heading leaderboard-heading"><div><span class="section-icon yellow-icon">★</span><div><h2>Leaderboard{{ $selectedKelas ? ' · ' . $selectedKelas->nama_kelas : '' }}</h2></div></div>
                 </div>
                 @if (!$selectedKelas)<div class="student-leaderboard-empty"><strong>Leaderboard belum tersedia</strong></div>
                 @elseif ($leaderboard->isEmpty())<div class="student-leaderboard-empty"><strong>Belum ada siswa di kelas {{ $selectedKelas->nama_kelas }}</strong></div>

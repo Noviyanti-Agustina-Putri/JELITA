@@ -44,7 +44,7 @@ class SiswaController extends Controller
         ]);
     }
 
-    public function dashboardSiswa(Request $request): View
+    public function dashboardSiswa(): View
     {
         $siswa = Siswa::with('kelas')->where('nama', 'Dika')->first()
             ?? Siswa::with('kelas')->orderBy('siswa_id')->first();
@@ -52,11 +52,7 @@ class SiswaController extends Controller
         if ($siswa->exists) {
             session(['active_siswa_id' => $siswa->siswa_id]);
         }
-        $kelasList = Kelas::orderBy('nama_kelas')->get();
-        $requestedKelasId = $request->query('kelas_id');
-        $selectedKelas = $kelasList->firstWhere('kelas_id', (int) $requestedKelasId)
-            ?? $kelasList->firstWhere('kelas_id', $siswa->kelas_id)
-            ?? $kelasList->first();
+        $selectedKelas = $siswa->kelas;
         $learningSections = LearningSections::all();
         $sectionProgress = [];
         if ($siswa->exists) {
@@ -71,7 +67,6 @@ class SiswaController extends Controller
             'totalXp' => $siswa->exists
                 ? (int) (DB::table('xp_siswa')->where('siswa_id', $siswa->siswa_id)->value('total_xp') ?? 0)
                 : 0,
-            'kelasList' => $kelasList,
             'selectedKelas' => $selectedKelas,
             'leaderboard' => $selectedKelas ? $this->leaderboardFor($selectedKelas->kelas_id) : collect(),
             'learningSections' => $learningSections,
