@@ -89,6 +89,9 @@ class SiswaController extends Controller
         if ($bagian === 'materi') {
             $data['learningSections'] = LearningSections::all();
         }
+        if ($bagian === 'pengaturan') {
+            $data['kelasList'] = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
+        }
         if ($bagian === 'kuis') {
             $data['quizAttempts'] = DB::table('percobaan_kuis')
                 ->join('siswa', 'siswa.siswa_id', '=', 'percobaan_kuis.siswa_id')

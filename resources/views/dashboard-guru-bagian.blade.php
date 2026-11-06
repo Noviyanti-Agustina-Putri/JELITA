@@ -35,7 +35,7 @@
     <main class="main-content">
         <header class="topbar"><div class="breadcrumb"><a href="{{ route('dashboard.guru') }}">Dashboard</a><b>/</b><strong>{{ $section['title'] }}</strong></div><a class="back-home" href="{{ url('/') }}">Beranda</a><div class="top-actions"><div class="avatar avatar-top">SA</div><div class="top-user"><span><strong>Siti Aminah</strong><small>Guru</small></span></div></div></header>
         <div class="content-wrap">
-            <section class="welcome-row section-welcome"><div>@if (!in_array($bagian, ['siswa', 'kuis'], true))<div class="eyebrow"><span class="eyebrow-dot"></span>Dashboard Guru JELITA</div>@endif<h1>{{ $section['title'] }}</h1>@if (!in_array($bagian, ['siswa', 'kuis'], true))<p>{{ $section['description'] }}</p>@endif</div></section>
+            <section class="welcome-row section-welcome"><div>@if (!in_array($bagian, ['siswa', 'kuis'], true))<div class="eyebrow"><span class="eyebrow-dot"></span>Dashboard Guru JELITA</div>@endif<h1>{{ $section['title'] }}</h1>@if (!in_array($bagian, ['siswa', 'kuis', 'pengaturan'], true))<p>{{ $section['description'] }}</p>@endif</div></section>
 
             @if ($bagian === 'kelas')
                 <section class="panel siswa-management">
@@ -104,13 +104,19 @@
             @else
                 <div class="settings-grid">
                     <section class="panel settings-card" aria-labelledby="settings-display-title">
-                        <div class="settings-card-heading"><span class="settings-icon">Aa</span><div><h2 id="settings-display-title">Tampilan</h2><p>Atur ukuran teks dashboard.</p></div></div>
-                        <label for="dashboard-text-size">Ukuran teks</label>
-                        <select id="dashboard-text-size" class="settings-select"><option value="normal">Normal</option><option value="large">Besar</option></select>
-                        <p class="settings-status" id="settings-status" role="status">Pilihan tersimpan di browser ini.</p>
+                        <div class="settings-control-row"><div class="settings-card-heading"><span class="settings-icon">Aa</span><div><h2 id="settings-display-title">Tampilan</h2><p>Atur ukuran teks di dashboard.</p></div></div>
+                            <div class="settings-control"><select id="dashboard-text-size" class="settings-select" aria-label="Ukuran teks"><option value="normal">Normal</option><option value="large">Besar</option></select></div>
+                        </div>
+                        <p class="settings-status" id="settings-status" role="status" aria-live="polite"></p>
+                    </section>
+                    <section class="panel settings-card" aria-labelledby="settings-class-title">
+                        <div class="settings-control-row"><div class="settings-card-heading"><span class="settings-icon settings-icon-teal">K</span><div><h2 id="settings-class-title">Kelas Default</h2><p>Kelas yang dibuka pertama kali di dashboard.</p></div></div>
+                            <div class="settings-control"><select id="dashboard-default-class" class="settings-select" aria-label="Kelas default"><option value="">Kelas pertama dalam daftar</option>@foreach ($kelasList as $kelas)<option value="{{ $kelas->kelas_id }}">{{ $kelas->nama_kelas }}</option>@endforeach</select></div>
+                        </div>
+                        <p class="settings-status" id="class-settings-status" role="status" aria-live="polite"></p>
                     </section>
                     <section class="panel settings-card" aria-labelledby="settings-learning-title">
-                        <div class="settings-card-heading"><span class="settings-icon settings-icon-teal">i</span><div><h2 id="settings-learning-title">Informasi Pembelajaran</h2><p>Ketentuan yang digunakan di ruang guru.</p></div></div>
+                        <div class="settings-card-heading"><span class="settings-icon settings-icon-teal">i</span><div><h2 id="settings-learning-title">Informasi Pembelajaran</h2><p>Materi dan ketentuan kuis.</p></div></div>
                         <dl class="settings-facts"><div><dt>Sekolah</dt><dd>SDN Berangas Timur 2</dd></div><div><dt>Materi</dt><dd>IPAS Kelas VI SD · Sistem Pernapasan</dd></div><div><dt>Batas lulus kuis</dt><dd>75</dd></div></dl>
                         <a class="settings-link" href="{{ route('dashboard.guru.bagian', 'kuis') }}">Lihat hasil kuis</a>
                     </section>
