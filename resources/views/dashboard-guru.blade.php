@@ -39,8 +39,7 @@
 
             <section class="stats-grid dashboard-stats" aria-label="Ringkasan kelas">
                 <article class="stat-card"><div class="stat-top"><span>Total Siswa</span><span class="stat-icon icon-blue">♧</span></div><div class="stat-value">{{ $totalSiswa }} <small>siswa</small></div><div class="stat-foot">{{ $selectedKelas?->nama_kelas ?? 'Belum ada kelas' }}</div></article>
-                <article class="stat-card"><div class="stat-top"><span>Media Tersedia</span><span class="stat-icon icon-teal">3</span></div><div class="stat-value">3 <small>bagian</small></div><div class="stat-foot"><span class="soft-pill">IPAS Kelas VI SD</span></div></article>
-                <article class="stat-card"><div class="stat-top"><span>Rata-rata Progres</span><span class="stat-icon icon-yellow">◷</span></div><div class="stat-value">{{ $rataRataProgres }}<small>%</small></div><div class="stat-foot">Kelas {{ $selectedKelas?->nama_kelas ?? '—' }}</div></article>
+                <article class="stat-card"><div class="stat-top"><span>Rata-rata Progres</span><span class="stat-icon icon-yellow">◷</span></div><div class="stat-value">{{ $totalSiswa > 0 ? $rataRataProgres : '—' }}@if ($totalSiswa > 0)<small>%</small>@endif</div><div class="stat-foot">Kelas {{ $selectedKelas?->nama_kelas ?? '—' }}</div></article>
             </section>
 
             <section class="panel student-progress-panel" aria-labelledby="student-progress-title">
@@ -48,7 +47,7 @@
                     <form method="GET" action="{{ route('dashboard.guru') }}" class="class-filter"><label for="dashboard-kelas">Pilih kelas</label><select id="dashboard-kelas" name="kelas_id" onchange="this.form.submit()">@forelse ($kelasList as $kelas)<option value="{{ $kelas->kelas_id }}" @selected($selectedKelas && $selectedKelas->kelas_id === $kelas->kelas_id)>{{ $kelas->nama_kelas }}</option>@empty<option value="">Belum ada kelas</option>@endforelse</select></form>
                 </div>
                 @if (!$selectedKelas || $siswaList->isEmpty())
-                    <div class="empty-state"><strong>{{ $selectedKelas ? 'Belum ada siswa di kelas ini' : 'Belum ada data kelas' }}</strong><p>{{ $selectedKelas ? 'Siswa yang bergabung akan muncul di daftar ini.' : 'Tambahkan kelas dan siswa untuk mulai memantau progres.' }}</p></div>
+                    <div class="empty-state"><strong>{{ $selectedKelas ? 'Belum ada siswa di kelas ini' : 'Belum ada data kelas' }}</strong></div>
                 @else
                     <div class="student-progress-list">
                         @foreach ($siswaList as $siswa)
@@ -56,10 +55,6 @@
                         @endforeach
                     </div>
                 @endif
-            </section>
-            <section class="dashboard-links secondary-dashboard-links" aria-label="Menu ringkas">
-                <a class="dashboard-link-card" href="{{ route('dashboard.guru.bagian', 'perhatian') }}"><span class="dashboard-link-icon icon-pink">✎</span><span><strong>Perlu Perhatian</strong><small>3 siswa belum aktif minggu ini</small></span></a>
-                <a class="dashboard-link-card" href="{{ route('dashboard.guru.bagian', 'materi') }}"><span class="dashboard-link-icon icon-yellow">▤</span><span><strong>Materi Belajar</strong><small>3 bagian IPAS Kelas VI SD</small></span></a>
             </section>
             <footer class="page-footer"><span>© 2026 JELITA · Jelajahi Tubuh Kita</span></footer>
         </div>

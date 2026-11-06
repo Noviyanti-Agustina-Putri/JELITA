@@ -123,6 +123,8 @@
 .edit-button,.delete-button{padding:9px 13px;font-size:12px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:700px){.siswa-directory{padding:15px}.siswa-toolbar{align-items:stretch;flex-direction:column-reverse;gap:12px}.siswa-toolbar>.primary-button{align-self:flex-end}.siswa-search>div{max-width:none}.siswa-search input{flex:1 1 0;min-width:0}}
+.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.dashboard-stats{grid-template-columns:1fr}}
 
 :root{--blue:#6FA8DC;--blue-dark:#6FA8DC;--blue-pale:#F5FAFF;--page:#F5FAFF;--pink:#F4A6B8;--blush:#FCE4EC;--teal:#8DD3C7;--yellow:#F9D77E}
 body{background-color:#F5FAFF}
