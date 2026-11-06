@@ -137,6 +137,8 @@
 .quiz-results-list .score-low{background:#fff4e5;color:#b27f2f}
 .quiz-results-list .empty-state{padding:24px 0;text-align:left}
 @media(max-width:700px){.quiz-results-list{padding:16px}.quiz-results-list .activity-row{gap:10px}.quiz-results-list .activity-copy p{white-space:normal;line-height:1.45}.quiz-results-list .quiz-title{display:block;margin:3px 0 0}.quiz-results-list .activity-copy small{font-size:11px}}
+.sidebar-back-button{display:flex;min-height:42px;align-items:center;justify-content:center;margin:0 0 14px;padding:10px 12px;border:1px solid #c6dff1;border-radius:11px;background:#eaf4fc;color:#548fc7;text-align:center;font-size:12px;font-weight:900;box-shadow:0 4px 11px #6fa8dc1a;transition:background .15s,border-color .15s,color .15s}
+.sidebar-back-button:hover{border-color:#6fa8dc;background:#6fa8dc;color:#fff}
 
 :root{--blue:#6FA8DC;--blue-dark:#6FA8DC;--blue-pale:#F5FAFF;--page:#F5FAFF;--pink:#F4A6B8;--blush:#FCE4EC;--teal:#8DD3C7;--yellow:#F9D77E}
 body{background-color:#F5FAFF}
@@ -158,3 +160,39 @@ body,.main-content{background:#fff!important}
 .rank-3{background:#FCE4EC;color:#a66d7c}
 .xp-total{color:#5b9e90!important;white-space:nowrap}
 @media(max-width:700px){.leaderboard-heading{align-items:flex-start;flex-direction:column}.leaderboard-filter{width:100%}}
+
+/* Pengaturan guru */
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.settings-card{padding:22px 24px}
+.settings-card-heading{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.settings-card-heading h2{margin:0;color:#6fa8dc;font-size:18px}
+.settings-card-heading p{margin:5px 0 0;color:#8292a6;font-size:14px}
+.settings-icon{display:grid;width:42px;height:42px;flex:none;place-items:center;border-radius:13px;background:#eaf4fc;color:#6fa8dc;font-size:18px;font-weight:800}
+.settings-icon-teal{background:#e8f7f4;color:#58aaa0}
+.settings-card>label{display:block;margin:0 0 8px;color:#526b83;font-size:14px;font-weight:800}
+.settings-select{width:min(100%,320px);min-height:46px;padding:10px 13px;border:1px solid #d9e7f3;border-radius:10px;background:#fff;color:#526b83;font:inherit;font-size:15px}
+.settings-status{min-height:21px;margin:10px 0 0;color:#8292a6;font-size:13px}
+.settings-facts{margin:0 0 18px}
+.settings-facts>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #edf2f7;font-size:14px}
+.settings-facts dt{color:#8292a6}
+.settings-facts dd{margin:0;color:#526b83;font-weight:700;text-align:right}
+.settings-link{color:#548fc7;font-size:14px;font-weight:800;text-decoration:none}
+.settings-link:hover{text-decoration:underline}
+body[data-dashboard-text-size="large"] .sidebar .nav-item{font-size:16px}
+body[data-dashboard-text-size="large"] .sidebar .nav-label{font-size:12px}
+body[data-dashboard-text-size="large"] .main-content .breadcrumb,
+body[data-dashboard-text-size="large"] .main-content .top-user strong,
+body[data-dashboard-text-size="large"] .main-content .top-user small{font-size:14px}
+body[data-dashboard-text-size="large"] .main-content .welcome-row h1{font-size:34px}
+body[data-dashboard-text-size="large"] .main-content .panel-heading h2{font-size:19px}
+body[data-dashboard-text-size="large"] .main-content .panel-heading p,
+body[data-dashboard-text-size="large"] .main-content .student-progress-name small,
+body[data-dashboard-text-size="large"] .main-content .student-progress-meter small{font-size:14px}
+body[data-dashboard-text-size="large"] .main-content .student-progress-name strong,
+body[data-dashboard-text-size="large"] .main-content .student-progress-percent{font-size:16px}
+body[data-dashboard-text-size="large"] .main-content .stat-top{font-size:15px}
+body[data-dashboard-text-size="large"] .main-content .stat-value{font-size:34px}
+body[data-dashboard-text-size="large"] .main-content .stat-foot{font-size:13px}
+body[data-dashboard-text-size="large"] .main-content .empty-state strong{font-size:17px}
+body[data-dashboard-text-size="large"] .main-content .empty-state p{font-size:15px}
+@media(max-width:700px){.settings-grid{grid-template-columns:1fr}.settings-card{padding:18px}.settings-facts>div{align-items:flex-start;flex-direction:column;gap:4px}.settings-facts dd{text-align:left}}

@@ -60,6 +60,7 @@
         </div>
     </main>
 </div>
+<script src="{{ asset('js/dashboard-pengaturan.js') }}" defer></script>
 </body>
 </html>
 

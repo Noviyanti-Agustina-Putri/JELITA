@@ -15,6 +15,7 @@
 <body>
 <div class="dashboard-shell">
     <aside class="sidebar">
+        <a class="sidebar-back-button" href="{{ route('dashboard.guru') }}">Kembali ke Dashboard</a>
         <a class="brand" href="{{ url('/') }}" aria-label="JELITA — Jelajahi Tubuh Kita"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
         <div class="school-card"><span class="school-icon">⌂</span><span><strong>Dashboard Guru</strong><small>SDN Berangas Timur 2</small></span><span class="chevron">⌄</span></div>
         <nav aria-label="Navigasi utama">
@@ -34,7 +35,7 @@
     <main class="main-content">
         <header class="topbar"><div class="breadcrumb"><a href="{{ route('dashboard.guru') }}">Dashboard</a><b>/</b><strong>{{ $section['title'] }}</strong></div><a class="back-home" href="{{ url('/') }}">Beranda</a><div class="top-actions"><div class="avatar avatar-top">SA</div><div class="top-user"><span><strong>Siti Aminah</strong><small>Guru</small></span></div></div></header>
         <div class="content-wrap">
-            <section class="welcome-row section-welcome"><div>@if (!in_array($bagian, ['siswa', 'kuis'], true))<div class="eyebrow"><span class="eyebrow-dot"></span>Dashboard Guru JELITA</div>@endif<h1>{{ $section['title'] }}</h1>@if (!in_array($bagian, ['siswa', 'kuis'], true))<p>{{ $section['description'] }}</p>@endif</div><a class="text-link" href="{{ route('dashboard.guru') }}">Kembali ke dashboard</a></section>
+            <section class="welcome-row section-welcome"><div>@if (!in_array($bagian, ['siswa', 'kuis'], true))<div class="eyebrow"><span class="eyebrow-dot"></span>Dashboard Guru JELITA</div>@endif<h1>{{ $section['title'] }}</h1>@if (!in_array($bagian, ['siswa', 'kuis'], true))<p>{{ $section['description'] }}</p>@endif</div></section>
 
             @if ($bagian === 'kelas')
                 <section class="panel siswa-management">
@@ -101,11 +102,24 @@
                     <div class="todo-item"><span class="todo-icon todo-blue">▤</span><span><strong>Media pembelajaran tersedia</strong><small>Sistem Pernapasan · 3 bagian IPAS Kelas VI SD siap dipelajari</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'materi') }}">Buka materi</a></div>
                 </section>
             @else
-                <section class="panel detail-list"><div class="panel-heading"><div><h2>Preferensi Dashboard Guru</h2><p>Pengaturan akun dan tampilan akan tersedia di sini.</p></div></div><div class="empty-state"><span class="stat-icon icon-blue">⚙</span><strong>Pengaturan dasar</strong><p>Antarmuka pengaturan disiapkan untuk pengembangan berikutnya.</p></div></section>
+                <div class="settings-grid">
+                    <section class="panel settings-card" aria-labelledby="settings-display-title">
+                        <div class="settings-card-heading"><span class="settings-icon">Aa</span><div><h2 id="settings-display-title">Tampilan</h2><p>Atur ukuran teks dashboard.</p></div></div>
+                        <label for="dashboard-text-size">Ukuran teks</label>
+                        <select id="dashboard-text-size" class="settings-select"><option value="normal">Normal</option><option value="large">Besar</option></select>
+                        <p class="settings-status" id="settings-status" role="status">Pilihan tersimpan di browser ini.</p>
+                    </section>
+                    <section class="panel settings-card" aria-labelledby="settings-learning-title">
+                        <div class="settings-card-heading"><span class="settings-icon settings-icon-teal">i</span><div><h2 id="settings-learning-title">Informasi Pembelajaran</h2><p>Ketentuan yang digunakan di ruang guru.</p></div></div>
+                        <dl class="settings-facts"><div><dt>Sekolah</dt><dd>SDN Berangas Timur 2</dd></div><div><dt>Materi</dt><dd>IPAS Kelas VI SD · Sistem Pernapasan</dd></div><div><dt>Batas lulus kuis</dt><dd>75</dd></div></dl>
+                        <a class="settings-link" href="{{ route('dashboard.guru.bagian', 'kuis') }}">Lihat hasil kuis</a>
+                    </section>
+                </div>
             @endif
-            <footer class="page-footer"><span>© 2026 JELITA · Jelajahi Tubuh Kita</span><a href="{{ route('dashboard.guru') }}">Kembali ke dashboard</a></footer>
+            <footer class="page-footer"><span>© 2026 JELITA · Jelajahi Tubuh Kita</span></footer>
         </div>
     </main>
 </div>
+<script src="{{ asset('js/dashboard-pengaturan.js') }}" defer></script>
 </body>
 </html>
