@@ -20,10 +20,10 @@
         <nav aria-label="Navigasi utama">
             <p class="nav-label">MENU UTAMA</p>
             <a class="nav-item" href="{{ route('dashboard.guru') }}"><span class="nav-icon">▦</span>Dashboard</a>
-            <a class="nav-item {{ $bagian === 'kelas' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'kelas') }}"><span class="nav-icon">♧</span>Kelas Saya<span class="nav-count">2</span></a>
+            <a class="nav-item {{ $bagian === 'kelas' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'kelas') }}"><span class="nav-icon">♧</span>Kelas Saya</a>
             <a class="nav-item {{ $bagian === 'siswa' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'siswa') }}"><span class="nav-icon">♙</span>Data Siswa</a>
             <a class="nav-item {{ $bagian === 'materi' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'materi') }}"><span class="nav-icon">▤</span>Materi</a>
-            <a class="nav-item {{ $bagian === 'kuis' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'kuis') }}"><span class="nav-icon">✎</span>Kuis & Evaluasi<span class="nav-count">3</span></a>
+            <a class="nav-item {{ $bagian === 'kuis' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'kuis') }}"><span class="nav-icon">✎</span>Kuis & Evaluasi</a>
             <p class="nav-label nav-spaced">PREFERENSI</p>
             <a class="nav-item {{ $bagian === 'pengaturan' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'pengaturan') }}"><span class="nav-icon">⚙</span>Pengaturan</a>
             <a class="nav-item" href="{{ url('/') }}"><span class="nav-icon">⌂</span>Kembali ke Beranda</a>
@@ -34,7 +34,7 @@
     <main class="main-content">
         <header class="topbar"><div class="breadcrumb"><a href="{{ route('dashboard.guru') }}">Dashboard</a><b>/</b><strong>{{ $section['title'] }}</strong></div><a class="back-home" href="{{ url('/') }}">Beranda</a><div class="top-actions"><div class="avatar avatar-top">SA</div><div class="top-user"><span><strong>Siti Aminah</strong><small>Guru</small></span></div></div></header>
         <div class="content-wrap">
-            <section class="welcome-row section-welcome"><div>@if ($bagian !== 'siswa')<div class="eyebrow"><span class="eyebrow-dot"></span>Dashboard Guru JELITA</div>@endif<h1>{{ $section['title'] }}</h1>@if ($bagian !== 'siswa')<p>{{ $section['description'] }}</p>@endif</div><a class="text-link" href="{{ route('dashboard.guru') }}">Kembali ke dashboard</a></section>
+            <section class="welcome-row section-welcome"><div>@if (!in_array($bagian, ['siswa', 'kuis'], true))<div class="eyebrow"><span class="eyebrow-dot"></span>Dashboard Guru JELITA</div>@endif<h1>{{ $section['title'] }}</h1>@if (!in_array($bagian, ['siswa', 'kuis'], true))<p>{{ $section['description'] }}</p>@endif</div><a class="text-link" href="{{ route('dashboard.guru') }}">Kembali ke dashboard</a></section>
 
             @if ($bagian === 'kelas')
                 <section class="panel siswa-management">
@@ -80,12 +80,19 @@
                     <article class="panel resource-card"><span class="stat-icon icon-{{ $loop->even ? 'blue' : 'teal' }}">{{ strtoupper($key) }}</span><div><h2>{{ $learningSection['title'] }}</h2><p>{{ $learningSection['description'] }}</p></div><a class="primary-button" href="{{ route('belajar', ['bagian' => $key]) }}">Buka Bagian {{ strtoupper($key) }}</a></article>
                     @endforeach
                 </section>
-            @elseif ($bagian === 'kuis' || $bagian === 'aktivitas')
-                <section class="panel detail-list"><div class="panel-heading"><div><h2>{{ $bagian === 'kuis' ? 'Hasil kuis terbaru' : 'Aktivitas terbaru' }}</h2><p>Ringkasan hasil belajar siswa</p></div><span class="soft-pill">{{ $bagian === 'kuis' ? '3 hasil' : 'Terbaru' }}</span></div>
+            @elseif ($bagian === 'kuis')
+                <section class="panel detail-list quiz-results-list"><div class="panel-heading"><div><h2>Hasil Kuis Terbaru</h2></div></div>
+                    @forelse ($quizAttempts as $attempt)
+                        <div class="activity-row"><span class="activity-avatar avatar-lavender">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($attempt->nama_siswa, 0, 1)) }}</span><div class="activity-copy"><p><strong>{{ $attempt->nama_siswa }}</strong><span class="quiz-title">{{ $attempt->judul }}</span></p><small>{{ $attempt->nama_kelas ?? 'Tanpa kelas' }} <span>·</span> {{ $attempt->selesai_pada ? \Illuminate\Support\Carbon::parse($attempt->selesai_pada)->diffForHumans() : 'Waktu tidak tersedia' }}</small></div><span class="score {{ $attempt->nilai >= 75 ? 'score-good' : 'score-low' }}">{{ $attempt->nilai }}%</span></div>
+                    @empty
+                        <div class="empty-state"><strong>Belum ada hasil kuis</strong></div>
+                    @endforelse
+                </section>
+            @elseif ($bagian === 'aktivitas')
+                <section class="panel detail-list"><div class="panel-heading"><div><h2>Aktivitas terbaru</h2><p>Ringkasan hasil belajar siswa</p></div><span class="soft-pill">Terbaru</span></div>
                     <div class="activity-row"><div class="activity-avatar avatar-lavender">NA</div><div class="activity-copy"><p><strong>Nadia Aulia</strong> menyelesaikan <b>Kuis Sistem Pernapasan</b></p><small>Kelas 4A <span>·</span> 10 menit lalu</small></div><span class="score score-good">92</span></div>
                     <div class="activity-row"><div class="activity-avatar avatar-peach">RP</div><div class="activity-copy"><p><strong>Rizky Pratama</strong> menyelesaikan <b>Evaluasi Bab 2</b></p><small>Kelas 4B <span>·</span> 35 menit lalu</small></div><span class="score score-good">88</span></div>
                     <div class="activity-row"><div class="activity-avatar avatar-mint">DP</div><div class="activity-copy"><p><strong>Dina Putri</strong> menyelesaikan <b>Materi Organ Pernapasan</b></p><small>Kelas 4A <span>·</span> 1 jam lalu</small></div><span class="score score-good">100</span></div>
-                    <a class="primary-button detail-action" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'kuis']) }}">Buka kuis & evaluasi</a>
                 </section>
             @elseif ($bagian === 'perhatian')
                 <section class="panel detail-list"><div class="panel-heading"><div><h2>Yang perlu ditindaklanjuti</h2><p>Pengingat untuk membantu memantau kelas</p></div><span class="todo-count">2</span></div>

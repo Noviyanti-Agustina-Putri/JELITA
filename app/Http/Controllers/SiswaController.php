@@ -89,6 +89,18 @@ class SiswaController extends Controller
         if ($bagian === 'materi') {
             $data['learningSections'] = LearningSections::all();
         }
+        if ($bagian === 'kuis') {
+            $data['quizAttempts'] = DB::table('percobaan_kuis')
+                ->join('siswa', 'siswa.siswa_id', '=', 'percobaan_kuis.siswa_id')
+                ->leftJoin('kelas', 'kelas.kelas_id', '=', 'siswa.kelas_id')
+                ->join('kuis', 'kuis.kuis_id', '=', 'percobaan_kuis.kuis_id')
+                ->orderByDesc('percobaan_kuis.selesai_pada')
+                ->limit(10)
+                ->get([
+                    'siswa.nama as nama_siswa', 'kelas.nama_kelas', 'kuis.judul',
+                    'percobaan_kuis.nilai', 'percobaan_kuis.selesai_pada',
+                ]);
+        }
         if (in_array($bagian, ['kelas', 'siswa'], true)) {
             $search = trim((string) $request->query('q', ''));
             $kelasList = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
