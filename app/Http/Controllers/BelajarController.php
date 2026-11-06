@@ -13,6 +13,8 @@ use Illuminate\View\View;
 
 class BelajarController extends Controller
 {
+    private const QUIZ_PASSING_SCORE = 75;
+
     public function show(?string $bagian = null, ?string $aktivitas = null): View
     {
         if ($bagian === null && $aktivitas === null) {
@@ -49,17 +51,9 @@ class BelajarController extends Controller
         if (array_search($requestedActivity, $allowedActivities, true) > $unlockedThrough) {
             $requestedActivity = $allowedActivities[$unlockedThrough];
         }
-        $sectionProgress = [];
-        if ($student->exists) {
-            foreach ($sections as $key => $section) {
-                $sectionProgress[$key] = LearningProgress::sectionProgress($student->siswa_id, $key);
-            }
-        }
-
         return view('belajar', [
             'bagian' => $sectionKey,
             'sections' => $sections,
-            'sectionProgress' => $sectionProgress,
             'unlockedThrough' => $unlockedThrough,
             'aktivitas' => $requestedActivity,
             'siswa' => $student,
@@ -122,8 +116,6 @@ class BelajarController extends Controller
             return response()->json([
                 'awarded' => false, 'xp' => 0,
                 'total_xp' => (int) (DB::table('xp_siswa')->where('siswa_id', $student->siswa_id)->value('total_xp') ?? 0),
-                'section_progress' => LearningProgress::sectionProgress($student->siswa_id, $validated['bagian']),
-                'overall_progress' => LearningProgress::overallProgress($student->siswa_id),
                 'message' => 'XP tahap ini sudah tercatat di riwayat belajar sebelumnya.',
             ]);
         }
@@ -156,15 +148,10 @@ class BelajarController extends Controller
             $request->session()->forget('quiz_completed_section');
         }
 
-        $sectionProgress = LearningProgress::sectionProgress($student->siswa_id, $validated['bagian']);
-        $overallProgress = LearningProgress::overallProgress($student->siswa_id);
-
         return response()->json([
             'awarded' => $awarded,
             'xp' => $awarded ? $points : 0,
             'total_xp' => $totalXp,
-            'section_progress' => $sectionProgress,
-            'overall_progress' => $overallProgress,
             'message' => $awarded ? "Keren! Kamu mendapat {$points} XP." : 'XP untuk tahap ini sudah pernah diberikan.',
         ]);
     }
@@ -182,11 +169,7 @@ class BelajarController extends Controller
 
         if ($validated['bagian'] === 'a') {
             $request->merge(['subtopik' => 2]);
-            $response = $this->submitQuiz($request);
-            if ($response->getStatusCode() === 200) {
-                $request->session()->put('quiz_completed_section', 'a');
-            }
-            return $response;
+            return $this->submitQuiz($request);
         }
 
         $questions = \App\Support\SectionQuiz::questions($validated['bagian']);
@@ -195,8 +178,6 @@ class BelajarController extends Controller
         } catch (\InvalidArgumentException $exception) {
             return response()->json(['message' => $exception->getMessage()], 422);
         }
-        $request->session()->put('quiz_completed_section', $validated['bagian']);
-
         $studentId = session('active_siswa_id');
         $student = $studentId ? Siswa::whereKey($studentId)->first() : null;
         $saved = false;
@@ -247,9 +228,17 @@ class BelajarController extends Controller
             }
         }
 
+        $passed = $saved && $result['score'] >= self::QUIZ_PASSING_SCORE;
+        if ($passed) {
+            $request->session()->put('quiz_completed_section', $validated['bagian']);
+        } else {
+            $request->session()->forget('quiz_completed_section');
+        }
+
         return response()->json([
             'correct_count' => $result['correct_count'],
             'score' => $result['score'],
+            'passed' => $passed,
             'saved' => $saved,
             'message' => $saved ? 'Hasil kuis berhasil disimpan.' : 'Skor dihitung, tetapi kuis bagian ini belum dikonfigurasi dengan pertanyaan tersimpan yang cocok.',
         ]);
@@ -282,7 +271,6 @@ class BelajarController extends Controller
         $studentId = session('active_siswa_id');
         $student = $studentId ? Siswa::whereKey($studentId)->first() : null;
         $saved = false;
-        $request->session()->put('quiz_completed_section', 'a');
 
         if ($student) {
             $topic = DB::table('topik')->where('urutan_topik', 1)->first();
@@ -356,9 +344,17 @@ class BelajarController extends Controller
             }
         }
 
+        $passed = $saved && $score >= self::QUIZ_PASSING_SCORE;
+        if ($passed) {
+            $request->session()->put('quiz_completed_section', 'a');
+        } else {
+            $request->session()->forget('quiz_completed_section');
+        }
+
         return response()->json([
             'correct_count' => $correctCount,
             'score' => $score,
+            'passed' => $passed,
             'saved' => $saved,
             'message' => $saved ? 'Hasil kuis berhasil disimpan.' : 'Skor dihitung, tetapi data kuis atau siswa belum tersedia untuk menyimpan hasil.',
         ]);

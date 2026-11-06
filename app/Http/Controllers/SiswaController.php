@@ -31,6 +31,12 @@ class SiswaController extends Controller
                     $siswa->aktivitasTerakhir = DB::table('xp_aktivitas')
                         ->where('siswa_id', $siswa->siswa_id)
                         ->latest('updated_at')->value('updated_at');
+                    $attempts = DB::table('percobaan_kuis')
+                        ->where('siswa_id', $siswa->siswa_id)
+                        ->orderByDesc('selesai_pada')
+                        ->get(['nilai']);
+                    $siswa->jumlahPercobaanKuis = $attempts->count();
+                    $siswa->nilaiKuisTerakhir = $attempts->first()?->nilai;
                     return $siswa;
                 });
         }
@@ -54,14 +60,6 @@ class SiswaController extends Controller
         }
         $selectedKelas = $siswa->kelas;
         $learningSections = LearningSections::all();
-        $sectionProgress = [];
-        if ($siswa->exists) {
-            foreach ($learningSections as $key => $section) {
-                $sectionProgress[$key] = LearningProgress::sectionProgress($siswa->siswa_id, $key);
-            }
-        }
-        $overallProgress = $siswa->exists ? LearningProgress::overallProgress($siswa->siswa_id) : 0;
-
         return view('dashboard-siswa', [
             'siswa' => $siswa,
             'totalXp' => $siswa->exists
@@ -70,8 +68,6 @@ class SiswaController extends Controller
             'selectedKelas' => $selectedKelas,
             'leaderboard' => $selectedKelas ? $this->leaderboardFor($selectedKelas->kelas_id) : collect(),
             'learningSections' => $learningSections,
-            'sectionProgress' => $sectionProgress,
-            'overallProgress' => $overallProgress,
         ]);
     }
 

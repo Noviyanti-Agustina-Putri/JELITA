@@ -19,12 +19,6 @@
         <div class="drawer-scrim" id="drawerScrim"></div>
         <aside class="sidebar" id="learningSidebar" aria-label="Navigasi pembelajaran">
             <a class="brand" href="{{ url('/') }}" aria-label="JELITA - Jelajahi Tubuh Kita"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA - Jelajahi Tubuh Kita"></a>
-            @php($overallProgress = (int) round(array_sum($sectionProgress) / 3))
-            <section class="progress-box" aria-label="Progres belajar">
-                <div class="progress-heading"><span>Progres Belajar</span><strong id="progressPercent">{{ $overallProgress }}%</strong></div>
-                <div class="progress-track" role="progressbar" aria-label="Progres belajar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $overallProgress }}" id="progressBar"><span style="width: {{ $overallProgress }}%"></span></div>
-                <small id="progressCaption">{{ strtoupper($bagian) }} - {{ $sections[$bagian]['title'] }}</small>
-            </section>
             <nav class="course-nav" aria-label="Daftar bagian pembelajaran">
                 <p class="nav-label">MATERI PEMBELAJARAN</p>
                 <div class="subtopic-list">
@@ -32,7 +26,7 @@
                     <div class="subtopic-group {{ $bagian === $key ? 'active' : '' }}" data-section="{{ $key }}">
                         <a class="subtopic-button" href="{{ route('belajar', ['bagian' => $key, 'aktivitas' => 'materi']) }}" @if ($bagian === $key) aria-current="page" @endif>
                             <span class="subtopic-number">{{ strtoupper($key) }}</span>
-                            <span class="subtopic-name"><small>BAGIAN {{ strtoupper($key) }}</small><strong>{{ $section['title'] }}</strong><small class="section-progress-label">{{ $sectionProgress[$key] ?? 0 }}% selesai</small></span>
+                            <span class="subtopic-name"><small>BAGIAN {{ strtoupper($key) }}</small><strong>{{ $section['title'] }}</strong></span>
                             @if ($bagian === $key)<span class="current-marker" aria-label="Sedang dipelajari">Aktif</span>@endif
                         </a>
                         @if ($bagian === $key)

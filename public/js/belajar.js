@@ -24,6 +24,9 @@
         evalChecked: false,
         finished: false,
         quizSubmitted: false,
+        quizPassed: false,
+        quizSubmitting: false,
+        quizSaved: false,
         evalAnswers: [],
         explorationIndex: 0,
         exploredOrganIndexes: new Set(),
@@ -57,13 +60,6 @@
             if (!response.ok) throw new Error('Gagal menyimpan XP.');
             const result = await response.json();
             document.getElementById('totalXp').textContent = `${Number(result.total_xp).toLocaleString('id-ID')} XP`;
-            if (result.overall_progress !== undefined) {
-                const progress = document.getElementById('progressPercent');
-                const bar = document.getElementById('progressBar');
-                progress.textContent = `${result.overall_progress}%`;
-                bar.setAttribute('aria-valuenow', String(result.overall_progress));
-                bar.querySelector('span').style.width = `${result.overall_progress}%`;
-            }
             if (result.awarded) showXpToast(result.message);
         } catch (error) {
             earnedStages.delete(activity);
@@ -87,12 +83,18 @@
             if (!response.ok) throw new Error('Pengiriman jawaban kuis gagal.');
             const result = await response.json();
             state.evalScore = Number(result.correct_count);
+            state.quizPassed = result.passed === true;
+            state.quizSubmitting = false;
+            state.quizSaved = result.saved === true;
             render();
-            awardXp('kuis');
+            if (state.quizPassed) awardXp('kuis');
             if (!result.saved) showXpToast(result.message);
         } catch (error) {
             state.quizSubmitted = false;
+            state.quizSubmitting = false;
+            state.finished = false;
             showXpToast('Nilai tampil, tetapi jawaban belum terkirim ke server.');
+            render();
         }
     }
 
@@ -519,19 +521,30 @@
     function renderQuiz() {
         eyebrow.textContent = 'KUIS';
         if (state.finished) {
-            title.textContent = 'Hebat, Kuis Selesai!';
-            pageCount.textContent = 'Selesai';
+            title.textContent = state.quizSubmitting ? 'Memeriksa Kuis' : (state.quizPassed ? 'Kuis Tuntas' : 'Coba Lagi');
+            pageCount.textContent = state.quizSubmitting ? 'Memeriksa' : 'Selesai';
             const wrongAnswers = questions.length - state.evalScore;
             const score = Math.round((state.evalScore / questions.length) * 100);
-            const passed = state.evalScore >= Math.ceil(questions.length * 0.6);
-            content.innerHTML = `<div class="result-panel"><span class="result-mark" aria-hidden="true">âœ“</span><h3>Kuis sudah selesai</h3><p>Nilaimu <strong>${score}</strong></p><p>Jawaban benar: <strong>${state.evalScore}</strong> Â· Jawaban salah: <strong>${wrongAnswers}</strong></p></div>`;
-            navigationHint.textContent = 'Hasil kuis sudah siap.';
-            nextButton.innerHTML = 'Lihat Materi Lagi';
-            document.body.insertAdjacentHTML('beforeend', `<div class="quiz-completion-overlay"><section class="quiz-completion-dialog" role="dialog" aria-modal="true" aria-labelledby="quizCompletionTitle"><div class="completion-check" aria-hidden="true"><span>âœ“</span></div><h2 id="quizCompletionTitle">Kuis Selesai!</h2><div class="completion-score"><p>Nilai <strong>${score}</strong></p><p>Jawaban Benar: <strong>${state.evalScore}</strong></p><p>Jawaban Salah: <strong>${wrongAnswers}</strong></p><div class="completion-message ${passed ? 'is-success' : 'is-encouragement'}">${passed ? 'Hebat! Kamu bisa melanjutkan belajar ke materi berikutnya.' : 'Tetap semangat! Kamu bisa mengulang materi dan mencoba kuis lagi.'}</div></div><button class="completion-continue" id="completionContinue" type="button">${passed ? 'Lanjut Belajar' : 'Ulangi Materi'}</button></section></div>`);
+            const passed = state.quizPassed;
+            content.innerHTML = state.quizSubmitting
+                ? '<div class="result-panel"><h3>Memeriksa jawaban…</h3></div>'
+                : `<div class="result-panel"><span class="result-mark" aria-hidden="true">${passed ? '✓' : '↻'}</span><h3>${passed ? 'Kuis tuntas' : (!state.quizSaved ? 'Nilai belum tersimpan' : 'Nilai belum mencapai 75')}</h3><p>Nilai <strong>${score}</strong> · Batas kelulusan 75</p><p>Jawaban benar: <strong>${state.evalScore}</strong> · Jawaban salah: <strong>${wrongAnswers}</strong></p></div>`;
+            navigationHint.textContent = state.quizSubmitting ? 'Nilai sedang diperiksa.' : (passed ? 'Nilai memenuhi batas kelulusan.' : (!state.quizSaved ? 'Coba kirim jawaban lagi agar nilaimu tersimpan.' : 'Ulangi kuis sampai nilai mencapai 75.'));
+            nextButton.disabled = state.quizSubmitting;
+            nextButton.innerHTML = state.quizSubmitting ? 'Memeriksa…' : (passed ? 'Lanjut Belajar' : (state.quizSaved ? 'Ulangi Kuis' : 'Kirim Ulang'));
+            if (state.quizSubmitting) return;
+            document.body.insertAdjacentHTML('beforeend', `<div class="quiz-completion-overlay"><section class="quiz-completion-dialog" role="dialog" aria-modal="true" aria-labelledby="quizCompletionTitle"><div class="completion-check" aria-hidden="true"><span>${passed ? '✓' : '↻'}</span></div><h2 id="quizCompletionTitle">${passed ? 'Kuis Tuntas' : (!state.quizSaved ? 'Nilai Belum Tersimpan' : 'Ulangi Kuis')}</h2><div class="completion-score"><p>Nilai <strong>${score}</strong></p><p>Batas kelulusan: <strong>75</strong></p><p>Jawaban benar: <strong>${state.evalScore}</strong> · Salah: <strong>${wrongAnswers}</strong></p><div class="completion-message ${passed ? 'is-success' : 'is-encouragement'}">${passed ? 'Kamu bisa melanjutkan ke materi berikutnya.' : (!state.quizSaved ? 'Jawaban belum tersimpan. Kirim ulang agar guru dapat melihat hasilnya.' : 'Pelajari kembali materi, lalu ulangi kuis sampai nilaimu mencapai 75.')}</div></div><button class="completion-continue" id="completionContinue" type="button">${passed ? 'Lanjut Belajar' : (state.quizSaved ? 'Ulangi Kuis' : 'Kirim Ulang')}</button></section></div>`);
             document.getElementById('completionContinue').addEventListener('click', () => {
                 document.querySelector('.quiz-completion-overlay')?.remove();
-                state.stage = passed ? 'materi' : 'rangkuman';
-                if (!passed) { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; }
+                if (!passed && !state.quizSaved) {
+                    state.quizSubmitting = true;
+                    state.quizSubmitted = false;
+                    render();
+                    submitQuizAttempt();
+                    return;
+                }
+                state.stage = passed ? 'materi' : 'kuis';
+                state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; state.quizPassed = false; state.quizSubmitting = false; state.quizSaved = false;
                 render();
             });
             return;
@@ -567,7 +580,7 @@
         });
         document.querySelectorAll('.activity-step').forEach((step, index) => {
             step.classList.toggle('active', step.dataset.step === state.stage);
-            step.classList.toggle('done', stages.indexOf(state.stage) > index || state.finished);
+            step.classList.toggle('done', stages.indexOf(state.stage) > index || (state.finished && state.quizPassed));
             step.disabled = index > unlockedThrough;
             step.setAttribute('aria-disabled', String(step.disabled));
             step.title = step.disabled ? 'Selesaikan aktivitas sebelumnya untuk membuka tahap ini.' : '';
@@ -603,9 +616,11 @@
             state.stage = 'kuis'; state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false;
         }
         else if (state.stage === 'kuis') {
-            if (state.finished) state.stage = 'materi';
+            if (state.finished && state.quizPassed) state.stage = 'materi';
+            else if (state.finished && !state.quizSaved) { state.quizSubmitting = true; state.quizSubmitted = false; submitQuizAttempt(); }
+            else if (state.finished) { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; state.quizPassed = false; state.quizSubmitting = false; state.quizSaved = false; }
             else if (state.evalIndex < questions.length - 1) { state.evalIndex += 1; state.evalChoice = null; state.evalChecked = false; }
-            else { state.finished = true; submitQuizAttempt(); }
+            else { state.finished = true; state.quizSubmitting = true; submitQuizAttempt(); }
         }
         unlockedThrough = Math.max(unlockedThrough, stages.indexOf(state.stage));
         render();
@@ -623,14 +638,14 @@
     document.querySelectorAll('.activity-link').forEach((link) => link.addEventListener('click', () => {
         if (stages.indexOf(link.dataset.activity) > unlockedThrough) return;
         state.stage = link.dataset.activity;
-        if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; }
+        if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; state.quizPassed = false; state.quizSubmitting = false; state.quizSaved = false; }
         closeDrawer();
         render();
     }));
     document.querySelectorAll('.activity-step').forEach((step) => step.addEventListener('click', () => {
         if (stages.indexOf(step.dataset.step) > unlockedThrough) return;
         state.stage = step.dataset.step;
-        if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; }
+        if (state.stage === 'kuis') { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; state.quizPassed = false; state.quizSubmitting = false; state.quizSaved = false; }
         render();
     }));
     document.querySelectorAll('[data-breadcrumb-home]').forEach((shortcut) => shortcut.addEventListener('click', () => {
