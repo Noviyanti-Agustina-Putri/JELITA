@@ -35,16 +35,16 @@
     <main class="main-content" id="dashboard">
         <header class="topbar"><div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Dashboard</strong></div><a class="back-home" href="{{ url('/') }}">Kembali</a><div class="top-actions"><button class="icon-button" aria-label="Notifikasi">♧<i></i></button><div class="top-divider"></div><div class="top-user"><div class="avatar avatar-top">SA</div><span><strong>Siti Aminah</strong><small>Guru</small></span></div></div></header>
         <div class="content-wrap">
-            <section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>MEDIA PEMBELAJARAN JELITA</div><h1>Selamat datang, Guru! <span>☀</span></h1><p>Media pembelajaran siap digunakan untuk mendampingi kegiatan belajar di kelas.</p></div><a class="primary-button" href="{{ route('belajar') }}"><span>▶</span> Buka media belajar</a></section>
+            <section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span>MEDIA PEMBELAJARAN JELITA</div><h1>Selamat datang, Guru!</h1></div><a class="primary-button" href="{{ route('belajar') }}"><span>▶</span> Buka media belajar</a></section>
 
             <section class="stats-grid dashboard-stats" aria-label="Ringkasan kelas">
-                <article class="stat-card"><div class="stat-top"><span>Total Siswa</span><span class="stat-icon icon-blue">♧</span></div><div class="stat-value">{{ $totalSiswa }} <small>siswa</small></div><div class="stat-foot">{{ $selectedKelas?->nama_kelas ?? 'Belum ada kelas' }}</div><div class="mini-bars bars-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-                <article class="stat-card"><div class="stat-top"><span>Media Tersedia</span><span class="stat-icon icon-teal">3</span></div><div class="stat-value">3 <small>bagian</small></div><div class="stat-foot"><span class="soft-pill">IPAS Kelas VI SD</span> siap digunakan</div><div class="mini-bars bars-teal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-                <article class="stat-card"><div class="stat-top"><span>Rata-rata Progres</span><span class="stat-icon icon-yellow">◷</span></div><div class="stat-value">{{ $rataRataProgres }}<small>%</small></div><div class="stat-foot">Progres siswa {{ $selectedKelas?->nama_kelas ?? '' }}</div><div class="mini-bars bars-yellow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+                <article class="stat-card"><div class="stat-top"><span>Total Siswa</span><span class="stat-icon icon-blue">♧</span></div><div class="stat-value">{{ $totalSiswa }} <small>siswa</small></div><div class="stat-foot">{{ $selectedKelas?->nama_kelas ?? 'Belum ada kelas' }}</div></article>
+                <article class="stat-card"><div class="stat-top"><span>Media Tersedia</span><span class="stat-icon icon-teal">3</span></div><div class="stat-value">3 <small>bagian</small></div><div class="stat-foot"><span class="soft-pill">IPAS Kelas VI SD</span></div></article>
+                <article class="stat-card"><div class="stat-top"><span>Rata-rata Progres</span><span class="stat-icon icon-yellow">◷</span></div><div class="stat-value">{{ $rataRataProgres }}<small>%</small></div><div class="stat-foot">Kelas {{ $selectedKelas?->nama_kelas ?? '—' }}</div></article>
             </section>
 
             <section class="panel student-progress-panel" aria-labelledby="student-progress-title">
-                <div class="panel-heading student-progress-heading"><div><h2 id="student-progress-title">Progres dan Aktivitas Siswa</h2><p>Pantau perkembangan siswa tanpa membuka halaman kelas.</p></div>
+                <div class="panel-heading student-progress-heading"><div><h2 id="student-progress-title">Progres dan Aktivitas Siswa</h2></div>
                     <form method="GET" action="{{ route('dashboard.guru') }}" class="class-filter"><label for="dashboard-kelas">Pilih kelas</label><select id="dashboard-kelas" name="kelas_id" onchange="this.form.submit()">@forelse ($kelasList as $kelas)<option value="{{ $kelas->kelas_id }}" @selected($selectedKelas && $selectedKelas->kelas_id === $kelas->kelas_id)>{{ $kelas->nama_kelas }}</option>@empty<option value="">Belum ada kelas</option>@endforelse</select></form>
                 </div>
                 @if (!$selectedKelas || $siswaList->isEmpty())
@@ -61,7 +61,7 @@
                 <a class="dashboard-link-card" href="{{ route('dashboard.guru.bagian', 'perhatian') }}"><span class="dashboard-link-icon icon-pink">✎</span><span><strong>Perlu Perhatian</strong><small>3 siswa belum aktif minggu ini</small></span></a>
                 <a class="dashboard-link-card" href="{{ route('dashboard.guru.bagian', 'materi') }}"><span class="dashboard-link-icon icon-yellow">▤</span><span><strong>Materi Belajar</strong><small>3 bagian IPAS Kelas VI SD</small></span></a>
             </section>
-            <footer class="page-footer"><span>© 2026 JELITA · Jelajahi Tubuh Kita</span><span>Dibuat untuk pengalaman belajar yang lebih menyenangkan <b>♡</b></span></footer>
+            <footer class="page-footer"><span>© 2026 JELITA · Jelajahi Tubuh Kita</span></footer>
         </div>
     </main>
 </div>
