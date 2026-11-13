@@ -10,6 +10,9 @@
 ## Autentikasi JeLiTa
 
 - Jalankan migrasi setelah mengambil perubahan: `php artisan migrate`.
+- Untuk membuat atau memulihkan akun uji di database lokal setelah pull, jalankan `php artisan db:seed` (atau `php artisan migrate --seed` pada instalasi baru). Seeder akan menetapkan ulang sandi akun demo ke sandi di bawah. Akun uji hanya dibuat pada `APP_ENV=local` atau `testing`; jangan gunakan kredensial demo untuk produksi.
+- Akun Guru demo lokal: `guru@gmail.com` / `guru123`.
+- Akun Siswa demo lokal: NISN `0000000000` / `SiswaCoba123!`.
 - Akun Siswa diaktifkan dari data roster yang lebih dulu dibuat Guru. Siswa mengisi nama, NISN, kelas, dan kode aktivasi per siswa yang diberikan Guru, lalu menetapkan kata sandi. NISN unik di seluruh instalasi JeLiTa.
 - Buat akun Guru dari terminal server: `php artisan jelita:create-guru --name="Nama Guru" guru@example.sch.id`. Perintah meminta kata sandi secara tersembunyi. Jangan masukkan kata sandi ke perintah terminal atau commit file rahasia.
 - Akun Guru tidak dapat didaftarkan dari halaman publik. Sediakan akses melalui pengelola JeLiTa.

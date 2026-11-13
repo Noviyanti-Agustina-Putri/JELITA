@@ -16,8 +16,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
         $kelas6A = Kelas::firstOrCreate(
             ['nama_kelas' => '6A'],
             ['kode_masuk' => 'JELITA-6A'],
@@ -36,6 +34,8 @@ class DatabaseSeeder extends Seeder
                 'kode_masuk' => 'DIKA6A',
             ],
         );
+
+        $this->call(DemoAccountsSeeder::class);
 
     }
 }
