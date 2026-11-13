@@ -18,7 +18,7 @@
     <header class="container topbar">
         <a class="brand" href="/" aria-label="JELITA beranda"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
         <nav class="navlinks" aria-label="Navigasi utama"><a class="active" href="#beranda">Beranda</a><a href="{{ route('materi.index') }}">Materi</a><a href="{{ route('mini-game') }}">Mini Game</a><a href="#tentang">Perihal</a></nav>
-        <div class="actions"><a class="btn" href="{{ route('belajar') }}">Daftar</a><a class="btn" href="{{ route('dashboard.siswa') }}">Dashboard Siswa</a><a class="btn btn-fill" href="{{ route('dashboard.guru') }}">Dashboard Guru</a></div>
+        <div class="actions"><a class="btn" href="{{ route('materi.index') }}">Materi</a>@if (auth()->user()?->role === 'guru')<a class="btn btn-fill" href="{{ route('dashboard.guru') }}">Dashboard Guru</a>@else<a class="btn btn-fill" href="{{ route('dashboard.siswa') }}">Dashboard Siswa</a>@endif<form method="POST" action="{{ route('auth.logout') }}">@csrf<button class="btn" type="submit">Keluar</button></form></div>
     </header>
     <main id="beranda" class="container hero">
         <section class="hero-copy" id="tentang">

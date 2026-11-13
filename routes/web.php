@@ -3,10 +3,30 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\BelajarController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AccountController;
 
-Route::get('/', function () {
+Route::get('/', [AuthController::class, 'choose'])->name('landing.login');
+Route::middleware('auth.or.student')->group(function () {
+Route::get('/beranda', function () {
     return view('welcome');
 })->name('home');
+});
+
+Route::get('/masuk', [AuthController::class, 'choose'])->name('auth.pilih');
+Route::get('/masuk/guru', [AuthController::class, 'showGuruLogin'])->name('auth.guru');
+Route::post('/masuk/guru', [AuthController::class, 'loginGuru'])->middleware('throttle:5,1')->name('auth.guru.login');
+Route::get('/masuk/siswa', [AuthController::class, 'showSiswaLogin'])->name('auth.siswa');
+Route::post('/masuk/siswa', [AuthController::class, 'loginSiswa'])->middleware('throttle:5,1')->name('auth.siswa.login');
+Route::get('/daftar/siswa', [AuthController::class, 'showSiswaRegister'])->name('auth.siswa.daftar');
+Route::post('/daftar/siswa', [AuthController::class, 'registerSiswa'])->middleware('throttle:5,1')->name('auth.siswa.register');
+Route::get('/akun/tujuan', [AuthController::class, 'redirect'])->name('auth.redirect');
+Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth.or.student')->name('auth.logout');
+
+Route::middleware('auth.or.student')->group(function () {
+Route::get('/akun/pengaturan', [AccountController::class, 'edit'])->name('account.settings');
+Route::put('/akun/pengaturan/guru', [AccountController::class, 'updateGuru'])->middleware('role:guru')->name('account.guru.update');
+Route::put('/akun/pengaturan/siswa', [AccountController::class, 'updateSiswa'])->middleware('role:siswa')->name('account.siswa.update');
 
 Route::view('/mini-game', 'mini-game-hub')->name('mini-game');
 Route::view('/mini-game/paru-paruku', 'mini-game-v2')->name('mini-game.paru-paruku');
@@ -16,6 +36,7 @@ Route::get('/materi', function () {
     return view('materi');
 })->name('materi.index');
 
+Route::middleware('role:guru')->group(function () {
 Route::get('/dashboard/guru', [SiswaController::class, 'dashboardGuru'])->name('dashboard.guru');
 
 Route::get('/dashboard/guru/{bagian}', [SiswaController::class, 'index'])->name('dashboard.guru.bagian');
@@ -24,8 +45,9 @@ Route::post('/dashboard/guru/kelas/siswa', [SiswaController::class, 'store'])->n
 Route::get('/dashboard/guru/kelas/siswa/{siswa}/edit', [SiswaController::class, 'edit'])->name('siswa.edit');
 Route::put('/dashboard/guru/kelas/siswa/{siswa}', [SiswaController::class, 'update'])->name('siswa.update');
 Route::delete('/dashboard/guru/kelas/siswa/{siswa}', [SiswaController::class, 'destroy'])->name('siswa.destroy');
+});
 
-Route::get('/dashboard/siswa', [SiswaController::class, 'dashboardSiswa'])->name('dashboard.siswa');
+Route::get('/dashboard/siswa', [SiswaController::class, 'dashboardSiswa'])->middleware('role:siswa')->name('dashboard.siswa');
 
 Route::get('/belajar/{bagian?}/{aktivitas?}', [BelajarController::class, 'show'])
     ->where(['bagian' => 'a|b|c', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar');
@@ -36,3 +58,4 @@ Route::get('/belajar/{legacySubtopik}/{aktivitas}', [BelajarController::class, '
 Route::post('/belajar/xp', [BelajarController::class, 'awardXp'])->name('belajar.xp');
 Route::post('/belajar/kuis', [BelajarController::class, 'submitQuiz'])->name('belajar.kuis.legacy');
 Route::post('/belajar/kuis/submit', [BelajarController::class, 'submitSectionQuiz'])->name('belajar.kuis');
+});

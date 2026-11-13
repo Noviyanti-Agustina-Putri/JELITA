@@ -9,6 +9,7 @@ use App\Support\LearningProgress;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class SiswaController extends Controller
@@ -52,19 +53,13 @@ class SiswaController extends Controller
 
     public function dashboardSiswa(): View
     {
-        $siswa = Siswa::with('kelas')->where('nama', 'Dika')->first()
-            ?? Siswa::with('kelas')->orderBy('siswa_id')->first();
-        $siswa ??= new Siswa(['nama' => 'Siswa']);
-        if ($siswa->exists) {
-            session(['active_siswa_id' => $siswa->siswa_id]);
-        }
+        $siswa = Siswa::with('kelas')->findOrFail(session('auth_siswa_id'));
+        session(['active_siswa_id' => $siswa->siswa_id]);
         $selectedKelas = $siswa->kelas;
         $learningSections = LearningSections::all();
         return view('dashboard-siswa', [
             'siswa' => $siswa,
-            'totalXp' => $siswa->exists
-                ? (int) (DB::table('xp_siswa')->where('siswa_id', $siswa->siswa_id)->value('total_xp') ?? 0)
-                : 0,
+            'totalXp' => (int) (DB::table('xp_siswa')->where('siswa_id', $siswa->siswa_id)->value('total_xp') ?? 0),
             'selectedKelas' => $selectedKelas,
             'leaderboard' => $selectedKelas ? $this->leaderboardFor($selectedKelas->kelas_id) : collect(),
             'learningSections' => $learningSections,
@@ -164,7 +159,7 @@ class SiswaController extends Controller
 
     public function update(Request $request, Siswa $siswa): RedirectResponse
     {
-        $siswa->update($this->validatedData($request));
+        $siswa->update($this->validatedData($request, $siswa));
         return redirect()->route('dashboard.guru.bagian', 'siswa')->with('success', 'Data siswa berhasil diperbarui.');
     }
 
@@ -174,15 +169,15 @@ class SiswaController extends Controller
         return redirect()->route('dashboard.guru.bagian', 'siswa')->with('success', 'Data siswa berhasil dihapus.');
     }
 
-    private function validatedData(Request $request): array
+    private function validatedData(Request $request, ?Siswa $siswa = null): array
     {
         return $request->validate([
-            'nisn' => ['required', 'string', 'max:20'],
+            'nisn' => ['required', 'string', 'digits:10', Rule::unique('siswa', 'nisn')->ignore($siswa?->siswa_id, 'siswa_id')],
             'nama' => ['required', 'string', 'max:100'],
             'kelas_id' => ['required', 'integer', 'exists:kelas,kelas_id'],
             'kode_masuk' => ['required', 'string', 'max:20'],
         ], [
-            'nisn.required' => 'NISN wajib diisi.', 'nisn.max' => 'NISN maksimal 20 karakter.',
+            'nisn.required' => 'NISN wajib diisi.', 'nisn.digits' => 'NISN harus terdiri dari 10 angka.', 'nisn.unique' => 'NISN tersebut sudah terdaftar.',
             'nama.required' => 'Nama siswa wajib diisi.', 'nama.max' => 'Nama siswa maksimal 100 karakter.',
             'kelas_id.required' => 'Silakan pilih kelas.', 'kelas_id.exists' => 'Kelas yang dipilih tidak ditemukan.',
             'kode_masuk.required' => 'Kode masuk wajib diisi.', 'kode_masuk.max' => 'Kode masuk maksimal 20 karakter.',

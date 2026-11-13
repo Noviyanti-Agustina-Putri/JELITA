@@ -7,6 +7,14 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Autentikasi JeLiTa
+
+- Jalankan migrasi setelah mengambil perubahan: `php artisan migrate`.
+- Akun Siswa diaktifkan dari data roster yang lebih dulu dibuat Guru. Siswa mengisi nama, NISN, kelas, dan kode aktivasi per siswa yang diberikan Guru, lalu menetapkan kata sandi. NISN unik di seluruh instalasi JeLiTa.
+- Buat akun Guru dari terminal server: `php artisan jelita:create-guru --name="Nama Guru" guru@example.sch.id`. Perintah meminta kata sandi secara tersembunyi. Jangan masukkan kata sandi ke perintah terminal atau commit file rahasia.
+- Akun Guru tidak dapat didaftarkan dari halaman publik. Sediakan akses melalui pengelola JeLiTa.
+- Dashboard Guru dan Siswa dilindungi berdasarkan role. Materi dan mini game tetap bisa dibuka tanpa masuk.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
