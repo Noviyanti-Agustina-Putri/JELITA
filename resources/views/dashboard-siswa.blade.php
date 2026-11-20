@@ -35,7 +35,7 @@
             @if (session('assessment_notice'))<div role="status" style="padding:14px 18px;background:#fff4d6;border-radius:14px;color:#263B5E">{{ session('assessment_notice') }}</div>@endif
             <section class="panel" style="margin:20px 0;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
                 <div><h2 style="margin:0 0 6px;color:#263B5E">Evaluasi Akhir — Bab 2</h2><p style="margin:0;color:#718096">{{ $assessmentLatest ? 'Percobaan terakhir: '.$assessmentLatest->final_score.'/100 · '.($assessmentLatest->passed ? 'Tuntas' : 'Belum Tuntas') : ($assessmentReady ? 'Semua bagian sudah dipelajari. Evaluasi siap dikerjakan.' : 'Kamu dapat langsung mengerjakan evaluasi atau melanjutkan materi terlebih dahulu.') }}</p></div>
-                <a class="primary-button" href="{{ route('evaluasi-akhir') }}">{{ $assessmentLatest ? 'Lihat hasil / coba lagi' : 'Mulai evaluasi' }}</a>
+                <a class="primary-button" href="{{ route('evaluasi-akhir', $assessmentLatest ? ['hasil' => 1] : []) }}">{{ $assessmentLatest ? 'Lihat nilai / coba lagi' : 'Mulai evaluasi' }}</a>
             </section>
 
             <section class="dashboard-grid">

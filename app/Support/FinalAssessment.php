@@ -4,102 +4,61 @@ namespace App\Support;
 
 use InvalidArgumentException;
 
-/** Server-owned answer keys and transparent point rubric for the chapter assessment. */
+/** Fifteen single-answer questions based on the IPAS Grade VI chapter. */
 final class FinalAssessment
 {
-    public const TOTAL = 45;
+    public const TOTAL = 15;
     public const KKM = 75;
+
+    public static function questions(): array
+    {
+        return [
+            ['topic'=>'Organ pernapasan','text'=>'Apa fungsi bulu hidung saat udara masuk ke tubuh?','options'=>['Menyaring kotoran dari udara','Menukar oksigen dengan karbon dioksida','Menggerakkan paru-paru'],'correct'=>'a','explanation'=>'Bulu hidung membantu menyaring kotoran dari udara yang masuk.'],
+            ['topic'=>'Organ pernapasan','text'=>'Bagian laring yang membantu mencegah makanan masuk ke saluran pernapasan disebut ...','options'=>['Alveolus','Epiglotis','Diafragma'],'correct'=>'b','explanation'=>'Epiglotis membantu menutup jalan napas saat menelan.'],
+            ['topic'=>'Organ pernapasan','text'=>'Saluran yang menghubungkan bagian belakang tenggorokan dengan bronkus adalah ...','options'=>['Trakea','Bronkiolus','Alveolus'],'correct'=>'a','explanation'=>'Trakea menghubungkan faring dengan bronkus dan menyalurkan udara.'],
+            ['topic'=>'Organ pernapasan','text'=>'Bronkus berfungsi untuk ...','options'=>['Membawa udara menuju paru-paru kanan dan kiri','Menyaring darah di jantung','Menghasilkan suara'],'correct'=>'a','explanation'=>'Bronkus menyalurkan udara dari trakea ke paru-paru kanan dan kiri.'],
+            ['topic'=>'Organ pernapasan','text'=>'Udara dari bronkus diteruskan menuju alveolus melalui ...','options'=>['Laring','Bronkiolus','Diafragma'],'correct'=>'b','explanation'=>'Bronkiolus adalah cabang kecil bronkus yang membawa udara ke alveolus.'],
+            ['topic'=>'Organ pernapasan','text'=>'Di bagian manakah pertukaran oksigen dan karbon dioksida terjadi?','options'=>['Alveolus','Trakea','Hidung'],'correct'=>'a','explanation'=>'Alveoli merupakan kantung udara kecil tempat pertukaran oksigen dan karbon dioksida.'],
+            ['topic'=>'Organ pernapasan','text'=>'Apa yang terjadi pada diafragma saat kita menarik napas?','options'=>['Berkontraksi dan bergerak ke bawah','Relaksasi dan bergerak ke atas','Menutup trakea'],'correct'=>'a','explanation'=>'Saat inspirasi, diafragma berkontraksi dan bergerak ke bawah.'],
+            ['topic'=>'Jalur udara','text'=>'Urutan awal perjalanan udara saat kita menarik napas adalah ...','options'=>['Hidung → laring → trakea','Alveolus → bronkus → hidung','Trakea → hidung → laring'],'correct'=>'a','explanation'=>'Udara masuk melalui hidung, lalu melewati laring dan trakea.'],
+            ['topic'=>'Jalur udara','text'=>'Setelah melewati trakea, udara bergerak menuju ...','options'=>['Bronkus','Diafragma','Epiglotis'],'correct'=>'a','explanation'=>'Trakea bercabang menjadi bronkus yang menuju paru-paru.'],
+            ['topic'=>'Jalur udara','text'=>'Saat mengembuskan napas, diafragma ...','options'=>['Relaksasi dan bergerak ke atas','Berkontraksi dan bergerak ke bawah','Berubah menjadi alveolus'],'correct'=>'a','explanation'=>'Saat ekspirasi, diafragma relaksasi dan kembali melengkung ke atas.'],
+            ['topic'=>'Rumah sehat','text'=>'Mengapa rumah perlu memiliki ventilasi yang baik?','options'=>['Agar udara di dalam dan luar rumah dapat berganti','Agar semua cahaya matahari terhalang','Agar debu menumpuk di dalam rumah'],'correct'=>'a','explanation'=>'Ventilasi membantu pertukaran udara di dalam dan luar rumah.'],
+            ['topic'=>'Rumah sehat','text'=>'Manfaat jendela yang memungkinkan cahaya alami masuk adalah ...','options'=>['Ruangan mendapat pencahayaan matahari','Udara kotor terperangkap selamanya','Rumah menjadi selalu lembap'],'correct'=>'a','explanation'=>'Bukaan dan jendela membantu ruangan memperoleh cahaya alami.'],
+            ['topic'=>'Rumah sehat','text'=>'Daun kering dari pohon buah di rumah Aga berguguran. Cara yang lebih baik untuk mengelolanya adalah ...','options'=>['Mengolahnya menjadi kompos','Membakar daun di halaman','Menumpuk daun di dekat jendela'],'correct'=>'a','explanation'=>'Daun kering dapat dimanfaatkan menjadi kompos tanpa menghasilkan asap pembakaran.'],
+            ['topic'=>'Aktivitas dan udara','text'=>'Banu bersepeda pulang saat jalan ramai dan berasap. Pilihan yang paling mendukung kesehatan tubuhnya adalah ...','options'=>['Bersepeda melalui rute lebih sepi dan banyak pepohonan','Mengikuti kendaraan bermotor dari dekat','Berhenti tepat di belakang knalpot'],'correct'=>'a','explanation'=>'Bersepeda adalah aktivitas fisik, dan memilih rute yang lebih sepi serta hijau membantu mengurangi paparan asap.'],
+            ['topic'=>'Dampak asap','text'=>'Reno batuk dan merasa sesak setelah ia dan ayahnya membakar daun serta sampah rumah tangga. Mengapa asap pembakaran dapat mengganggu pernapasan?','options'=>['Asap dan partikel halus mencemari udara dan dapat mengganggu saluran pernapasan','Asap selalu membersihkan udara','Asap hanya terlihat dan tidak berdampak pada tubuh'],'correct'=>'a','explanation'=>'Asap pembakaran mencemari udara dan dapat mengganggu pernapasan, misalnya menimbulkan batuk atau sesak.'],
+        ];
+    }
 
     public static function answerKey(): array
     {
-        return [
-            'q1' => ['nose' => 'nose', 'larynx' => 'larynx', 'trachea' => 'trachea', 'bronchi' => 'bronchi', 'bronchioles' => 'bronchioles', 'lungs' => 'lungs', 'alveoli' => 'alveoli', 'diaphragm' => 'diaphragm'],
-            'q1_weights' => ['nose' => 2, 'larynx' => 1, 'trachea' => 2, 'bronchi' => 2, 'bronchioles' => 1, 'lungs' => 1, 'alveoli' => 2, 'diaphragm' => 1],
-            'q2_order' => ['nose', 'larynx', 'trachea', 'bronchi', 'bronchioles', 'alveoli'],
-            'q2_functions' => ['nose' => 'filter_warm', 'larynx' => 'epiglottis_voice', 'trachea_bronchi' => 'airway_and_branch', 'bronchioles' => 'alveoli', 'alveoli' => 'exchange', 'diaphragm' => 'breathing_muscle'],
-            'q3_reasons' => ['ventilation' => 'fresh_air', 'lighting' => 'sunlight', 'cleanliness' => 'less_dust', 'materials' => 'safe_materials'],
-            'q4_a' => 'yes_exercise',
-            'q4_b' => ['green_route', 'mask_when_polluted', 'safer_time'],
-            'q5_a' => 'burning',
-            'q5_b' => 'smoke_pollutants',
-            'q5_c' => ['compost', 'sort_recycle', 'ventilation'],
-        ];
+        $key = [];
+        foreach (self::questions() as $index => $question) $key['q'.($index + 1)] = $question['correct'];
+        return $key;
     }
 
     public static function score(array $answers): array
     {
+        self::validateAnswers($answers);
         $key = self::answerKey();
-        $scores = ['q1' => 0, 'q2' => 0, 'q3' => 0, 'q4' => 0, 'q5' => 0];
-        $equals = static fn ($actual, $expected): bool => is_string($actual) && hash_equals($expected, $actual);
-
-        foreach ($key['q1'] as $organ => $expected) if ($equals($answers['q1'][$organ] ?? null, $expected)) $scores['q1'] += $key['q1_weights'][$organ];
-        $order = $answers['q2']['order'] ?? null;
-        if (!is_array($order) || !array_is_list($order) || count($order) !== 6 || array_diff($order, $key['q2_order']) !== []) {
-            throw new InvalidArgumentException('Urutan jalur udara tidak valid.');
-        }
-        foreach ($key['q2_order'] as $i => $organ) if ($order[$i] === $organ) $scores['q2']++;
-        foreach ($key['q2_functions'] as $organ => $expected) if ($equals($answers['q2']['functions'][$organ] ?? null, $expected)) $scores['q2']++;
-
-        foreach ($key['q3_reasons'] as $feature => $expected) if ($equals($answers['q3']['reasons'][$feature] ?? null, $expected)) $scores['q3']++;
-        $design = $answers['q3']['design'] ?? null;
-        $designOptions = ['ventilation', 'lighting', 'cleanliness', 'safe_materials'];
-        if (!is_array($design) || !array_is_list($design) || count($design) < 2 || count(array_unique($design)) !== count($design) || array_diff($design, $designOptions) !== []) {
-            throw new InvalidArgumentException('Pilih sedikitnya dua fitur rumah sehat yang valid.');
-        }
-        $designCount = count(array_intersect($design, $designOptions));
-        $scores['q3'] += $designCount + ($designCount >= 3 ? 1 : 0);
-
-        if ($equals($answers['q4']['a'] ?? null, $key['q4_a'])) $scores['q4'] += 2;
-        foreach (['green_route', 'mask_when_polluted', 'safer_time'] as $item) if (in_array($item, $answers['q4']['b'] ?? [], true)) $scores['q4']++;
-        if (!is_array($answers['q4']['b'] ?? null) || count($answers['q4']['b']) !== 2 || count(array_unique($answers['q4']['b'])) !== 2 || array_diff($answers['q4']['b'], ['green_route', 'mask_when_polluted', 'safer_time', 'follow_exhaust', 'busy_time']) !== []) throw new InvalidArgumentException('Pilih dua tindakan yang valid pada soal 4.');
-
-        if ($equals($answers['q5']['a'] ?? null, $key['q5_a'])) $scores['q5'] += 2;
-        if ($equals($answers['q5']['b'] ?? null, $key['q5_b'])) $scores['q5'] += 3;
-        $recommendations = $answers['q5']['c'] ?? null;
-        if (!is_array($recommendations) || count($recommendations) !== 2 || count(array_unique($recommendations)) !== 2 || array_diff($recommendations, ['compost', 'sort_recycle', 'burn_far', 'close_windows']) !== []) throw new InvalidArgumentException('Pilih dua rekomendasi yang valid pada soal 5.');
-        $correctRecommendations = count(array_intersect($key['q5_c'], $recommendations));
-        $scores['q5'] += $correctRecommendations + ($correctRecommendations === 2 ? 1 : 0);
-
+        $scores = [];
+        foreach ($key as $question => $correct) $scores[$question] = hash_equals($correct, $answers[$question]) ? 1 : 0;
         $total = array_sum($scores);
         $score = (int) round($total / self::TOTAL * 100, 0, PHP_ROUND_HALF_UP);
-        return ['question_points' => $scores, 'total_points' => $total, 'score' => $score, 'passed' => self::isPassed($score)];
+        return ['question_points'=>$scores,'total_points'=>$total,'score'=>$score,'passed'=>self::isPassed($score)];
     }
-
-    public static function isPassed(int $displayedScore): bool { return $displayedScore >= self::KKM; }
 
     public static function validateAnswers(array $answers): void
     {
-        foreach (['q1', 'q2', 'q3', 'q4', 'q5'] as $part) if (!is_array($answers[$part] ?? null)) throw new InvalidArgumentException('Struktur jawaban tidak valid.');
-        $required = ['q1', 'q2', 'q3', 'q4', 'q5'];
-        if (array_diff($required, array_keys($answers)) !== []) throw new InvalidArgumentException('Lengkapi semua bagian evaluasi sebelum mengirim jawaban.');
-        foreach (self::answerKey()['q1'] as $organ => $_) if (!isset($answers['q1'][$organ])) throw new InvalidArgumentException('Lengkapi semua label organ pada soal 1.');
-        foreach (self::answerKey()['q2_functions'] as $organ => $_) if (!isset($answers['q2']['functions'][$organ])) throw new InvalidArgumentException('Cocokkan semua fungsi organ pada soal 2.');
-        foreach (self::answerKey()['q3_reasons'] as $feature => $_) if (!isset($answers['q3']['reasons'][$feature])) throw new InvalidArgumentException('Pilih alasan untuk setiap fitur rumah sehat pada soal 3.');
-        if (!isset($answers['q4']['a'], $answers['q4']['b']) || !isset($answers['q5']['a'], $answers['q5']['b'], $answers['q5']['c'])) throw new InvalidArgumentException('Lengkapi semua jawaban pada soal 4 dan 5.');
-        foreach (['q2' => ['order', 'functions'], 'q3' => ['reasons', 'design']] as $part => $keys) {
-            foreach ($keys as $key) if (!is_array($answers[$part][$key] ?? null)) throw new InvalidArgumentException('Struktur pilihan jawaban tidak valid.');
+        $key = self::answerKey();
+        foreach ($key as $question => $_) {
+            if (!isset($answers[$question]) || !is_string($answers[$question]) || !in_array($answers[$question], ['a','b','c'], true)) {
+                throw new InvalidArgumentException('Pilih satu jawaban untuk setiap soal.');
+            }
         }
-        foreach (['q4' => 'b', 'q5' => 'c'] as $part => $key) if (!is_array($answers[$part][$key])) throw new InvalidArgumentException('Struktur pilihan jawaban tidak valid.');
-        $valid = [
-            'q1' => ['nose', 'larynx', 'trachea', 'bronchi', 'bronchioles', 'lungs', 'alveoli', 'diaphragm'],
-            'q2_order' => self::answerKey()['q2_order'],
-            'q2_functions' => array_values(self::answerKey()['q2_functions']),
-            'q3_reasons' => array_values(self::answerKey()['q3_reasons']),
-            'q3_design' => ['ventilation', 'lighting', 'cleanliness', 'safe_materials'],
-            'q4_a' => ['yes_exercise', 'no_pollution', 'only_clean_air'],
-            'q4_b' => ['green_route', 'mask_when_polluted', 'safer_time', 'follow_exhaust', 'busy_time'],
-            'q5_a' => ['burning', 'sorting', 'compost'],
-            'q5_b' => ['smoke_pollutants', 'fresh_air', 'no_effect'],
-            'q5_c' => ['compost', 'sort_recycle', 'ventilation', 'burn_far', 'close_windows'],
-        ];
-        foreach ($valid['q1'] as $organ) if (!in_array($answers['q1'][$organ], $valid['q1'], true)) throw new InvalidArgumentException('Jawaban label organ tidak valid.');
-        if (!is_array($answers['q2']['order'] ?? null) || count($answers['q2']['order']) !== 6 || array_diff($answers['q2']['order'], $valid['q2_order']) !== []) throw new InvalidArgumentException('Urutan jalur udara tidak valid.');
-        foreach (array_keys(self::answerKey()['q2_functions']) as $organ) if (!in_array($answers['q2']['functions'][$organ], $valid['q2_functions'], true)) throw new InvalidArgumentException('Pilihan fungsi organ tidak valid.');
-        foreach (array_keys(self::answerKey()['q3_reasons']) as $feature) if (!in_array($answers['q3']['reasons'][$feature], $valid['q3_reasons'], true)) throw new InvalidArgumentException('Pilihan alasan rumah sehat tidak valid.');
-        foreach ($answers['q3']['design'] as $choice) if (!in_array($choice, $valid['q3_design'], true)) throw new InvalidArgumentException('Fitur rancangan rumah tidak valid.');
-        if (!in_array($answers['q4']['a'], $valid['q4_a'], true)) throw new InvalidArgumentException('Pilihan pada soal 4A tidak valid.');
-        foreach ($answers['q4']['b'] as $choice) if (!in_array($choice, $valid['q4_b'], true)) throw new InvalidArgumentException('Pilihan pada soal 4B tidak valid.');
-        if (!in_array($answers['q5']['a'], $valid['q5_a'], true) || !in_array($answers['q5']['b'], $valid['q5_b'], true)) throw new InvalidArgumentException('Pilihan pada soal 5 tidak valid.');
-        foreach ($answers['q5']['c'] as $choice) if (!in_array($choice, $valid['q5_c'], true)) throw new InvalidArgumentException('Rekomendasi pada soal 5 tidak valid.');
+        if (count($answers) !== self::TOTAL) throw new InvalidArgumentException('Jumlah jawaban tidak sesuai dengan jumlah soal.');
     }
+
+    public static function isPassed(int $displayedScore): bool { return $displayedScore >= self::KKM; }
 }

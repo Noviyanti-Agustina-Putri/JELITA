@@ -21,8 +21,10 @@ class FinalAssessmentController extends Controller
     public function show(Request $request): View|RedirectResponse
     {
         $student = $this->student($request);
-        $latest = DB::table('evaluasi_akhir_attempts')->where('siswa_id', $student->siswa_id)->orderByDesc('attempt_number')->first();
-        return view('evaluasi-akhir', ['siswa' => $student, 'hasil' => $latest, 'answerKey' => $latest ? FinalAssessment::answerKey() : null]);
+        $latest = $request->boolean('hasil') && !$request->boolean('ulang')
+            ? DB::table('evaluasi_akhir_attempts')->where('siswa_id', $student->siswa_id)->orderByDesc('attempt_number')->first()
+            : null;
+        return view('evaluasi-akhir', ['siswa' => $student, 'hasil' => $latest, 'questions' => FinalAssessment::questions()]);
     }
 
     public function submit(Request $request): RedirectResponse
@@ -52,6 +54,6 @@ class FinalAssessmentController extends Controller
             ]);
         });
 
-        return redirect()->route('evaluasi-akhir')->with('success', 'Jawaban evaluasi berhasil disimpan.');
+        return redirect()->route('evaluasi-akhir', ['hasil' => 1])->with('success', 'Jawaban evaluasi berhasil disimpan.');
     }
 }
