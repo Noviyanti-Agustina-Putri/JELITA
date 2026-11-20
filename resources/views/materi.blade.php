@@ -26,6 +26,11 @@ rr<!DOCTYPE html>
             <article class="lesson-card"><div class="card-top"><span class="lesson-number number-teal">B</span><span class="lesson-tag">Kualitas udara</span></div><h3>Bersih Udaranya, Sehat Tubuhnya</h3><p>Mempelajari kualitas udara, polutan, asap kendaraan, asap pembakaran, asap rokok atau vape, serta dampaknya terhadap sistem pernapasan.</p><ul><li>Materi dan pengamatan lingkungan</li><li>Faktor yang memengaruhi pernapasan</li><li>Rangkuman dan kuis</li></ul><a href="{{ route('belajar', ['bagian' => 'b', 'aktivitas' => 'materi']) }}">Mulai Bagian B</a></article>
             <article class="lesson-card"><div class="card-top"><span class="lesson-number number-yellow">C</span><span class="lesson-tag">Gaya hidup sehat</span></div><h3>Gaya Hidupmu Cermin Kesehatan Ragamu</h3><p>Mempelajari aktivitas fisik, kapasitas paru-paru, kebiasaan berisiko, dan cara menjaga kesehatan pernapasan.</p><ul><li>Materi kapasitas paru-paru</li><li>Pengamatan kebiasaan sehari-hari</li><li>Rangkuman dan kuis</li></ul><a href="{{ route('belajar', ['bagian' => 'c', 'aktivitas' => 'materi']) }}">Mulai Bagian C</a></article>
         </section>
+        <section class="final-evaluation" aria-labelledby="final-evaluation-title">
+            <div class="evaluation-mark" aria-hidden="true">✓</div>
+            <div class="evaluation-copy"><p class="eyebrow">SETELAH MENYELESAIKAN MATERI</p><h2 id="final-evaluation-title">Evaluasi Akhir Bab 2</h2><p>Uji pemahamanmu tentang organ pernapasan, kualitas udara, dan kebiasaan yang menjaga kesehatan tubuh.</p><span>5 soal · Nilai maksimal 45 poin</span></div>
+            <a href="{{ route('evaluasi-akhir') }}">Mulai evaluasi <span aria-hidden="true">→</span></a>
+        </section>
     </main>
     <footer class="materi-footer"><a class="footer-brand" href="{{ route('home') }}">JELITA</a><span>{{ date('Y') }} | Media Pembelajaran IPAS Kelas VI SD</span><a href="{{ route('dashboard.siswa') }}">Dashboard siswa</a><a href="{{ route('home') }}">Kembali ke beranda</a></footer>
 </body>

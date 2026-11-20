@@ -9,7 +9,9 @@
 
 ## Autentikasi JeLiTa
 
-- Jalankan migrasi setelah mengambil perubahan: `php artisan migrate`.
+- **Setiap kali mengambil perubahan dari Git**, jalankan `php artisan migrate` sebelum membuka aplikasi. Migrasi evaluasi akhir (`evaluasi_akhir_attempts`) ada di folder `database/migrations` dan akan membuat tabel yang dibutuhkan dashboard siswa, dashboard guru, dan halaman evaluasi. Untuk deployment gunakan `php artisan migrate --force`.
+- Perintah pembaruan lokal: `git pull`, `composer install`, `php artisan migrate`, lalu `php artisan optimize:clear`. Jika aset frontend diubah, jalankan juga `npm install` dan `npm run build` (atau `npm run dev` saat mengembangkan).
+- Setiap laptop memakai database sendiri. Migrasi menyamakan struktur tabel, tetapi tidak menyalin isi database atau akun siswa; atur `.env` ke database yang benar dan jalankan seeder hanya bila memang ingin membuat data demo.
 - Untuk membuat atau memulihkan akun uji di database lokal setelah pull, jalankan `php artisan db:seed` (atau `php artisan migrate --seed` pada instalasi baru). Seeder akan menetapkan ulang sandi akun demo ke sandi di bawah. Akun uji hanya dibuat pada `APP_ENV=local` atau `testing`; jangan gunakan kredensial demo untuk produksi.
 - Akun Guru demo lokal: `guru@gmail.com` / `guru123`.
 - Akun Siswa demo lokal: NISN `0000000000` / `SiswaCoba123!`.

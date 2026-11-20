@@ -39,6 +39,7 @@
                     </div>
                     @endforeach
                 </div>
+                <a class="final-assessment-link" href="{{ route('evaluasi-akhir') }}"><span class="activity-icon" aria-hidden="true">E</span><span><strong>Evaluasi Akhir</strong><small>Uji pemahaman seluruh bab</small></span><span class="assessment-arrow" aria-hidden="true">→</span></a>
             </nav>
             <div class="sidebar-bottom">
                 <div class="xp-card"><span class="xp-icon" aria-hidden="true">XP</span><span><small>Total XP</small><strong id="totalXp">{{ number_format($totalXp, 0, ',', '.') }} XP</strong></span></div>

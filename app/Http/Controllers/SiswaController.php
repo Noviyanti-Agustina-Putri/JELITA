@@ -57,12 +57,19 @@ class SiswaController extends Controller
         session(['active_siswa_id' => $siswa->siswa_id]);
         $selectedKelas = $siswa->kelas;
         $learningSections = LearningSections::all();
+        $assessmentLatest = DB::table('evaluasi_akhir_attempts')->where('siswa_id', $siswa->siswa_id)->orderByDesc('attempt_number')->first();
+        $assessmentReady = true;
+        foreach (array_keys($learningSections) as $sectionKey) {
+            if (count(array_intersect(['materi', 'eksplorasi', 'rangkuman', 'kuis'], LearningProgress::completedActivities($siswa->siswa_id, $sectionKey))) < 4) $assessmentReady = false;
+        }
         return view('dashboard-siswa', [
             'siswa' => $siswa,
             'totalXp' => (int) (DB::table('xp_siswa')->where('siswa_id', $siswa->siswa_id)->value('total_xp') ?? 0),
             'selectedKelas' => $selectedKelas,
             'leaderboard' => $selectedKelas ? $this->leaderboardFor($selectedKelas->kelas_id) : collect(),
             'learningSections' => $learningSections,
+            'assessmentLatest' => $assessmentLatest,
+            'assessmentReady' => $assessmentReady,
         ]);
     }
 
@@ -98,6 +105,25 @@ class SiswaController extends Controller
                     'siswa.nama as nama_siswa', 'kelas.nama_kelas', 'kuis.judul',
                     'percobaan_kuis.nilai', 'percobaan_kuis.selesai_pada',
                 ]);
+            $data['assessmentAttempts'] = DB::table('evaluasi_akhir_attempts')
+                ->join('siswa', 'siswa.siswa_id', '=', 'evaluasi_akhir_attempts.siswa_id')
+                ->leftJoin('kelas', 'kelas.kelas_id', '=', 'siswa.kelas_id')
+                ->orderByDesc('evaluasi_akhir_attempts.submitted_at')
+                ->get(['siswa.nama as nama_siswa', 'siswa.nisn', 'kelas.nama_kelas', 'evaluasi_akhir_attempts.attempt_number', 'evaluasi_akhir_attempts.total_points', 'evaluasi_akhir_attempts.final_score', 'evaluasi_akhir_attempts.passed', 'evaluasi_akhir_attempts.submitted_at']);
+            $latestAttempt = DB::table('evaluasi_akhir_attempts as e')
+                ->whereRaw('e.attempt_number = (select max(e2.attempt_number) from evaluasi_akhir_attempts e2 where e2.siswa_id = e.siswa_id and e2.chapter = e.chapter)')
+                ->select('e.siswa_id', 'e.attempt_number', 'e.total_points', 'e.final_score', 'e.passed', 'e.submitted_at');
+            $data['assessmentStudents'] = DB::table('siswa as s')
+                ->leftJoin('kelas as k', 'k.kelas_id', '=', 's.kelas_id')
+                ->leftJoinSub($latestAttempt, 'latest_assessment', fn ($join) => $join->on('latest_assessment.siswa_id', '=', 's.siswa_id'))
+                ->orderBy('k.nama_kelas')->orderBy('s.nama')
+                ->get(['s.siswa_id', 's.nama as nama_siswa', 's.nisn', 'k.nama_kelas', 'latest_assessment.attempt_number', 'latest_assessment.total_points', 'latest_assessment.final_score', 'latest_assessment.passed', 'latest_assessment.submitted_at']);
+            $data['assessmentSummaries'] = $data['assessmentStudents']->groupBy(fn ($row) => $row->nama_kelas ?? 'Tanpa kelas')->map(fn ($rows, $class) => (object) [
+                'kelas' => $class, 'siswa' => $rows->count(), 'lulus' => $rows->where('passed', 1)->count(),
+                'belum_tuntas' => $rows->filter(fn ($row) => $row->passed !== null && !(bool) $row->passed)->count(),
+                'belum_mulai' => $rows->whereNull('attempt_number')->count(),
+                'rata_rata' => (int) round($rows->filter(fn ($row) => $row->final_score !== null)->avg('final_score') ?? 0),
+            ]);
         }
         if (in_array($bagian, ['kelas', 'siswa'], true)) {
             $search = trim((string) $request->query('q', ''));

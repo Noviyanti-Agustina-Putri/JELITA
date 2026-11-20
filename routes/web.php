@@ -5,6 +5,7 @@ use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\BelajarController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\FinalAssessmentController;
 
 Route::get('/', [AuthController::class, 'choose'])->name('landing.login');
 Route::middleware('auth.or.student')->group(function () {
@@ -48,6 +49,10 @@ Route::delete('/dashboard/guru/kelas/siswa/{siswa}', [SiswaController::class, 'd
 });
 
 Route::get('/dashboard/siswa', [SiswaController::class, 'dashboardSiswa'])->middleware('role:siswa')->name('dashboard.siswa');
+Route::middleware('role:siswa')->group(function () {
+    Route::get('/evaluasi-akhir', [FinalAssessmentController::class, 'show'])->name('evaluasi-akhir');
+    Route::post('/evaluasi-akhir', [FinalAssessmentController::class, 'submit'])->middleware('throttle:10,1')->name('evaluasi-akhir.submit');
+});
 
 Route::get('/belajar/{bagian?}/{aktivitas?}', [BelajarController::class, 'show'])
     ->where(['bagian' => 'a|b|c', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar');
