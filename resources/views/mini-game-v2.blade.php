@@ -14,7 +14,7 @@
     <script src="{{ asset('js/mini-game-v2.js') }}" defer></script>
     <title>Apa yang Terjadi pada Paru-Paruku? | JeLiTa</title>
 </head>
-<body data-model-url="{{ asset('models/lung-anatomy-3d-model.glb') }}">
+<body data-model-url="{{ asset('models/lung-anatomy-3d-model.glb') }}" data-alveolus-model-url="{{ asset('models/alveolus.glb') }}" data-bronchioles-model-url="{{ asset('models/bronkiolus.glb') }}" data-diaphragm-model-url="{{ asset('models/diafragma.glb') }}">
     <header class="mg-header">
         <a class="mg-logo" href="{{ route('home') }}" aria-label="Kembali ke beranda JeLiTa"><img src="{{ asset('img/jelita-logo.png') }}" alt="JeLiTa"></a>
         <div class="mg-header-title"><strong>Mini Game</strong><span>Apa yang Terjadi pada Paru-Paruku?</span></div>
@@ -73,6 +73,7 @@
                     <div class="mg-organ-explorer-wrap"><div class="mg-organ-heading"><div><span class="mg-eyebrow">EKSPLORASI ORGAN</span><h3>Pilih organ untuk melihat fungsinya</h3></div></div>
                         <div class="respiratory-exploration-list mg-organ-choices" id="gameOrganChoices" aria-label="Pilih organ pernapasan"></div>
                         <div class="respiratory-organ-detail mg-organ-info" id="organInfo" aria-live="polite"><span class="detail-kicker">BAGIAN DIPILIH</span><b id="organInfoName">Pilih organ</b><span id="organInfoText">Pilih nama organ untuk menyorotnya pada model 3D.</span></div>
+                        <section class="mg-organ-model-panel" id="organModelDetailPanel" aria-label="Model 3D organ terpilih" hidden><div class="mg-organ-model-heading"><div><span class="mg-eyebrow">MODEL 3D ORGAN</span><h4 id="organModelName">Model organ</h4></div><span id="organModelStatus" role="status" aria-live="polite">Pilih alveolus, bronkiolus, atau diafragma.</span></div><model-viewer id="organDetailModel" loading="lazy" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="0.6" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D organ pernapasan"></model-viewer><small>Geser model untuk memutar. Gunakan cubit atau roda tetikus untuk memperbesar.</small></section>
                         <p class="mg-asset-note">Model, titik organ, dan jalur udara memakai fondasi 3D interaktif yang sama dengan halaman Materi.</p>
                     </div>
                     <div class="mg-breathing-box"><div><b>Gerak bernapas</b><span id="breathStatus">Pilih tombol untuk mencoba.</span></div><div><button type="button" id="inhaleButton">Tarik napas</button><button type="button" id="exhaleButton">Hembuskan napas</button></div></div>

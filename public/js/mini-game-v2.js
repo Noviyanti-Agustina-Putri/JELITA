@@ -61,6 +61,15 @@
         dropHandled: false,
     };
     const model = $('gameModel');
+    const organDetailModel = $('organDetailModel');
+    const organModelDetailPanel = $('organModelDetailPanel');
+    const organModelUrls = {
+        alveolus: root.dataset.alveolusModelUrl,
+        bronchioles: root.dataset.bronchiolesModelUrl,
+        diaphragm: root.dataset.diaphragmModelUrl,
+    };
+    const organModelNames = { alveolus: 'Alveolus', bronchioles: 'Bronkiolus', diaphragm: 'Diafragma' };
+    let selectedDetailModel = null;
     const experimentContent = {
         1: {
             title: 'Udara Segar', particle: 'Udara segar', color: 'fresh',
@@ -519,11 +528,27 @@
         $('organInfoText').textContent = description;
     }
 
+    function showOrganModel(key) {
+        const url = organModelUrls[key];
+        organModelDetailPanel.hidden = !url;
+        if (!url) return;
+        const name = organModelNames[key];
+        $('organModelName').textContent = name;
+        organDetailModel.alt = `Model 3D ${name}`;
+        if (selectedDetailModel === key) return;
+        selectedDetailModel = key;
+        $('organModelStatus').textContent = `Memuat model ${name}...`;
+        organDetailModel.src = url;
+        organDetailModel.cameraTarget = 'auto';
+        organDetailModel.cameraOrbit = '0deg 75deg auto';
+    }
+
     async function chooseOrgan(event) {
         const zone = event.currentTarget?.closest('.anatomy-organ-hotspot, .mg-organ-choices button') || event.target.closest('.anatomy-organ-hotspot, .mg-organ-choices button');
         if (!zone) return;
         const organ = zone.dataset.organ;
         highlightOrgan(organ);
+        showOrganModel(organ);
         if (!game.challengeActive || game.experiment !== 1) return;
         await answerChallenge({ organ });
     }
@@ -656,6 +681,12 @@
         $('particleGroup').disabled = true;
     });
     model?.addEventListener('camera-change', drawAirflowRoutes);
+    organDetailModel?.addEventListener('load', () => {
+        $('organModelStatus').textContent = `Model ${organModelNames[selectedDetailModel]} siap diputar.`;
+    });
+    organDetailModel?.addEventListener('error', () => {
+        $('organModelStatus').textContent = 'Model belum dapat dimuat. Periksa koneksi, lalu pilih organ ini lagi.';
+    });
     window.addEventListener('resize', drawAirflowRoutes);
 
     $('startGame')?.addEventListener('click', beginGame);

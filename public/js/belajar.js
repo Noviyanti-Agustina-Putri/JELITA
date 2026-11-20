@@ -145,15 +145,15 @@
     }
 
     const respiratoryParts = [
-        { name: 'Hidung', position: '-0.18 0.84 0.15', description: 'Udara dapat masuk melalui hidung. Rambut halus dan lendir membantu menyaring sebagian debu, sementara udara juga dihangatkan dan dilembapkan.' },
-        { name: 'Faring', position: '-0.08 0.77 0.15', description: 'Faring adalah bagian di belakang rongga hidung dan mulut yang menjadi jalur udara menuju laring.' },
-        { name: 'Laring', position: '-0.025 0.68 0.15', description: 'Laring menghubungkan faring dengan trakea dan menjadi bagian dari saluran udara.' },
-        { name: 'Trakea', position: '0 0.55 0.15', description: 'Trakea adalah saluran yang membawa udara dari laring menuju bronkus. Di dalamnya terdapat lendir dan rambut getar yang membantu menangkap partikel.' },
-        { name: 'Paru-paru kanan', position: '-0.12 0.34 0.14', description: 'Paru-paru kanan berada di sisi kanan tubuh orang yang bernapas. Di dalam paru-paru, bronkus bercabang menjadi saluran yang lebih kecil.' },
-        { name: 'Paru-paru kiri', position: '0.12 0.34 0.14', description: 'Paru-paru kiri berada di sisi kiri tubuh orang yang bernapas. Kedua paru-paru menjadi tempat berakhirnya cabang saluran udara.' },
+        { name: 'Hidung', position: '-0.18 0.84 0.15', description: 'Udara dapat masuk melalui hidung. Rambut halus dan lendir membantu menyaring sebagian debu, sementara udara juga dihangatkan dan dilembapkan.', zoom: 'hidung' },
+        { name: 'Faring', position: '-0.08 0.77 0.15', description: 'Faring adalah bagian di belakang rongga hidung dan mulut yang menjadi jalur udara menuju laring.', zoom: 'faring' },
+        { name: 'Laring', position: '-0.025 0.68 0.15', description: 'Laring menghubungkan faring dengan trakea dan menjadi bagian dari saluran udara.', zoom: 'laring' },
+        { name: 'Trakea', position: '0 0.55 0.15', description: 'Trakea adalah saluran yang membawa udara dari laring menuju bronkus. Di dalamnya terdapat lendir dan rambut getar yang membantu menangkap partikel.', zoom: 'trakea' },
+        { name: 'Paru-paru kanan', position: '-0.12 0.34 0.14', description: 'Paru-paru kanan berada di sisi kanan tubuh orang yang bernapas. Di dalam paru-paru, bronkus bercabang menjadi saluran yang lebih kecil.', zoom: 'paru-paru-kanan' },
+        { name: 'Paru-paru kiri', position: '0.12 0.34 0.14', description: 'Paru-paru kiri berada di sisi kiri tubuh orang yang bernapas. Kedua paru-paru menjadi tempat berakhirnya cabang saluran udara.', zoom: 'paru-paru-kiri' },
         { name: 'Bronkiolus', position: '-0.10 0.42 0.15', description: 'Bronkiolus adalah cabang kecil dari bronkus di dalam paru-paru. Saluran ini membawa udara menuju alveoli.', zoom: 'bronkiolus' },
         { name: 'Alveolus', position: '0.16 0.34 0.15', description: 'Alveolus (jamak: alveoli) adalah kantung udara kecil di paru-paru. Di sinilah oksigen berpindah ke darah dan karbon dioksida berpindah dari darah ke udara. Titik ini menunjukkan area di paru-paru; alveolus tidak tampak terpisah pada model torso.', zoom: 'alveolus' },
-        { name: 'Diafragma', position: '0 0.13 0.14', description: 'Diafragma adalah otot di bawah paru-paru. Saat inspirasi diafragma berkontraksi, turun, dan mendatar; saat ekspirasi diafragma relaksasi dan naik kembali.' },
+        { name: 'Diafragma', position: '0 0.13 0.14', description: 'Diafragma adalah otot di bawah paru-paru. Saat inspirasi diafragma berkontraksi, turun, dan mendatar; saat ekspirasi diafragma relaksasi dan naik kembali.', zoom: 'diafragma' },
     ];
     explorationParts = respiratoryParts.map((part) => ({ ...part, normal: '0 0 1' }));
 
@@ -373,7 +373,7 @@
         pageCount.textContent = '2 dari 4';
         const hotspotMarkup = explorationParts.map((part, index) => `<button class="anatomy-hotspot ${index === state.explorationIndex ? 'is-active' : ''}" id="anatomyHotspot${index}" slot="hotspot-${index}" data-position="${part.position}" data-normal="${part.normal}" data-organ-index="${index}" aria-label="Pilih ${part.name}"><span class="anatomy-callout-label">${part.name}</span><span class="anatomy-highlight" aria-hidden="true"></span></button>`).join('');
         const explorationButtons = explorationParts.map((part, index) => `<button class="respiratory-explore-part-button" type="button" data-organ-index="${index}" aria-pressed="false">${part.name}</button>`).join('');
-        content.innerHTML = `<div class="exploration-discovery"><div class="exploration-model-column"><p class="exploration-subtitle">Klik titik organ pada model atau pilih namanya untuk membaca fungsi dan jalur udara secara lebih rinci.</p><div class="lung-viewer-shell exploration-viewer-shell"><model-viewer id="explorationModel" src="${body.dataset.materiModelUrl}" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D sistem pernapasan dengan titik organ yang dapat dipilih">${hotspotMarkup}</model-viewer></div><div class="exploration-hints"><span>Geser model untuk melihat dari berbagai sisi.</span><span>Gunakan scroll atau pinch untuk memperbesar.</span></div><div class="exploration-camera-controls"><button class="exploration-camera-button" id="frontViewButton" type="button">Tampilan Depan</button><button class="exploration-camera-button" id="resetViewButton" type="button">Reset Tampilan</button></div></div><aside class="exploration-activity respiratory-exploration-panel" id="explorationActivityPanel" aria-labelledby="explorationActivityTitle"><h3 id="explorationActivityTitle">Pilih Organ Pernapasan</h3><p class="exploration-step-count" id="explorationProgressText"></p><div class="respiratory-exploration-list">${explorationButtons}</div><section class="respiratory-organ-detail" aria-live="polite"><span class="detail-kicker">BAGIAN DIPILIH</span><h4 id="explorationPartName"></h4><p id="explorationPartDescription"></p><button class="detail-zoom-button" id="explorationZoomButton" type="button" hidden>Lihat pembesaran skematis</button></section><p class="exploration-complete-copy" id="explorationCompleteMessage" hidden>Kamu sudah memilih semua bagian. Lanjutkan ke rangkuman.</p></aside></div><dialog class="anatomy-zoom-dialog" id="explorationZoomDialog" aria-labelledby="explorationZoomTitle"><form method="dialog"><button class="zoom-dialog-close" aria-label="Tutup pembesaran">Tutup</button></form><span class="section-eyebrow" id="explorationZoomEyebrow">ILUSTRASI PEMBESARAN · BUKAN SKALA SEBENARNYA</span><h3 id="explorationZoomTitle"></h3><div class="anatomy-zoom-art" id="explorationZoomArt"></div><p id="explorationZoomDescription"></p></dialog>`;
+        content.innerHTML = `<div class="exploration-discovery"><div class="exploration-model-column"><p class="exploration-subtitle">Klik titik organ pada model atau pilih namanya untuk membaca fungsi dan jalur udara secara lebih rinci.</p><div class="lung-viewer-shell exploration-viewer-shell"><model-viewer id="explorationModel" src="${body.dataset.materiModelUrl}" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D sistem pernapasan dengan titik organ yang dapat dipilih">${hotspotMarkup}</model-viewer></div><div class="exploration-hints"><span>Geser model untuk melihat dari berbagai sisi.</span><span>Gunakan scroll atau pinch untuk memperbesar.</span></div><div class="exploration-camera-controls"><button class="exploration-camera-button" id="frontViewButton" type="button">Tampilan Depan</button><button class="exploration-camera-button" id="resetViewButton" type="button">Reset Tampilan</button></div></div><aside class="exploration-activity respiratory-exploration-panel" id="explorationActivityPanel" aria-labelledby="explorationActivityTitle"><h3 id="explorationActivityTitle">Pilih Organ Pernapasan</h3><p class="exploration-step-count" id="explorationProgressText"></p><div class="respiratory-exploration-list">${explorationButtons}</div><section class="respiratory-organ-detail" aria-live="polite"><span class="detail-kicker">BAGIAN DIPILIH</span><h4 id="explorationPartName"></h4><p id="explorationPartDescription"></p><button class="detail-zoom-button" id="explorationZoomButton" type="button" hidden>Lihat Detail 3D</button></section><p class="exploration-complete-copy" id="explorationCompleteMessage" hidden>Kamu sudah memilih semua bagian. Lanjutkan ke rangkuman.</p></aside></div><dialog class="anatomy-zoom-dialog" id="explorationZoomDialog" aria-labelledby="explorationZoomTitle"><form method="dialog"><button class="zoom-dialog-close" aria-label="Tutup pembesaran">Tutup</button></form><span class="section-eyebrow" id="explorationZoomEyebrow">ILUSTRASI PEMBESARAN · BUKAN SKALA SEBENARNYA</span><h3 id="explorationZoomTitle"></h3><div class="anatomy-zoom-art" id="explorationZoomArt"></div><p id="explorationZoomDescription"></p></dialog>`;
         navigationHint.textContent = 'Eksplorasi selesai? Baca rangkuman sebelum kuis.';
         nextButton.innerHTML = 'Selanjutnya: Rangkuman';
         document.getElementById('frontViewButton').addEventListener('click', () => {
@@ -396,15 +396,38 @@
         }));
         document.getElementById('explorationZoomButton').addEventListener('click', () => {
             const part = explorationParts[state.explorationIndex];
-            const alveolus = part.zoom === 'alveolus';
-            document.getElementById('explorationZoomTitle').textContent = alveolus ? 'Alveoli di dalam paru-paru' : 'Cabang bronkiolus di dalam paru-paru';
-            document.getElementById('explorationZoomDescription').textContent = alveolus
-                ? 'Alveoli adalah kantung-kantung udara kecil tempat oksigen berpindah ke darah dan karbon dioksida berpindah ke udara.'
-                : 'Bronkiolus adalah cabang kecil saluran udara di dalam paru-paru yang menuju alveoli.';
-            document.getElementById('explorationZoomEyebrow').textContent = alveolus ? 'ILUSTRASI PEMBESARAN · BUKAN SKALA SEBENARNYA' : 'MODEL 3D INTERAKTIF · BRONKIOLUS';
-            document.getElementById('explorationZoomArt').innerHTML = alveolus
-                ? `<model-viewer class="bronchiole-detail-model" src="${body.dataset.alveolusModelUrl}" autoplay camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Animasi 3D detail alveolus"></model-viewer>`
-                : `<model-viewer class="bronchiole-detail-model" src="${body.dataset.explorationModelUrl}" autoplay camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Animasi 3D detail bronkiolus"></model-viewer>`;
+            const detailModels = {
+                hidung: { title: 'Hidung', url: body.dataset.hidungModelUrl, label: 'hidung' },
+                faring: { title: 'Faring', url: body.dataset.faringModelUrl, label: 'faring' },
+                laring: { title: 'Laring', url: body.dataset.laringModelUrl, label: 'laring' },
+                trakea: { title: 'Trakea', url: body.dataset.trakeaModelUrl, label: 'trakea' },
+                'paru-paru-kanan': { title: 'Paru-paru kanan', url: body.dataset.paruKananModelUrl, label: 'paru-paru kanan' },
+                'paru-paru-kiri': { title: 'Paru-paru kiri', url: body.dataset.paruKiriModelUrl, label: 'paru-paru kiri' },
+                alveolus: {
+                    title: 'Alveoli di dalam paru-paru',
+                    description: 'Alveoli adalah kantung-kantung udara kecil tempat oksigen berpindah ke darah dan karbon dioksida berpindah ke udara.',
+                    url: body.dataset.alveolusModelUrl,
+                    label: 'alveolus',
+                },
+                bronkiolus: {
+                    title: 'Cabang bronkiolus di dalam paru-paru',
+                    description: 'Bronkiolus adalah cabang kecil saluran udara di dalam paru-paru yang menuju alveoli.',
+                    url: body.dataset.explorationModelUrl,
+                    label: 'bronkiolus',
+                },
+                diafragma: {
+                    title: 'Diafragma',
+                    description: 'Amati bentuk otot diafragma di bawah paru-paru. Saat inspirasi, diafragma berkontraksi dan bergerak turun; saat ekspirasi, diafragma relaksasi dan naik kembali.',
+                    url: body.dataset.diaphragmModelUrl,
+                    label: 'diafragma',
+                },
+            };
+            const detail = detailModels[part.zoom];
+            if (!detail?.url) return;
+            document.getElementById('explorationZoomTitle').textContent = detail.title;
+            document.getElementById('explorationZoomDescription').textContent = detail.description || part.description;
+            document.getElementById('explorationZoomEyebrow').textContent = `MODEL 3D INTERAKTIF · ${detail.label.toUpperCase()}`;
+            document.getElementById('explorationZoomArt').innerHTML = `<model-viewer class="bronchiole-detail-model" src="${detail.url}" autoplay camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D detail ${detail.label}"></model-viewer>`;
             document.getElementById('explorationZoomDialog').showModal();
         });
         updateExplorationStep();
