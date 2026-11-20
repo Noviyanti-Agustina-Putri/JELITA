@@ -39,13 +39,7 @@
                     </div>
                     @endforeach
                 </div>
-                @if (session('auth_role') === 'siswa')
-                    <a class="final-assessment-link" href="{{ route('evaluasi-akhir') }}"><span class="activity-icon" aria-hidden="true">E</span><span><strong>Evaluasi Akhir</strong><small>Uji pemahaman seluruh bab</small></span><span class="assessment-arrow" aria-hidden="true">→</span></a>
-                @elseif (auth()->user()?->role === 'guru')
-                    <div class="final-assessment-notice"><strong>Evaluasi untuk akun Siswa</strong><span>Keluar dari akun Guru, lalu masuk sebagai Siswa untuk mengerjakan soal.</span></div>
-                @else
-                    <a class="final-assessment-link" href="{{ route('auth.siswa') }}"><span class="activity-icon" aria-hidden="true">E</span><span><strong>Evaluasi Akhir</strong><small>Masuk sebagai Siswa untuk mengerjakan</small></span><span class="assessment-arrow" aria-hidden="true">→</span></a>
-                @endif
+                <a class="final-assessment-link" href="{{ route('evaluasi-akhir') }}"><span class="activity-icon" aria-hidden="true">E</span><span><strong>Evaluasi Akhir</strong><small>Uji pemahaman seluruh bab</small></span><span class="assessment-arrow" aria-hidden="true">→</span></a>
             </nav>
             <div class="sidebar-bottom">
                 <div class="xp-card"><span class="xp-icon" aria-hidden="true">XP</span><span><small>Total XP</small><strong id="totalXp">{{ number_format($totalXp, 0, ',', '.') }} XP</strong></span></div>

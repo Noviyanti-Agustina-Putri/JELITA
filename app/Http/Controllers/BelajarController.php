@@ -7,6 +7,7 @@ use App\Support\LearningSections;
 use App\Support\LearningProgress;
 use App\Support\SubtopicTwoQuiz;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
@@ -15,10 +16,14 @@ class BelajarController extends Controller
 {
     private const QUIZ_PASSING_SCORE = 75;
 
-    public function show(?string $bagian = null, ?string $aktivitas = null): View
+    public function show(?string $bagian = null, ?string $aktivitas = null): View|RedirectResponse
     {
         if ($bagian === null && $aktivitas === null) {
             return view('belajar-pendahuluan');
+        }
+
+        if ($aktivitas === 'evaluasi') {
+            return redirect()->route('evaluasi-akhir');
         }
 
         $bagian ??= 'a';
@@ -47,7 +52,7 @@ class BelajarController extends Controller
             }
             $unlockedThrough = $index + 1;
         }
-        $requestedActivity = $aktivitas === 'evaluasi' ? 'kuis' : (in_array($aktivitas, $allowedActivities, true) ? $aktivitas : 'materi');
+        $requestedActivity = in_array($aktivitas, $allowedActivities, true) ? $aktivitas : 'materi';
         if (array_search($requestedActivity, $allowedActivities, true) > $unlockedThrough) {
             $requestedActivity = $allowedActivities[$unlockedThrough];
         }
