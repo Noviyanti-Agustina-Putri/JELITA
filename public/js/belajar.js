@@ -552,20 +552,13 @@
             content.innerHTML = state.quizSubmitting
                 ? '<div class="result-panel"><h3>Memeriksa jawaban…</h3></div>'
                 : `<div class="result-panel"><span class="result-mark" aria-hidden="true">${passed ? '✓' : '↻'}</span><h3>${passed ? 'Kuis tuntas' : (!state.quizSaved ? 'Nilai belum tersimpan' : 'Nilai belum mencapai 75')}</h3><p>Nilai <strong>${score}</strong> · Batas kelulusan 75</p><p>Jawaban benar: <strong>${state.evalScore}</strong> · Jawaban salah: <strong>${wrongAnswers}</strong></p></div>`;
-            navigationHint.textContent = state.quizSubmitting ? 'Nilai sedang diperiksa.' : (passed ? 'Nilai memenuhi batas kelulusan.' : (!state.quizSaved ? 'Coba kirim jawaban lagi agar nilaimu tersimpan.' : 'Ulangi kuis sampai nilai mencapai 75.'));
+            navigationHint.textContent = state.quizSubmitting ? 'Nilai sedang diperiksa.' : (passed ? 'Nilai memenuhi batas kelulusan.' : (!state.quizSaved ? 'Nilai belum tersimpan. Kamu tetap bisa mencoba kuis lagi.' : 'Ulangi kuis sampai nilai mencapai 75.'));
             nextButton.disabled = state.quizSubmitting;
-            nextButton.innerHTML = state.quizSubmitting ? 'Memeriksa…' : (passed ? 'Lanjut Belajar' : (state.quizSaved ? 'Ulangi Kuis' : 'Kirim Ulang'));
+            nextButton.innerHTML = state.quizSubmitting ? 'Memeriksa…' : (passed ? 'Lanjut Belajar' : 'Coba Lagi');
             if (state.quizSubmitting) return;
-            document.body.insertAdjacentHTML('beforeend', `<div class="quiz-completion-overlay"><section class="quiz-completion-dialog" role="dialog" aria-modal="true" aria-labelledby="quizCompletionTitle"><div class="completion-check" aria-hidden="true"><span>${passed ? '✓' : '↻'}</span></div><h2 id="quizCompletionTitle">${passed ? 'Kuis Tuntas' : (!state.quizSaved ? 'Nilai Belum Tersimpan' : 'Ulangi Kuis')}</h2><div class="completion-score"><p>Nilai <strong>${score}</strong></p><p>Batas kelulusan: <strong>75</strong></p><p>Jawaban benar: <strong>${state.evalScore}</strong> · Salah: <strong>${wrongAnswers}</strong></p><div class="completion-message ${passed ? 'is-success' : 'is-encouragement'}">${passed ? 'Kamu bisa melanjutkan ke materi berikutnya.' : (!state.quizSaved ? 'Jawaban belum tersimpan. Kirim ulang agar guru dapat melihat hasilnya.' : 'Pelajari kembali materi, lalu ulangi kuis sampai nilaimu mencapai 75.')}</div></div><button class="completion-continue" id="completionContinue" type="button">${passed ? 'Lanjut Belajar' : (state.quizSaved ? 'Ulangi Kuis' : 'Kirim Ulang')}</button></section></div>`);
+            document.body.insertAdjacentHTML('beforeend', `<div class="quiz-completion-overlay"><section class="quiz-completion-dialog" role="dialog" aria-modal="true" aria-labelledby="quizCompletionTitle"><div class="completion-check" aria-hidden="true"><span>${passed ? '✓' : '↻'}</span></div><h2 id="quizCompletionTitle">${passed ? 'Kuis Tuntas' : (!state.quizSaved ? 'Nilai Belum Tersimpan' : 'Ulangi Kuis')}</h2><div class="completion-score"><p>Nilai <strong>${score}</strong></p><p>Batas kelulusan: <strong>75</strong></p><p>Jawaban benar: <strong>${state.evalScore}</strong> · Salah: <strong>${wrongAnswers}</strong></p><div class="completion-message ${passed ? 'is-success' : 'is-encouragement'}">${passed ? 'Kamu bisa melanjutkan ke materi berikutnya.' : (!state.quizSaved ? 'Nilai belum tersimpan. Kamu tetap bisa mencoba kuis lagi.' : 'Pelajari kembali materi, lalu ulangi kuis sampai nilaimu mencapai 75.')}</div></div><button class="completion-continue" id="completionContinue" type="button">${passed ? 'Lanjut Belajar' : 'Coba Lagi'}</button></section></div>`);
             document.getElementById('completionContinue').addEventListener('click', () => {
                 document.querySelector('.quiz-completion-overlay')?.remove();
-                if (!passed && !state.quizSaved) {
-                    state.quizSubmitting = true;
-                    state.quizSubmitted = false;
-                    render();
-                    submitQuizAttempt();
-                    return;
-                }
                 state.stage = passed ? 'materi' : 'kuis';
                 state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; state.quizPassed = false; state.quizSubmitting = false; state.quizSaved = false;
                 render();

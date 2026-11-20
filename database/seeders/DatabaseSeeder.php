@@ -36,6 +36,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->call(DemoAccountsSeeder::class);
+        $this->call(LearningQuizSeeder::class);
 
     }
 }

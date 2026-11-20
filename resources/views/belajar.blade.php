@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/belajar.css') }}">
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-    <script src="{{ asset('js/belajar.js') }}" defer></script>
+    <script src="{{ asset('js/belajar.js') }}?v={{ filemtime(public_path('js/belajar.js')) }}" defer></script>
 </head>
 <body data-base-url="{{ route('belajar') }}" data-xp-url="{{ route('belajar.xp') }}" data-quiz-url="{{ route('belajar.kuis') }}" data-model-url="{{ asset('models/lungs_3d_model.glb') }}" data-materi-model-url="{{ asset('models/lung-anatomy-3d-model.glb') }}" data-exploration-model-url="{{ asset('models/bronkiolus.glb') }}" data-alveolus-model-url="{{ asset('models/alveolus.glb') }}" data-diaphragm-model-url="{{ asset('models/diafragma.glb') }}" data-hidung-model-url="{{ asset('models/hidung.glb') }}" data-faring-model-url="{{ asset('models/faring.glb') }}" data-laring-model-url="{{ asset('models/laring.glb') }}" data-trakea-model-url="{{ asset('models/trakea.glb') }}" data-paru-kanan-model-url="{{ asset('models/paru_paru_kanan.glb') }}" data-paru-kiri-model-url="{{ asset('models/paru_paru_kiri.glb') }}" data-initial-activity="{{ $aktivitas }}" data-initial-section="{{ $bagian }}" data-unlocked-through="{{ $unlockedThrough }}" data-section-title="{{ $sections[$bagian]['title'] }}">
     <div class="learning-app">
