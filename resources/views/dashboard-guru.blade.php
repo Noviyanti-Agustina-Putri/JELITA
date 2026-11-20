@@ -44,9 +44,7 @@
             </section>
 
             <section class="panel student-progress-panel" aria-labelledby="student-progress-title">
-                <div class="panel-heading student-progress-heading"><div><h2 id="student-progress-title">Progres dan Aktivitas Siswa</h2></div>
-                    <form method="GET" action="{{ route('dashboard.guru') }}" class="class-filter"><label for="dashboard-kelas">Pilih kelas</label><select id="dashboard-kelas" name="kelas_id" onchange="this.form.submit()">@forelse ($kelasList as $kelas)<option value="{{ $kelas->kelas_id }}" @selected($selectedKelas && $selectedKelas->kelas_id === $kelas->kelas_id)>{{ $kelas->nama_kelas }}</option>@empty<option value="">Belum ada kelas</option>@endforelse</select></form>
-                </div>
+                <div class="panel-heading student-progress-heading"><div><h2 id="student-progress-title">Progres dan Aktivitas Siswa</h2><p>Kelas {{ $selectedKelas?->nama_kelas ?? 'belum dipilih' }}</p></div></div>
                 @if (!$selectedKelas || $siswaList->isEmpty())
                     <div class="empty-state"><strong>{{ $selectedKelas ? 'Belum ada siswa di kelas ini' : 'Belum ada data kelas' }}</strong></div>
                 @else
@@ -55,6 +53,28 @@
                         <article class="student-progress-row"><span class="student-progress-avatar">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($siswa->nama, 0, 1)) }}</span><div class="student-progress-name"><strong>{{ $siswa->nama }}</strong><small>{{ $siswa->aktivitasTerakhir ? 'Aktif ' . \Illuminate\Support\Carbon::parse($siswa->aktivitasTerakhir)->diffForHumans() : 'Belum ada aktivitas' }}</small><small>{{ $siswa->jumlahPercobaanKuis ? 'Kuis terakhir ' . $siswa->nilaiKuisTerakhir . '% · ' . $siswa->jumlahPercobaanKuis . ' percobaan' : 'Belum ada percobaan kuis' }}</small></div><div class="student-progress-meter"><div class="progress-track"><i style="width: {{ $siswa->progress }}%"></i></div><small>Progres belajar</small></div><strong class="student-progress-percent">{{ $siswa->progress }}%</strong><span class="student-xp-total">{{ number_format($siswa->total_xp ?? 0, 0, ',', '.') }} XP</span></article>
                         @endforeach
                     </div>
+                @endif
+            </section>
+            <section class="panel assessment-dashboard-panel" aria-labelledby="assessment-dashboard-title">
+                <div class="panel-heading assessment-dashboard-heading">
+                    <div><h2 id="assessment-dashboard-title">Rekap Nilai Evaluasi Siswa</h2><p>Nilai evaluasi akhir Bab 2 · Kelas {{ $selectedKelas?->nama_kelas ?? 'belum tersedia' }}</p></div>
+                    <div class="assessment-dashboard-actions">
+                        <form method="GET" action="{{ route('dashboard.guru') }}" class="class-filter"><label for="dashboard-kelas">Pilih kelas</label><select id="dashboard-kelas" name="kelas_id" onchange="this.form.submit()">@forelse ($kelasList as $kelas)<option value="{{ $kelas->kelas_id }}" @selected($selectedKelas && $selectedKelas->kelas_id === $kelas->kelas_id)>{{ $kelas->nama_kelas }}</option>@empty<option value="">Belum ada kelas</option>@endforelse</select></form>
+                        <a class="assessment-export-button" href="{{ route('dashboard.guru.evaluasi.export', $selectedKelas ? ['kelas_id' => $selectedKelas->kelas_id] : []) }}"><span aria-hidden="true">↓</span> Ekspor Nilai ke Excel</a>
+                    </div>
+                </div>
+                <div class="assessment-summary-cards">
+                    <article><small>Siswa menyelesaikan</small><strong>{{ $assessmentSummary['completed'] }}</strong></article>
+                    <article><small>Mencapai KKM</small><strong class="assessment-good">{{ $assessmentSummary['passed'] }}</strong></article>
+                    <article><small>Belum mencapai KKM</small><strong class="assessment-low">{{ $assessmentSummary['not_passed'] }}</strong></article>
+                    <article><small>Rata-rata nilai</small><strong>{{ $assessmentSummary['average'] === null ? '—' : number_format($assessmentSummary['average'], 1, ',', '.') }}@if ($assessmentSummary['average'] !== null)<small>/100</small>@endif</strong></article>
+                </div>
+                @if ($assessmentRows->isEmpty())
+                    <div class="empty-state"><strong>{{ $selectedKelas ? 'Belum ada siswa di kelas ini' : 'Belum ada kelas untuk ditampilkan' }}</strong><p>Rekap nilai siswa akan muncul setelah siswa terdaftar di kelas.</p></div>
+                @else
+                    <div class="table-scroll"><table class="siswa-table assessment-table"><thead><tr><th>Nama / NISN</th><th>Percobaan</th><th>Poin</th><th>Nilai</th><th>Status KKM</th><th>Tanggal pengumpulan</th></tr></thead><tbody>
+                        @foreach ($assessmentRows as $row)<tr><td><strong>{{ $row->nama_siswa }}</strong><small class="leaderboard-nisn">NISN {{ $row->nisn }}</small></td><td>{{ $row->attempt_number ?? '—' }}</td><td>{{ $row->total_points === null ? '—' : $row->total_points.'/15' }}</td><td><strong>{{ $row->final_score === null ? '—' : $row->final_score.'/100' }}</strong></td><td>{{ $row->attempt_number === null ? 'Belum mengerjakan' : ((bool) $row->passed ? 'Mencapai KKM' : 'Belum mencapai KKM') }}</td><td>{{ $row->submitted_at ? \Illuminate\Support\Carbon::parse($row->submitted_at)->format('d/m/Y H:i') : '—' }}</td></tr>@endforeach
+                    </tbody></table></div>
                 @endif
             </section>
             <footer class="page-footer"><span>© 2026 JELITA · Jelajahi Tubuh Kita</span></footer>

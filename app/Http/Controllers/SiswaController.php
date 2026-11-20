@@ -6,6 +6,7 @@ use App\Models\Kelas;
 use App\Models\Siswa;
 use App\Support\LearningSections;
 use App\Support\LearningProgress;
+use App\Support\AssessmentSpreadsheet;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -42,13 +43,74 @@ class SiswaController extends Controller
                 });
         }
 
+        $assessmentRows = $this->assessmentRows($selectedKelas?->kelas_id);
+        $completedAssessments = $assessmentRows->filter(fn ($row) => $row->attempt_number !== null);
+        $assessmentSummary = [
+            'completed' => $completedAssessments->count(),
+            'passed' => $completedAssessments->filter(fn ($row) => (bool) $row->passed)->count(),
+            'not_passed' => $completedAssessments->filter(fn ($row) => !(bool) $row->passed)->count(),
+            'average' => $completedAssessments->isEmpty() ? null : round($completedAssessments->avg('final_score'), 1),
+        ];
+
         return view('dashboard-guru', [
             'kelasList' => $kelasList,
             'selectedKelas' => $selectedKelas,
             'siswaList' => $siswaList,
             'totalSiswa' => $siswaList->count(),
             'rataRataProgres' => $siswaList->isEmpty() ? 0 : (int) round($siswaList->avg('progress')),
+            'assessmentRows' => $assessmentRows,
+            'assessmentSummary' => $assessmentSummary,
         ]);
+    }
+
+    public function exportAssessment(Request $request)
+    {
+        $kelasList = Kelas::orderBy('nama_kelas')->get();
+        $selectedKelas = $kelasList->firstWhere('kelas_id', (int) $request->query('kelas_id')) ?? $kelasList->first();
+        $rows = $this->assessmentRows($selectedKelas?->kelas_id);
+        $completed = $rows->filter(fn ($row) => $row->attempt_number !== null);
+        $summary = [
+            'class' => $selectedKelas?->nama_kelas ?? 'Semua kelas',
+            'exported_at' => now()->format('d/m/Y H:i'),
+            'completed' => $completed->count(),
+            'passed' => $completed->filter(fn ($row) => (bool) $row->passed)->count(),
+            'not_passed' => $completed->filter(fn ($row) => !(bool) $row->passed)->count(),
+            'average' => $completed->isEmpty() ? '' : round($completed->avg('final_score'), 1),
+        ];
+        $records = [['No.', 'NISN', 'Nama Siswa', 'Kelas', 'Percobaan Terakhir', 'Poin', 'Nilai', 'Status KKM', 'Tanggal Pengumpulan']];
+        foreach ($rows as $index => $row) {
+            $records[] = [
+                $index + 1,
+                (string) $row->nisn,
+                $row->nama_siswa,
+                $row->nama_kelas ?? 'Tanpa kelas',
+                $row->attempt_number === null ? '—' : (int) $row->attempt_number,
+                $row->total_points === null ? '—' : (int) $row->total_points,
+                $row->final_score === null ? '—' : (int) $row->final_score,
+                $row->attempt_number === null ? 'Belum mengerjakan' : ((bool) $row->passed ? 'Mencapai KKM' : 'Belum mencapai KKM'),
+                $row->submitted_at ? \Illuminate\Support\Carbon::parse($row->submitted_at)->format('d/m/Y H:i') : '—',
+            ];
+        }
+        $bytes = AssessmentSpreadsheet::make($summary, $records);
+        $classPart = $selectedKelas ? '-'.\Illuminate\Support\Str::slug($selectedKelas->nama_kelas) : '';
+        return response()->streamDownload(static function () use ($bytes): void { echo $bytes; }, 'rekap-nilai-evaluasi'.$classPart.'-'.now()->format('Ymd-His').'.xlsx', [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ]);
+    }
+
+    private function assessmentRows(?int $kelasId): \Illuminate\Support\Collection
+    {
+        if ($kelasId === null) return collect();
+        $latestAttempt = DB::table('evaluasi_akhir_attempts as ea')
+            ->whereRaw('ea.attempt_number = (select max(ea2.attempt_number) from evaluasi_akhir_attempts ea2 where ea2.siswa_id = ea.siswa_id and ea2.chapter = ea.chapter)')
+            ->select('ea.siswa_id', 'ea.attempt_number', 'ea.total_points', 'ea.final_score', 'ea.passed', 'ea.submitted_at');
+
+        return DB::table('siswa as s')
+            ->leftJoin('kelas as k', 'k.kelas_id', '=', 's.kelas_id')
+            ->leftJoinSub($latestAttempt, 'latest_assessment', fn ($join) => $join->on('latest_assessment.siswa_id', '=', 's.siswa_id'))
+            ->where('s.kelas_id', $kelasId)
+            ->orderBy('s.nama')
+            ->get(['s.siswa_id', 's.nisn', 's.nama as nama_siswa', 'k.nama_kelas', 'latest_assessment.attempt_number', 'latest_assessment.total_points', 'latest_assessment.final_score', 'latest_assessment.passed', 'latest_assessment.submitted_at']);
     }
 
     public function dashboardSiswa(): View
