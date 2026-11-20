@@ -17,7 +17,7 @@
         <section class="result-card">
             <span class="eyebrow">HASIL EVALUASI · BAB 2</span>
             <h1>{{ $hasil->passed ? 'Tuntas — kerja bagus!' : 'Terus berlatih, ya!' }}</h1>
-            <p>Nilai ku evaluasimu langsung terlihat di bawah ini.</p>
+            <p>Nilai evaluasimu langsung terlihat di bawah ini.</p>
             <div class="score-grid"><div><small>Jawaban benar</small><strong>{{ $hasil->total_points }} <i>/ 15</i></strong></div><div><small>Nilai</small><strong>{{ $hasil->final_score }} <i>/ 100</i></strong></div><div><small>KKM</small><strong>75</strong></div><div><small>Status</small><strong class="{{ $hasil->passed ? 'passed' : 'retry' }}">{{ $hasil->passed ? 'Tuntas' : 'Belum tuntas' }}</strong></div></div>
             <p class="meta">Percobaan ke-{{ $hasil->attempt_number }} · {{ \Illuminate\Support\Carbon::parse($hasil->submitted_at)->translatedFormat('d F Y, H:i') }}</p>
         </section>
