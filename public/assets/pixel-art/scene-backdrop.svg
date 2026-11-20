@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="grass" width="48" height="48" patternUnits="userSpaceOnUse">
+      <rect width="48" height="48" fill="#70b96c"/>
+      <path d="M8 8h8v4H8zm25 22h8v4h-8zM2 40h5v3H2zm27-35h4v4h-4z" fill="#91cc77"/>
+      <path d="M20 18h4v3h-4zm19 24h4v3h-4zM5 28h4v3H5z" fill="#5ca75e"/>
+    </pattern>
+    <pattern id="water" width="64" height="48" patternUnits="userSpaceOnUse">
+      <rect width="64" height="48" fill="#55b9b5"/>
+      <path d="M7 9h22v4H7zm33 22h17v4H40zM18 39h8v3h-8z" fill="#83d4c9"/>
+      <path d="M43 6h8v3h-8zM2 27h10v3H2z" fill="#a8e7d9"/>
+    </pattern>
+    <g id="tree">
+      <path d="M25 57h12v19H25z" fill="#80553b"/>
+      <path d="M8 49h11V34h9V18h20v12h9v17h10v17H8z" fill="#397b55"/>
+      <path d="M16 45h9V30h10V14h16v14h8v17h8v12H16z" fill="#70b96c"/>
+      <path d="M23 31h9v-9h10v12h12v11H41v7H28V42h-9z" fill="#91cc77"/>
+      <path d="M13 55h11v5H13zm39-8h10v5H52z" fill="#a8d8a0"/>
+    </g>
+  </defs>
+  <rect width="960" height="540" fill="url(#grass)"/>
+  <path d="M230 0h500v540H230z" fill="#397b55"/>
+  <path d="M248 0h464v540H248z" fill="#a8d8a0"/>
+  <path d="M270 0h420v540H270z" fill="url(#water)"/>
+  <g opacity=".96">
+    <use href="#tree" x="40" y="18"/><use href="#tree" x="123" y="106"/>
+    <use href="#tree" x="30" y="257"/><use href="#tree" x="145" y="391"/>
+    <use href="#tree" x="796" y="34"/><use href="#tree" x="849" y="170"/>
+    <use href="#tree" x="780" y="326"/><use href="#tree" x="850" y="445"/>
+  </g>
+  <g fill="#f4b6c2"><path d="M203 93h8v8h-8zm-5 8h8v8h-8zM745 265h8v8h-8zm10 7h8v8h-8z"/></g>
+  <g fill="#80553b"><path d="M213 203h18v12h-18zm519 109h18v12h-18z"/></g>
+  <g transform="translate(465 348)">
+    <path d="M-27-63h54l18 118-16 27h-58l-16-27z" fill="#80553b" stroke="#fff8e8" stroke-width="6"/>
+    <path d="M-18-49h36l13 97-11 20h-40l-11-20z" fill="#d9954c"/>
+    <path d="M-13-34h26v12h-26zm-4 29h34v14h-34z" fill="#f2c578"/>
+    <path d="M-8-25h16v16H-8z" fill="#31594e"/>
+    <circle cx="0" cy="-17" r="6" fill="#f1bd7a"/>
+  </g>
+  <path d="M288 0v540M672 0v540" stroke="#fff8e8" stroke-opacity=".26" stroke-width="3" stroke-dasharray="10 18"/>
+</svg>
