@@ -1,0 +1,1 @@
+The source pack has no cigarette-smoke or burning-trash effect sprites. Small supplemental pixel effects are drawn in `public/js/breath-hunter.js`; all environmental tiles and character sprites come from the supplied Kenney pack.

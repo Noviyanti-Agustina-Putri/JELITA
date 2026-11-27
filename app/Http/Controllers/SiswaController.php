@@ -25,11 +25,15 @@ class SiswaController extends Controller
         if ($selectedKelas) {
             $siswaList = Siswa::query()
                 ->leftJoin('xp_siswa', 'xp_siswa.siswa_id', '=', 'siswa.siswa_id')
+                ->leftJoin('breath_hunter_progress as breath_hunter', 'breath_hunter.siswa_id', '=', 'siswa.siswa_id')
                 ->where('siswa.kelas_id', $selectedKelas->kelas_id)
                 ->orderBy('siswa.nama')
-                ->get(['siswa.siswa_id', 'siswa.nama', 'xp_siswa.total_xp'])
+                ->get(['siswa.siswa_id', 'siswa.nama', 'xp_siswa.total_xp', 'breath_hunter.current_level as breath_hunter_level', 'breath_hunter.evidence as breath_hunter_evidence', 'breath_hunter.completed_levels as breath_hunter_completed', 'breath_hunter.score as breath_hunter_score'])
                 ->map(function ($siswa): object {
                     $siswa->progress = LearningProgress::overallProgress((int) $siswa->siswa_id);
+                    $evidence = json_decode($siswa->breath_hunter_evidence ?: '[[],[],[]]', true) ?: [[], [], []];
+                    $siswa->breathHunterEvidenceCount = array_sum(array_map('count', $evidence));
+                    $siswa->breathHunterCompletedLevels = count(json_decode($siswa->breath_hunter_completed ?: '[]', true) ?: []);
                     $siswa->aktivitasTerakhir = DB::table('xp_aktivitas')
                         ->where('siswa_id', $siswa->siswa_id)
                         ->latest('updated_at')->value('updated_at');

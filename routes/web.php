@@ -6,6 +6,7 @@ use App\Http\Controllers\BelajarController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\FinalAssessmentController;
+use App\Http\Controllers\BreathHunterController;
 
 Route::get('/', [AuthController::class, 'choose'])->name('landing.login');
 Route::middleware('auth.or.student')->group(function () {
@@ -33,6 +34,8 @@ Route::view('/mini-game', 'mini-game-hub')->name('mini-game');
 Route::view('/mini-game/respiratory-quest', 'respiratory-quest')->name('mini-game.respiratory-quest');
 Route::view('/mini-game/paru-paruku', 'mini-game-v2')->name('mini-game.paru-paruku');
 Route::view('/mini-game/petualangan-kelotok', 'petualangan-kelotok')->name('mini-game.kelotok');
+Route::get('/mini-game/breath-hunter', [BreathHunterController::class, 'show'])->middleware('role:siswa')->name('mini-game.breath-hunter');
+Route::post('/mini-game/breath-hunter/progress', [BreathHunterController::class, 'submitEvidence'])->middleware(['role:siswa', 'throttle:60,1'])->name('mini-game.breath-hunter.progress');
 
 Route::get('/materi', function () {
     return view('materi');
