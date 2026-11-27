@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="128" viewBox="0 0 160 128" shape-rendering="crispEdges" role="img" aria-labelledby="title desc">
+ <title id="title">Hidung dan rongga hidung</title><desc id="desc">Potongan samping hidung, rongga hidung berwarna merah muda, sekat hidung dan jalur menuju faring.</desc>
+ <path fill="#f7c9bd" stroke="#34466d" stroke-width="4" d="M49 12h49v8h17v8h12v8h10v10h9v12h-6v9h-8v7h-13v8h-9v11H98v10H78v-8H60v-7H44v-9H30v-8H18v-8H8V57h9V45h10V34h9V23h13z"/>
+ <path fill="#fa8e9d" stroke="#34466d" stroke-width="3" d="M47 25h42v7h17v8h14v8h13v10h-8v8h-9v8h-15v7H87v-8H67v-7H48v-8H33V48h9V36h5z"/>
+ <path fill="#f8c9b8" d="M55 37h35v7H74v7h22v7H67v7h31v7H60v-8H45V49h10z"/>
+ <path fill="#cf526f" d="M104 51h21v7h-9v8h-12v8H92v-8h10z"/>
+ <path fill="#34466d" d="M17 62h11v7h-9v7H9v-9h8zM119 90h13v7h-9v13h-8V96h4z"/>
+ <path fill="#ffd875" d="M32 51h6v4h-6zm77-17h5v4h-5z"/>
+ <path fill="#91d6a2" d="M61 45h11v3H61zm20 20h12v3H81z"/>
+ <path fill="#9bdcf0" d="M43 43h5v5h-5zm5 14h4v4h-4zm13 12h4v4h-4z"/>
+ <g fill="#34466d"><path d="M132 43h3v3h-3zm5 6h3v3h-3zm-15 31h3v3h-3z"/><path d="M42 104h17v4H42zm-9-5h8v4h-8z"/></g>
+ <path fill="none" stroke="#b9a5e8" stroke-width="3" stroke-dasharray="3 4" d="M27 62h14m26-16 10 6m-1 15 13 3m20-15 11-2"/>
+</svg>

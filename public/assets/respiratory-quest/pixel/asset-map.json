@@ -1,0 +1,53 @@
+{
+  "tileSize": 16,
+  "tiles": {
+    "tissue": 0,
+    "airway": 1,
+    "airwayTexture": 2,
+    "epitheliumWall": 3,
+    "septum": 4,
+    "concha": 5,
+    "vestibularHairs": 6,
+    "mucus": 7,
+    "dust": 8,
+    "nostril": 9,
+    "choana": 10,
+    "airflow": 11,
+    "outerTissue": 12,
+    "upperConcha": 13,
+    "lowerConcha": 14,
+    "oxygen": 15
+  },
+  "sprites": {
+    "explorer": {
+      "file": "explorer-sheet.png",
+      "frame": [
+        16,
+        24
+      ],
+      "directions": [
+        "down",
+        "up",
+        "left",
+        "right"
+      ],
+      "frames": 4
+    },
+    "oxy": {
+      "file": "oxy-sheet.png",
+      "frame": [
+        12,
+        12
+      ],
+      "frames": 4
+    },
+    "air": {
+      "file": "air-particles.png",
+      "frame": [
+        8,
+        16
+      ],
+      "frames": 8
+    }
+  }
+}

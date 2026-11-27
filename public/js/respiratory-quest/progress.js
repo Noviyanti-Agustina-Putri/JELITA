@@ -1,0 +1,5 @@
+const KEY='jelita.respiratoryQuest.v2';
+export const objectives=['Masuk ke rongga hidung','Tangkap 5 partikel debu','Temukan 3 rambut hidung','Periksa lapisan lendir','Tantangan penyaringan udara','Buka jalur menuju faring'];
+export const freshProgress=()=>({step:0,dust:0,xp:0,foundOrgan:false,completed:false,x:6*16+8,y:29*16+8,collected:[],hairsFound:[],mucusFound:false,puzzleSolved:false,unlockedLevel:1});
+export function loadProgress(){try{const current=JSON.parse(localStorage.getItem(KEY)||'null');if(current)return{...freshProgress(),...current};const old=JSON.parse(localStorage.getItem('jelita.respiratoryQuest.v1')||'null');return old?{...freshProgress(),xp:Number(old.xp)||0,x:Number(old.x)||freshProgress().x,y:Number(old.y)||freshProgress().y}:freshProgress()}catch{return freshProgress()}}
+export function saveProgress(s){localStorage.setItem(KEY,JSON.stringify({step:s.step,dust:s.dust,xp:s.xp,foundOrgan:s.foundOrgan,completed:s.completed,x:s.x,y:s.y,collected:s.collected,hairsFound:s.hairsFound,mucusFound:s.mucusFound,puzzleSolved:s.puzzleSolved,unlockedLevel:s.unlockedLevel}))}

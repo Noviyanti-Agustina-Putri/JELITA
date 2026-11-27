@@ -11,6 +11,7 @@
 <section class="game-grid" aria-label="Daftar mini game">
 <a class="game-card" href="{{ route('mini-game.kelotok') }}"><div class="card-copy"><div class="card-heading"><span class="card-number">01</span><span class="game-type">Petualangan</span></div><h2>Petualangan Kelotok: Misi Udara Bersih</h2><p>Jelajahi sungai, hindari asap, dan pelajari hubungan hutan dengan udara bersih.</p><span class="play-button">Mulai petualangan <b aria-hidden="true">→</b></span></div></a>
 <a class="game-card" href="{{ route('mini-game.paru-paruku') }}"><div class="card-copy"><div class="card-heading"><span class="card-number">02</span><span class="game-type">Eksperimen</span></div><h2>Apa yang Terjadi pada Paru-Paruku?</h2><p>Bandingkan udara segar dan asap, lalu amati jalur pernapasan pada model 3D.</p><span class="play-button">Mulai eksperimen <b aria-hidden="true">→</b></span></div></a>
+<a class="game-card" href="{{ route('mini-game.respiratory-quest') }}"><div class="card-copy"><div class="card-heading"><span class="card-number">03</span><span class="game-type">RPG pixel art · prototipe</span></div><h2>Respiratory Quest: Petualangan Menjelajahi Tubuh</h2><p>Kendalikan penjelajah mini, saring debu, temukan organ, dan bantu Oxy membuka gerbang hidung.</p><span class="play-button">Mulai petualangan <b aria-hidden="true">→</b></span></div></a>
 </section></main>
 <footer class="hub-footer"><span>JeLiTa · Jelajahi Tubuh Kita</span><a href="{{ route('home') }}">Kembali ke Beranda</a></footer>
 </body></html>

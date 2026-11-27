@@ -30,6 +30,7 @@ Route::put('/akun/pengaturan/guru', [AccountController::class, 'updateGuru'])->m
 Route::put('/akun/pengaturan/siswa', [AccountController::class, 'updateSiswa'])->middleware('role:siswa')->name('account.siswa.update');
 
 Route::view('/mini-game', 'mini-game-hub')->name('mini-game');
+Route::view('/mini-game/respiratory-quest', 'respiratory-quest')->name('mini-game.respiratory-quest');
 Route::view('/mini-game/paru-paruku', 'mini-game-v2')->name('mini-game.paru-paruku');
 Route::view('/mini-game/petualangan-kelotok', 'petualangan-kelotok')->name('mini-game.kelotok');
 
