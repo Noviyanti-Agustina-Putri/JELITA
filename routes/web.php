@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\FinalAssessmentController;
 use App\Http\Controllers\BreathHunterController;
+use App\Http\Controllers\BreathLadderController;
 
 Route::get('/', [AuthController::class, 'choose'])->name('landing.login');
 Route::middleware('auth.or.student')->group(function () {
@@ -31,11 +32,14 @@ Route::put('/akun/pengaturan/guru', [AccountController::class, 'updateGuru'])->m
 Route::put('/akun/pengaturan/siswa', [AccountController::class, 'updateSiswa'])->middleware('role:siswa')->name('account.siswa.update');
 
 Route::view('/mini-game', 'mini-game-hub')->name('mini-game');
-Route::view('/mini-game/respiratory-quest', 'respiratory-quest')->name('mini-game.respiratory-quest');
-Route::view('/mini-game/paru-paruku', 'mini-game-v2')->name('mini-game.paru-paruku');
 Route::view('/mini-game/petualangan-kelotok', 'petualangan-kelotok')->name('mini-game.kelotok');
 Route::get('/mini-game/breath-hunter', [BreathHunterController::class, 'show'])->middleware('role:siswa')->name('mini-game.breath-hunter');
 Route::post('/mini-game/breath-hunter/progress', [BreathHunterController::class, 'submitEvidence'])->middleware(['role:siswa', 'throttle:60,1'])->name('mini-game.breath-hunter.progress');
+Route::middleware('role:siswa')->prefix('/mini-game/breath-ladder')->name('mini-game.breath-ladder.')->group(function () {
+    Route::get('/', [BreathLadderController::class, 'show'])->name('show');
+    Route::post('/start', [BreathLadderController::class, 'start'])->middleware('throttle:10,1')->name('start');
+    Route::post('/action', [BreathLadderController::class, 'action'])->middleware('throttle:120,1')->name('action');
+});
 
 Route::get('/materi', function () {
     return view('materi');
