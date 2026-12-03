@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/belajar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/belajar-redesign.css') }}?v={{ filemtime(public_path('css/belajar-redesign.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/belajar.js') }}?v={{ filemtime(public_path('js/belajar.js')) }}" defer></script>
 </head>
@@ -44,7 +45,7 @@
             </nav>
             <div class="sidebar-bottom">
                 <div class="xp-card"><span class="xp-icon" aria-hidden="true">XP</span><span><small>Total XP</small><strong id="totalXp">{{ number_format($totalXp, 0, ',', '.') }} XP</strong></span></div>
-                <a class="exit-link" href="{{ url('/') }}" aria-label="Keluar dari pembelajaran dan kembali ke beranda">Kembali ke beranda</a>
+                <a class="exit-link jelita-back-button" href="{{ url('/') }}" aria-label="Keluar dari pembelajaran dan kembali ke beranda">Kembali</a>
             </div>
         </aside>
         <main class="main-area">

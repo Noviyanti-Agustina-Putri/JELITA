@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard-guru.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-guru-pages.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-guru-redesign.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
 </head>
 <body>
 <div class="dashboard-shell">
@@ -33,7 +34,7 @@
     </aside>
 
     <main class="main-content" id="dashboard">
-        <header class="topbar"><div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Dashboard</strong></div><a class="back-home" href="{{ route('home') }}">Kembali ke Beranda</a><a class="top-user" href="{{ route('account.settings') }}" aria-label="Pengaturan akun {{ auth()->user()->name }}"><div class="avatar avatar-top">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</div><span><strong>{{ auth()->user()->name }}</strong><small>Guru</small></span><span class="chevron">⌄</span></a></header>
+        <header class="topbar"><div class="breadcrumb"><span>Halaman</span><b>/</b><strong>Dashboard</strong></div><a class="back-home jelita-back-button" href="{{ route('home') }}">Kembali</a><a class="top-user" href="{{ route('account.settings') }}" aria-label="Pengaturan akun {{ auth()->user()->name }}"><div class="avatar avatar-top">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</div><span><strong>{{ auth()->user()->name }}</strong><small>Guru</small></span><span class="chevron">⌄</span></a></header>
         <div class="content-wrap">
             <section class="welcome-row dashboard-welcome"><div class="welcome-copy"><div class="eyebrow"><span class="eyebrow-dot"></span>MEDIA PEMBELAJARAN JELITA</div><h1>Selamat datang, <span>Guru!</span></h1><p>Kelola kelas, pantau perkembangan belajar, dan lihat hasil evaluasi siswa di JELITA.</p><a class="primary-button" href="{{ route('dashboard.guru.bagian', 'kelas') }}"><span aria-hidden="true">▶</span> Lihat kelas</a></div><div class="welcome-illustration"><img src="{{ asset('img/jelita-brand-2026.png') }}?v={{ filemtime(public_path('img/jelita-brand-2026.png')) }}" alt="Logo JELITA — Jelajahi Tubuh Kita"></div></section>
 

@@ -7,11 +7,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/evaluasi-akhir.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
 </head>
 <body>
-<header class="top"><a href="{{ route('dashboard.siswa') }}" class="brand"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA"><span>Ruang Belajar JELITA</span></a><a class="student" href="{{ route('dashboard.siswa') }}">Kembali ke dashboard</a></header>
+<header class="top"><a href="{{ route('dashboard.siswa') }}" class="brand"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA"><span>Ruang Belajar JELITA</span></a><a class="student jelita-back-button" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">Kembali</a></header>
 <main class="wrap">
-    <a class="back back-button" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">Kembali ke materi</a>
+    <a class="back back-button jelita-back-button" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">Kembali</a>
     @if ($hasil)
         @php($answers = json_decode($hasil->answers, true) ?? [])
         <section class="result-card">

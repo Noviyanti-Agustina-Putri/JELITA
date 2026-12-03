@@ -1,0 +1,42 @@
+/* Shared return navigation styling across JELITA pages. */
+.jelita-back-button {
+    display: inline-flex !important;
+    min-height: 44px;
+    white-space: nowrap;
+    appearance: none;
+    -webkit-appearance: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    border: 1px solid #b9d9f2;
+    border-radius: 13px;
+    background: #fff;
+    color: #3f81bd;
+    font: 800 15px/1.2 'Nunito', system-ui, sans-serif;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 12px #6fa8dc18;
+    cursor: pointer;
+    transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.jelita-back-button:hover {
+    transform: translateY(-1px);
+    border-color: #6fa8dc;
+    background: #eaf4fc;
+    color: #315f89;
+    box-shadow: 0 6px 15px #6fa8dc2b;
+}
+
+.jelita-back-button:active { transform: translateY(0); }
+.jelita-back-button:focus-visible { outline: 3px solid #6fa8dc66; outline-offset: 3px; }
+.jelita-back-button[hidden] { display: none !important; }
+
+@media (max-width: 560px) {
+    .jelita-back-button { min-height: 42px; padding-inline: 15px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jelita-back-button { transition: none; }
+}

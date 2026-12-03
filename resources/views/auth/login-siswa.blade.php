@@ -1,7 +1,7 @@
 @extends('auth.layout')
 @section('title', 'Masuk Siswa')
 @section('content')
-<a class="back-link back-button" href="{{ route('auth.pilih') }}">Pilih peran lain</a>
+<a class="back-link back-button jelita-back-button" href="{{ route('auth.pilih') }}">Kembali</a>
 <div class="auth-hero student-hero"><img src="{{ asset('img/auth/student.png') }}" alt="Ilustrasi siswa JELITA"></div>
 <p class="eyebrow">RUANG BELAJAR SISWA</p>
 <h1>Masuk sebagai Siswa</h1>

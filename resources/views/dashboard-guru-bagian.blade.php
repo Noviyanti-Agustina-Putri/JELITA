@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard-guru.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-guru-pages.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-guru-sections-redesign.css') }}?v={{ filemtime(public_path('css/dashboard-guru-sections-redesign.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
 </head>
 <body>
 <div class="dashboard-shell">
@@ -32,7 +33,7 @@
         <div class="sidebar-user"><div class="avatar avatar-small">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</div><span><strong>{{ auth()->user()->name }}</strong><small>Guru JELITA</small></span></div>
     </aside>
     <main class="main-content">
-        <header class="topbar"><div class="breadcrumb"><a href="{{ route('dashboard.guru') }}">Dashboard</a><b>/</b><strong>{{ $section['title'] }}</strong></div><a class="back-home" href="{{ route('home') }}">Beranda</a><a class="section-top-user" href="{{ route('account.settings') }}" aria-label="Pengaturan akun {{ auth()->user()->name }}"><span class="avatar avatar-top">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</span><span><strong>{{ auth()->user()->name }}</strong><small>Guru</small></span><span class="chevron">⌄</span></a><form class="section-logout" method="POST" action="{{ route('auth.logout') }}">@csrf<button type="submit">Keluar</button></form></header>
+        <header class="topbar"><div class="breadcrumb"><a href="{{ route('dashboard.guru') }}">Dashboard</a><b>/</b><strong>{{ $section['title'] }}</strong></div><a class="back-home jelita-back-button" href="{{ route('home') }}">Kembali</a><a class="section-top-user" href="{{ route('account.settings') }}" aria-label="Pengaturan akun {{ auth()->user()->name }}"><span class="avatar avatar-top">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</span><span><strong>{{ auth()->user()->name }}</strong><small>Guru</small></span><span class="chevron">⌄</span></a><form class="section-logout" method="POST" action="{{ route('auth.logout') }}">@csrf<button type="submit">Keluar</button></form></header>
         <div class="content-wrap section-page section-page-{{ $bagian }}">
             <section class="welcome-row section-welcome"><div>@if (!in_array($bagian, ['siswa', 'kuis'], true))<div class="eyebrow"><span class="eyebrow-dot"></span>Dashboard Guru JELITA</div>@endif<h1>{{ $section['title'] }}</h1>@if (!in_array($bagian, ['siswa', 'kuis', 'pengaturan'], true))<p>{{ $section['description'] }}</p>@endif</div></section>
 

@@ -7,6 +7,7 @@
     <meta name="description" content="Coba simulasi perjalanan udara menuju paru-paru sebagai Body Explorer di mini game JELITA.">
     <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo-display.png') }}">
     <link rel="stylesheet" href="{{ asset('css/mini-game.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/mini-game.js') }}" defer></script>
     <title>Apa yang Terjadi pada Paru-Paruku? | JELITA</title>
@@ -25,7 +26,7 @@
                 <h1 id="introTitle">Apa yang Terjadi pada <em>Paru-Paruku?</em></h1>
                 <p>Coba berbagai kondisi udara dan lihat bagaimana pengaruhnya terhadap sistem pernapasanmu!</p>
                 <div class="guide-note"><span class="guide-avatar" aria-hidden="true">🧑‍🚀</span><span><strong>Halo, Body Explorer!</strong><small>Ayo ikuti perjalanan udara menuju paru-paru.</small></span></div>
-                <div class="intro-actions"><button class="button button-primary" id="startGame" type="button">Mulai Bermain</button><a class="text-link" href="{{ route('home') }}">Kembali ke Beranda</a></div>
+                <div class="intro-actions"><button class="button button-primary" id="startGame" type="button">Mulai Bermain</button><a class="text-link jelita-back-button" href="{{ route('home') }}">Kembali</a></div>
             </div>
             <div class="intro-art" aria-label="Ilustrasi paru-paru dan perjalanan udara"><div class="art-orbit"></div><div class="art-lungs" aria-hidden="true">🫁</div><span class="art-cloud cloud-one">✦</span><span class="art-cloud cloud-two">✧</span><div class="art-caption">Jelajahi jalur udara</div></div>
         </section>
@@ -78,7 +79,7 @@
         </section>
 
         <section class="game-screen result-screen" id="screen-result" data-screen="result" aria-labelledby="resultTitle" hidden>
-            <div class="result-confetti" aria-hidden="true">✦</div><span class="friendly-label">JELAJAH SELESAI</span><h1 id="resultTitle">Kamu Hebat!</h1><p class="result-intro">Kamu sudah mencoba semua kondisi udara.</p><div class="result-grid"><article class="result-card"><h2>Kondisi yang sudah dicoba</h2><ul id="resultConditions"></ul></article><article class="result-card"><h2>Yang sudah kamu pelajari</h2><p>Udara bergerak melalui hidung dan saluran pernapasan menuju paru-paru. Udara segar membantu tubuh memperoleh oksigen, sedangkan asap dapat mengganggu pernapasan. Yuk, jaga kesehatan sistem pernapasan!</p></article></div><div class="screen-actions result-actions"><button class="button button-primary" id="playAgain" type="button">Main Lagi</button><a class="small-button" href="{{ route('home') }}">Kembali ke Beranda</a></div>
+            <div class="result-confetti" aria-hidden="true">✦</div><span class="friendly-label">JELAJAH SELESAI</span><h1 id="resultTitle">Kamu Hebat!</h1><p class="result-intro">Kamu sudah mencoba semua kondisi udara.</p><div class="result-grid"><article class="result-card"><h2>Kondisi yang sudah dicoba</h2><ul id="resultConditions"></ul></article><article class="result-card"><h2>Yang sudah kamu pelajari</h2><p>Udara bergerak melalui hidung dan saluran pernapasan menuju paru-paru. Udara segar membantu tubuh memperoleh oksigen, sedangkan asap dapat mengganggu pernapasan. Yuk, jaga kesehatan sistem pernapasan!</p></article></div><div class="screen-actions result-actions"><button class="button button-primary" id="playAgain" type="button">Main Lagi</button><a class="small-button jelita-back-button" href="{{ route('home') }}">Kembali</a></div>
         </section>
     </main>
     <footer class="game-footer"><span>JELITA · Jelajahi Tubuh Kita</span><a href="{{ route('home') }}">Beranda</a></footer>

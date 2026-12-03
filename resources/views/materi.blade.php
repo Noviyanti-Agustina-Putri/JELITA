@@ -11,6 +11,7 @@ rr<!DOCTYPE html>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/materi.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
 </head>
 <body>
     <header class="materi-header">
@@ -19,7 +20,7 @@ rr<!DOCTYPE html>
         <a class="header-cta" href="{{ route('belajar') }}">Mulai belajar</a>
     </header>
     <main class="materi-main">
-        <div class="page-intro"><a class="back-link" href="{{ route('home') }}">Kembali ke beranda</a><p class="eyebrow"><i></i> MEDIA PEMBELAJARAN IPAS | KELAS VI SD</p><h1>Daftar Materi</h1><p class="intro-copy">Pelajari perjalanan udara, kualitas lingkungan, dan kebiasaan yang menjaga kesehatan pernapasan.</p></div>
+        <div class="page-intro"><a class="back-link jelita-back-button" href="{{ route('home') }}">Kembali</a><p class="eyebrow"><i></i> MEDIA PEMBELAJARAN IPAS | KELAS VI SD</p><h1>Daftar Materi</h1><p class="intro-copy">Pelajari perjalanan udara, kualitas lingkungan, dan kebiasaan yang menjaga kesehatan pernapasan.</p></div>
         <section class="topic-heading"><span class="topic-icon">A</span><div><small>IPAS KELAS VI SD</small><h2>Sistem Pernapasan Manusia</h2></div><span class="topic-count">3 bagian</span></section>
         <section class="lesson-grid" aria-label="Daftar bagian sistem pernapasan">
             <article class="lesson-card"><div class="card-top"><span class="lesson-number number-blue">A</span><span class="lesson-tag">Organ dan proses</span></div><h3>Begini Perjalanan Udara di Tubuhmu</h3><p>Mempelajari organ pernapasan, jalur udara, inspirasi dan ekspirasi, gerakan diafragma, serta pertukaran gas di alveoli.</p><ul><li>Materi pembelajaran</li><li>Eksplorasi proses bernapas</li><li>Rangkuman dan kuis</li></ul><a href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">Mulai Bagian A</a></article>
@@ -32,6 +33,6 @@ rr<!DOCTYPE html>
             <a href="{{ route('evaluasi-akhir') }}">Mulai evaluasi</a>
         </section>
     </main>
-    <footer class="materi-footer"><a class="footer-brand" href="{{ route('home') }}">JELITA</a><span>{{ date('Y') }} | Media Pembelajaran IPAS Kelas VI SD</span><a href="{{ route('dashboard.siswa') }}">Dashboard siswa</a><a href="{{ route('home') }}">Kembali ke beranda</a></footer>
+    <footer class="materi-footer"><a class="footer-brand" href="{{ route('home') }}">JELITA</a><span>{{ date('Y') }} | Media Pembelajaran IPAS Kelas VI SD</span><a href="{{ route('dashboard.siswa') }}">Dashboard siswa</a><a class="jelita-back-button" href="{{ route('home') }}">Kembali</a></footer>
 </body>
 </html>

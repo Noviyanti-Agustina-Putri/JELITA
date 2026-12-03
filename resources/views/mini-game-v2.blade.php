@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/belajar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/mini-game-v2.css') }}">
     <link rel="stylesheet" href="{{ asset('css/mini-game-v2-extra.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/mini-game-v2.js') }}" defer></script>
     <title>Apa yang Terjadi pada Paru-Paruku? | JELITA</title>
@@ -20,7 +21,7 @@
         <div class="mg-header-title"><strong>Mini Game</strong><span>Apa yang Terjadi pada Paru-Paruku?</span></div>
         <div class="mg-header-actions">
             <span class="mg-account">XP Mini Game · <b><span id="totalXp">0</span> XP</b></span>
-            <a class="mg-exit" href="{{ route('mini-game') }}">Semua Mini Game</a>
+            <a class="mg-exit jelita-back-button" href="{{ route('mini-game') }}">Kembali</a>
         </div>
     </header>
 
@@ -49,7 +50,7 @@
             </div>
             <div class="mg-selection-progress"><strong id="selectionProgress">0 dari 3 eksperimen selesai</strong><div class="mg-progress-track"><i id="selectionProgressFill"></i></div></div>
             <div class="mg-experiment-choices" id="experimentChoices" aria-live="polite"></div>
-            <a class="mg-selection-home" href="{{ route('home') }}">Kembali ke Beranda</a>
+            <a class="mg-selection-home jelita-back-button" href="{{ route('home') }}">Kembali</a>
         </section>
 
             <div class="mg-progress-head" id="progressHead" hidden>
@@ -102,9 +103,9 @@
         <section class="mg-completion" id="completionScreen" hidden aria-labelledby="completionTitle">
             <div class="mg-completion-mark" aria-hidden="true">🌟</div><span class="mg-eyebrow">SEMUA MISI SELESAI</span><h1 id="completionTitle">Kamu Hebat!</h1><p>Kamu telah menyelesaikan tiga eksperimen dan tantangannya.</p>
             <ul class="mg-completion-list" id="completedChallengeList"></ul><div class="mg-reward-card" id="rewardCard"></div>
-            <div class="mg-completion-actions"><button class="mg-secondary" id="replayGame" type="button">Pilih eksperimen lagi</button><a class="mg-secondary" href="{{ route('home') }}">Kembali ke Beranda</a></div>
+            <div class="mg-completion-actions"><button class="mg-secondary" id="replayGame" type="button">Pilih eksperimen lagi</button><a class="mg-secondary jelita-back-button" href="{{ route('home') }}">Kembali</a></div>
         </section>
     </main>
-    <footer class="mg-footer"><span>JELITA · Jelajahi Tubuh Kita</span><a href="{{ route('home') }}">Kembali ke Beranda</a></footer>
+    <footer class="mg-footer"><span>JELITA · Jelajahi Tubuh Kita</span><a class="jelita-back-button" href="{{ route('home') }}">Kembali</a></footer>
 </body>
 </html>

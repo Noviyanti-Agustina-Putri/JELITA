@@ -25,12 +25,13 @@ $memoryOrgans = [
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <link rel="stylesheet" href="{{ asset('css/memory-flip-card.css') }}?v={{ filemtime(public_path('css/memory-flip-card.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
     <script src="{{ asset('js/memory-flip-card.js') }}?v={{ filemtime(public_path('js/memory-flip-card.js')) }}" defer></script>
     <title>Memory Flip Card | JELITA</title>
 </head>
 <body>
 <header class="memory-header">
-    <a class="memory-back" href="{{ route('mini-game') }}" aria-label="Kembali ke daftar mini-game"><span aria-hidden="true">←</span> Daftar Mini Game</a>
+    <a class="memory-back jelita-back-button" href="{{ route('mini-game') }}" aria-label="Kembali ke daftar mini-game">Kembali</a>
     <a class="memory-brand" href="{{ route('home') }}"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA - Jelajahi Tubuh Kita"></a>
 </header>
 <main class="memory-main" id="memoryGame" data-model-base="{{ asset('models') }}" data-models='@json($memoryOrgans)'>
@@ -53,7 +54,7 @@ $memoryOrgans = [
     </section>
 
     <section class="game-screen" id="gameScreen" hidden aria-labelledby="gameTitle">
-        <div class="game-topline"><a href="{{ route('mini-game') }}" class="text-back">← Daftar Mini Game</a><button class="restart-button" id="restartGame" type="button">↻ Mulai Ulang</button></div>
+        <div class="game-topline"><a href="{{ route('mini-game') }}" class="text-back jelita-back-button">Kembali</a><button class="restart-button" id="restartGame" type="button">↻ Mulai Ulang</button></div>
         <div class="game-title-row"><div><span class="memory-kicker"><span></span> MODE SOLO · <b id="currentLevelName">MUDAH</b></span><h1 id="gameTitle">Memory Flip Card</h1></div><p>Ingat letak organ dan temukan semua pasangannya.</p></div>
         <div class="memory-stats" aria-live="polite">
             <div class="stat-chip"><span>Skor</span><strong id="scoreValue">0</strong></div>
@@ -71,7 +72,7 @@ $memoryOrgans = [
         <div class="result-medal" aria-hidden="true">★</div><span class="memory-kicker"><span></span> PERMAINAN SELESAI</span>
         <h2 id="resultTitle">HEBAT, KAMU BERHASIL!</h2><p>Semua pasangan organ berhasil ditemukan.</p>
         <div class="result-stats"><div><span>Skor akhir</span><strong id="finalScore">0</strong></div><div><span>Langkah</span><strong id="finalMoves">0</strong></div><div><span>Waktu</span><strong id="finalTime">00:00</strong></div><div><span>Akurasi</span><strong id="finalAccuracy">0%</strong></div></div>
-        <div class="result-actions"><button class="memory-primary" id="playAgain" type="button">Main Lagi</button><a class="memory-secondary" href="{{ route('mini-game') }}">Kembali ke Menu</a></div>
+        <div class="result-actions"><button class="memory-primary" id="playAgain" type="button">Main Lagi</button><a class="memory-secondary jelita-back-button" href="{{ route('mini-game') }}">Kembali</a></div>
     </section>
 </div>
 </body>

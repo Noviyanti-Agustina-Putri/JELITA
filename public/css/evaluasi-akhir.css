@@ -86,5 +86,10 @@ body{--bg:#fff;--blue:#6FA8DC;--pink:#F4A6B8;--blush:#FCE4EC;--teal:#8DD3C7;--ye
 .question-nav .nav-check,.question-nav .done .nav-check{display:none!important}
 #assessment-form .choice:has(input:checked){background:#eaf4fc;outline:2px solid var(--blue)}
 #assessment-form .choice input{accent-color:var(--blue)}
+.student,.back-button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:0 18px;border:1px solid #b9d9f2;border-radius:13px;background:#fff;color:#3f81bd;font-weight:900;text-decoration:none;box-shadow:0 4px 12px #6fa8dc18;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.student:hover,.back-button:hover{border-color:var(--blue);background:#eaf4fc;box-shadow:0 6px 15px #6fa8dc2b;transform:translateY(-1px)}
+.student:active,.back-button:active{transform:translateY(0)}
+.student:focus-visible,.back-button:focus-visible{outline:3px solid #6fa8dc66;outline-offset:3px}
+.top .student{color:#3f81bd}
 
 @media(prefers-reduced-motion:no-preference){.question-nav button,.choice,.button{transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}}

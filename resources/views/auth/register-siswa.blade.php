@@ -1,7 +1,7 @@
 @extends('auth.layout')
 @section('title', 'Aktifkan akun Siswa')
 @section('content')
-<a class="back-link back-button" href="{{ route('auth.siswa') }}">Kembali ke masuk Siswa</a>
+<a class="back-link back-button jelita-back-button" href="{{ route('auth.siswa') }}">Kembali</a>
 <p class="eyebrow">AKTIVASI AKUN SISWA</p>
 <h1>Aktifkan akunmu</h1>
 <p class="intro">Minta Guru mendaftarkan data dan memberikan kode aktivasi terlebih dahulu.</p>
