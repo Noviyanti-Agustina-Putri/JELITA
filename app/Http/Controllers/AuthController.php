@@ -8,6 +8,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -90,18 +92,17 @@ class AuthController extends Controller
         }
         $validated = $request->validate([
             'nisn' => ['required', 'string', 'digits:10'],
-            'password' => ['required', 'string'],
+            'kode_masuk' => ['required', 'string', 'max:20'],
         ], [
             'nisn.required' => 'Masukkan NISN.',
             'nisn.digits' => 'NISN harus terdiri dari 10 angka.',
-            'password.required' => 'Masukkan kata sandi.',
+            'kode_masuk.required' => 'Masukkan kode kelas.',
         ]);
 
-        $siswa = Siswa::where('nisn', $validated['nisn'])->first();
-        if (! $siswa || ! $siswa->password || ! Hash::check($validated['password'], $siswa->password)) {
-            return back()->withErrors(['nisn' => 'NISN atau kata sandi tidak sesuai.'])->onlyInput('nisn');
+        $siswa = Siswa::with('kelas')->where('nisn', $validated['nisn'])->first();
+        if (! $siswa || ! $siswa->password || ! $siswa->kelas || ! hash_equals($siswa->kelas->kode_masuk, trim($validated['kode_masuk']))) {
+            return back()->withErrors(['nisn' => 'NISN atau kode kelas tidak sesuai.'])->onlyInput('nisn');
         }
-
         Auth::logout();
         $request->session()->regenerate();
         $request->session()->put([
@@ -123,32 +124,33 @@ class AuthController extends Controller
             'nisn' => ['required', 'string', 'digits:10'],
             'kelas_id' => ['required', 'integer', 'exists:kelas,kelas_id'],
             'kode_masuk' => ['required', 'string', 'max:20'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
             'nama.required' => 'Nama lengkap wajib diisi.',
             'nisn.required' => 'NISN wajib diisi.',
             'nisn.digits' => 'NISN harus terdiri dari 10 angka.',
             'kelas_id.required' => 'Silakan pilih kelas.',
             'kelas_id.exists' => 'Kelas yang dipilih tidak tersedia.',
-            'kode_masuk.required' => 'Kode aktivasi yang diberikan Guru wajib diisi.',
-            'password.min' => 'Kata sandi minimal 8 karakter.',
-            'password.confirmed' => 'Konfirmasi kata sandi belum cocok.',
+            'kode_masuk.required' => 'Kode aktivasi wajib diisi.',
         ]);
-
-        $siswa = Siswa::where('nisn', $validated['nisn'])
-            ->where('kelas_id', $validated['kelas_id'])
-            ->where('nama', $validated['nama'])
-            ->where('kode_masuk', $validated['kode_masuk'])
-            ->whereNull('password')
-            ->first();
-
-        if (! $siswa) {
-            return back()->withErrors(['nisn' => 'Data siswa tidak cocok atau akunnya sudah diaktifkan. Periksa data dengan Guru.'])->withInput($request->except(['password', 'password_confirmation', 'kode_masuk']));
+        $kelas = Kelas::findOrFail($validated['kelas_id']);
+        if (! hash_equals($kelas->kode_masuk, trim($validated['kode_masuk']))) {
+            return back()->withErrors(['kode_masuk' => 'Kode aktivasi tidak sesuai dengan kelas yang dipilih.'])->withInput($request->except('kode_masuk'));
         }
-
-        $siswa->password = $validated['password'];
-        $siswa->save();
-
+        $existing = Siswa::where('nisn', $validated['nisn'])->first();
+        if ($existing) {
+            if ($existing->password || (int) $existing->kelas_id !== (int) $kelas->kelas_id || $existing->nama !== trim($validated['nama'])) {
+                return back()->withErrors(['nisn' => 'NISN sudah terdaftar atau data siswa tidak sesuai.'])->withInput($request->except('kode_masuk'));
+            }
+            $activated = Siswa::whereKey($existing->siswa_id)->whereNull('password')->update(['password' => Hash::make(Str::random(48))]);
+            if ($activated !== 1) return back()->withErrors(['nisn' => 'Akun sudah terdaftar. Silakan masuk.'])->withInput($request->except('kode_masuk'));
+            $siswa = $existing->fresh();
+        } else {
+            try {
+                $siswa = Siswa::create(['nama'=>trim($validated['nama']), 'nisn'=>$validated['nisn'], 'kelas_id'=>$kelas->kelas_id, 'kode_masuk'=>$kelas->kode_masuk, 'password'=>Str::random(48)]);
+            } catch (UniqueConstraintViolationException $error) {
+                return back()->withErrors(['nisn' => 'NISN sudah terdaftar. Silakan masuk.'])->withInput($request->except('kode_masuk'));
+            }
+        }
         Auth::logout();
         $request->session()->regenerate();
         $request->session()->put([

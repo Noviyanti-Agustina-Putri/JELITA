@@ -8,7 +8,7 @@
 <p class="intro">Yuk, lanjutkan petualangan belajarmu!</p>
 <form method="POST" action="{{ route('auth.siswa.login') }}" class="auth-form">@csrf
     <label for="nisn">NISN</label><input id="nisn" name="nisn" value="{{ old('nisn') }}" autocomplete="username" maxlength="20" inputmode="numeric" placeholder="Masukkan NISN" required autofocus>
-    <label for="password">Kata sandi</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required><button type="button" data-password-toggle="password" aria-pressed="false" aria-label="Tampilkan kata sandi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></button></div>
+    <label for="kode_masuk">Kode kelas</label><input id="kode_masuk" name="kode_masuk" maxlength="20" autocomplete="off" placeholder="Masukkan kode kelas" required>
     @if ($errors->any())<p class="form-error" role="alert">{{ $errors->first() }}</p>@endif
     <button class="submit-button student-submit" type="submit">Masuk</button>
 </form>

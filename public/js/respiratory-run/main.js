@@ -425,9 +425,9 @@ function continueAfterQuiz() {
     run.running=true;setHud();persist();
 }
 function persist() {
-    try{localStorage.setItem('jelita-respiratory-run-progress',JSON.stringify({version:2,correct:run.correct,wrong:run.wrong,found:run.found,organs:run.organs,itemCount:run.itemCount,hits:run.hits,checkpoints:run.checkpoints,chapter:run.chapter,chapterMeter:run.chapterMeter,totalMeter:run.totalMeter,checkpointIndex:run.checkpointIndex,nextSpawn:run.nextSpawn,lane:run.lane,lives:run.lives,chaser:run.chaser,used:run.used.map(s=>[...s]),completed:run.completed,savedAt:Date.now()}));run.lastSave=performance.now();}catch{}
+    try{localStorage.setItem(('jelita-respiratory-run-progress:' + document.body.dataset.progressOwner),JSON.stringify({version:2,correct:run.correct,wrong:run.wrong,found:run.found,organs:run.organs,itemCount:run.itemCount,hits:run.hits,checkpoints:run.checkpoints,chapter:run.chapter,chapterMeter:run.chapterMeter,totalMeter:run.totalMeter,checkpointIndex:run.checkpointIndex,nextSpawn:run.nextSpawn,lane:run.lane,lives:run.lives,chaser:run.chaser,used:run.used.map(s=>[...s]),completed:run.completed,savedAt:Date.now()}));run.lastSave=performance.now();}catch{}
 }
-function readSaved(){try{return JSON.parse(localStorage.getItem('jelita-respiratory-run-progress')||'null');}catch{return null;}}
+function readSaved(){try{return JSON.parse(localStorage.getItem(('jelita-respiratory-run-progress:' + document.body.dataset.progressOwner))||'null');}catch{return null;}}
 function resumeSaved(){
     const s=readSaved();if(!s||s.version!==2||s.completed||s.lives<1||s.chapter>2)return resetGame();
     run.running=false;run.paused=false;run.completed=false;run.chapter=s.chapter;run.chapterMeter=s.chapterMeter||0;run.totalMeter=s.totalMeter||0;run.checkpointIndex=Math.min(2,s.checkpointIndex||0);run.nextSpawn=s.nextSpawn||spawnSpacing;run.lane=Math.max(0,Math.min(2,s.lane??1));run.lives=Math.min(3,s.lives||3);run.hits=s.hits||0;run.chaser=Math.max(0,Math.min(.9,s.chaser||.24));run.correct=s.correct||0;run.wrong=s.wrong||0;run.checkpoints=s.checkpoints||0;run.organs=s.organs||0;run.itemCount=s.itemCount||0;run.found=Array.isArray(s.found)?s.found:[];run.used=Array.isArray(s.used)?s.used.map(items=>new Set(items)): [new Set(),new Set(),new Set()];
@@ -450,7 +450,7 @@ function finish(victory) {
 }
 function resetGame() {
     if(finishTimer)clearTimeout(finishTimer);finishTimer=0;run.finalSequence=null;
-    localStorage.removeItem('jelita-respiratory-run-progress');run.running=false;run.paused=false;run.completed=false;run.chapter=0;run.chapterMeter=0;run.totalMeter=0;run.checkpointIndex=0;run.nextSpawn=spawnSpacing;run.nextRecovery=180;run.lane=1;run.y=0;run.jumpVelocity=0;run.slide=0;run.lives=3;run.hits=0;run.chaser=.24;run.correct=0;run.wrong=0;run.checkpoints=0;run.organs=0;run.itemCount=0;run.found=[];run.used=[new Set(),new Set(),new Set()];$('continueSaved').hidden=true;
+    localStorage.removeItem(('jelita-respiratory-run-progress:' + document.body.dataset.progressOwner));run.running=false;run.paused=false;run.completed=false;run.chapter=0;run.chapterMeter=0;run.totalMeter=0;run.checkpointIndex=0;run.nextSpawn=spawnSpacing;run.nextRecovery=180;run.lane=1;run.y=0;run.jumpVelocity=0;run.slide=0;run.lives=3;run.hits=0;run.chaser=.24;run.correct=0;run.wrong=0;run.checkpoints=0;run.organs=0;run.itemCount=0;run.found=[];run.used=[new Set(),new Set(),new Set()];$('continueSaved').hidden=true;
     for(const item of run.items)obstacles.remove(item);run.items=[];
     $('resultScreen').hidden=true;$('startScreen').hidden=true;$('characterScreen').hidden=true;$('instructionsScreen').hidden=true;$('gameHud').hidden=false;$('pauseButton').disabled=false;player.position.set(0,0,0);player.rotation.set(0,0,0);player.scale.set(1,1,1);player.visible=true;player.userData.stumbleUntil=0;if(playerModel){playerModel.visible=selectedCharacter==='girl';playerModel.rotation.set(0,Math.PI,0);}if(boyModel)boyModel.visible=selectedCharacter==='boy';if(lizard){lizard.position.set(0,0,3.3);lizard.rotation.set(0,Math.PI,0);}configureChapter(0);run.running=true;run.lastTime=performance.now();setHud();
 }
