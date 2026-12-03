@@ -31,7 +31,7 @@
             <a class="nav-item" href="{{ url('/') }}"><span class="nav-icon">⌂</span>Kembali ke Beranda</a>
         </nav>
         <div class="sidebar-help"><span class="help-art">☁</span><strong>Media siap digunakan</strong><p>Materi JELITA tersedia untuk mendampingi kegiatan belajar.</p><a href="{{ route('belajar') }}">Buka media belajar</a></div>
-        <div class="sidebar-user"><div class="avatar avatar-small">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</div><span><strong>{{ auth()->user()->name }}</strong><small>Guru JeLiTa</small></span></div>
+        <div class="sidebar-user"><div class="avatar avatar-small">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</div><span><strong>{{ auth()->user()->name }}</strong><small>Guru JELITA</small></span></div>
     </aside>
     <main class="main-content">
         <header class="topbar"><div class="breadcrumb"><a href="{{ route('dashboard.guru') }}">Dashboard</a><b>/</b><strong>{{ $section['title'] }}</strong></div><a class="back-home" href="{{ url('/') }}">Beranda</a><div class="top-actions"><div class="avatar avatar-top">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</div><div class="top-user"><span><strong>{{ auth()->user()->name }}</strong><small>Guru</small></span></div><form method="POST" action="{{ route('auth.logout') }}">@csrf<button class="back-home" type="submit">Keluar</button></form></div></header>

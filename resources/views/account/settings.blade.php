@@ -1,7 +1,7 @@
 @extends('auth.layout')
 @section('title', 'Pengaturan Akun')
 @section('content')
-<a class="back-link" href="{{ $role === 'guru' ? route('dashboard.guru') : route('dashboard.siswa') }}">← Kembali ke dashboard</a>
+<a class="back-link back-button" href="{{ $role === 'guru' ? route('dashboard.guru') : route('dashboard.siswa') }}">Kembali ke dashboard</a>
 <p class="eyebrow">PENGATURAN AKUN {{ strtoupper($role) }}</p>
 <h1>Perbarui akun</h1>
 <p class="intro">Verifikasi dengan kata sandi saat ini sebelum menyimpan perubahan.</p>

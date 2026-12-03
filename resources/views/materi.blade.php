@@ -29,7 +29,7 @@ rr<!DOCTYPE html>
         <section class="final-evaluation" aria-labelledby="final-evaluation-title">
             <div class="evaluation-mark" aria-hidden="true">✓</div>
             <div class="evaluation-copy"><p class="eyebrow">SETELAH MENYELESAIKAN MATERI</p><h2 id="final-evaluation-title">Evaluasi Akhir Bab 2</h2><p>Uji pemahamanmu tentang organ pernapasan, kualitas udara, dan kebiasaan yang menjaga kesehatan tubuh.</p><span>15 soal pilihan ganda</span></div>
-            <a href="{{ route('evaluasi-akhir') }}">Mulai evaluasi <span aria-hidden="true">→</span></a>
+            <a href="{{ route('evaluasi-akhir') }}">Mulai evaluasi</a>
         </section>
     </main>
     <footer class="materi-footer"><a class="footer-brand" href="{{ route('home') }}">JELITA</a><span>{{ date('Y') }} | Media Pembelajaran IPAS Kelas VI SD</span><a href="{{ route('dashboard.siswa') }}">Dashboard siswa</a><a href="{{ route('home') }}">Kembali ke beranda</a></footer>

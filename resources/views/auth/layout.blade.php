@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
@@ -12,12 +12,17 @@
     <title>@yield('title') - JELITA</title>
 </head>
 <body>
+<div class="auth-decor auth-decor-blue" aria-hidden="true"></div>
+<div class="auth-decor auth-decor-pink" aria-hidden="true"></div>
+<div class="auth-decor auth-decor-blush" aria-hidden="true"></div>
+<div class="auth-decor auth-decor-teal" aria-hidden="true"></div>
+<div class="auth-decor auth-decor-yellow" aria-hidden="true"></div>
 <main class="auth-shell">
-    <a class="auth-brand" href="{{ route('home') }}"><img src="{{ asset('img/jelita-logo.png') }}" alt="JELITA - Jelajahi Tubuh Kita"></a>
+    <a class="auth-brand" href="{{ route('landing.login') }}"><img src="{{ asset('img/jelita-logo.png') }}" alt="JELITA - Jelajahi Tubuh Kita"></a>
     <section class="auth-card">
         @yield('content')
     </section>
-    <footer>JELITA · Media Pembelajaran IPAS Kelas VI SD</footer>
+    <footer>JELITA &middot; Media Pembelajaran IPAS Kelas VI SD</footer>
 </main>
 <script>
 document.querySelectorAll('[data-password-toggle]').forEach((button) => {
@@ -25,7 +30,7 @@ document.querySelectorAll('[data-password-toggle]').forEach((button) => {
         const input = document.getElementById(button.dataset.passwordToggle);
         const showing = input.type === 'password';
         input.type = showing ? 'text' : 'password';
-        button.textContent = showing ? 'Sembunyikan' : 'Tampilkan';
+        button.setAttribute('aria-label', showing ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
         button.setAttribute('aria-pressed', String(showing));
     });
 });

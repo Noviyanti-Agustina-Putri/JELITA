@@ -28,7 +28,7 @@
                             <span class="subtopic-number">{{ strtoupper($key) }}</span>
                             <span class="subtopic-name"><small>BAGIAN {{ strtoupper($key) }}</small><strong>{{ $section['title'] }}</strong></span>
                             @if ($bagian === $key)<span class="current-marker" aria-label="Sedang dipelajari">Aktif</span>@endif
-                        </a>
+</a>
                         @if ($bagian === $key)
                         <div class="activity-list" aria-label="Aktivitas Bagian {{ strtoupper($key) }}">
                             @foreach (['materi' => 'Materi', 'eksplorasi' => 'Eksplorasi', 'rangkuman' => 'Rangkuman', 'kuis' => 'Kuis'] as $activityKey => $activityLabel)
@@ -39,7 +39,7 @@
                     </div>
                     @endforeach
                 </div>
-                <a class="final-assessment-link" href="{{ route('evaluasi-akhir') }}"><span class="activity-icon" aria-hidden="true">E</span><span><strong>Evaluasi Akhir</strong><small>Uji pemahaman seluruh bab</small></span><span class="assessment-arrow" aria-hidden="true">→</span></a>
+                <a class="final-assessment-link" href="{{ route('evaluasi-akhir') }}"><span class="activity-icon" aria-hidden="true">E</span><span><strong>Evaluasi Akhir</strong><small>Uji pemahaman seluruh bab</small></span></a>
             </nav>
             <div class="sidebar-bottom">
                 <div class="xp-card"><span class="xp-icon" aria-hidden="true">XP</span><span><small>Total XP</small><strong id="totalXp">{{ number_format($totalXp, 0, ',', '.') }} XP</strong></span></div>

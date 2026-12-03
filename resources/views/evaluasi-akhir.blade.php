@@ -3,15 +3,15 @@
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}"><meta name="theme-color" content="#F2F7F2">
-    <title>Evaluasi Akhir — Bab 2: Tarik dan Embuskan | JeLiTa</title>
+    <title>Evaluasi Akhir — Bab 2: Tarik dan Embuskan | JELITA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/evaluasi-akhir.css') }}">
 </head>
 <body>
-<header class="top"><a href="{{ route('dashboard.siswa') }}" class="brand"><img src="{{ asset('img/jelita-logo.png') }}" alt="JeLiTa"><span>Ruang Belajar JeLiTa</span></a><a class="student" href="{{ route('dashboard.siswa') }}">Kembali ke dashboard</a></header>
+<header class="top"><a href="{{ route('dashboard.siswa') }}" class="brand"><img src="{{ asset('img/jelita-logo.png') }}" alt="JELITA"><span>Ruang Belajar JELITA</span></a><a class="student" href="{{ route('dashboard.siswa') }}">Kembali ke dashboard</a></header>
 <main class="wrap">
-    <a class="back" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">← Kembali ke materi</a>
+    <a class="back back-button" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">Kembali ke materi</a>
     @if ($hasil)
         @php($answers = json_decode($hasil->answers, true) ?? [])
         <section class="result-card">

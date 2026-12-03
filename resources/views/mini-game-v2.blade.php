@@ -12,11 +12,11 @@
     <link rel="stylesheet" href="{{ asset('css/mini-game-v2-extra.css') }}">
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/mini-game-v2.js') }}" defer></script>
-    <title>Apa yang Terjadi pada Paru-Paruku? | JeLiTa</title>
+    <title>Apa yang Terjadi pada Paru-Paruku? | JELITA</title>
 </head>
 <body data-model-url="{{ asset('models/lung-anatomy-3d-model.glb') }}" data-alveolus-model-url="{{ asset('models/alveolus.glb') }}" data-bronchioles-model-url="{{ asset('models/bronkiolus.glb') }}" data-diaphragm-model-url="{{ asset('models/diafragma.glb') }}">
     <header class="mg-header">
-        <a class="mg-logo" href="{{ route('home') }}" aria-label="Kembali ke beranda JeLiTa"><img src="{{ asset('img/jelita-logo.png') }}" alt="JeLiTa"></a>
+        <a class="mg-logo" href="{{ route('home') }}" aria-label="Kembali ke beranda JELITA"><img src="{{ asset('img/jelita-logo.png') }}" alt="JELITA"></a>
         <div class="mg-header-title"><strong>Mini Game</strong><span>Apa yang Terjadi pada Paru-Paruku?</span></div>
         <div class="mg-header-actions">
             <span class="mg-account">XP Mini Game · <b><span id="totalXp">0</span> XP</b></span>
@@ -32,7 +32,7 @@
                 <p>Jelajahi perjalanan udara dan cari tahu bagaimana udara bersih serta asap memengaruhi sistem pernapasan.</p>
                 <div class="mg-mission-list"><span><b>1</b> Udara Segar</span><span><b>2</b> Asap Pembakaran</span><span><b>3</b> Asap Rokok</span></div>
                 <div class="mg-control-note"><strong>Cara bermain</strong><span>Seret kelompok partikel ke titik hidung pada model 3D, jelajahi nama organ, lalu selesaikan tantangan tiap eksperimen.</span></div>
-                <button class="mg-primary" id="startGame" type="button">Mulai Permainan <span aria-hidden="true">→</span></button>
+                <button class="mg-primary" id="startGame" type="button">Mulai Permainan</button>
             </div>
             <div class="mg-intro-visual">
                 <div class="mg-visual-orbit"></div><span class="mg-big-lungs" aria-hidden="true">🫁</span>
@@ -67,8 +67,8 @@
                 </aside>
 
                 <section class="mg-anatomy-panel" aria-label="Model 3D anatomi dan penjelasan organ">
-                    <div class="mg-panel-heading"><div><span class="mg-eyebrow">ANATOMI INTERAKTIF</span><h2>Jelajahi sistem pernapasan</h2></div><span class="mg-model-badge">Model 3D JeLiTa</span></div>
-                    <div class="mg-model-wrap anatomy-viewer-wrap" id="gameViewerWrap"><model-viewer id="gameModel" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="0.25" shadow-intensity="0.25" camera-orbit="0deg 75deg auto" alt="Model 3D anatomi sistem pernapasan JeLiTa"></model-viewer><svg class="airflow-route-overlay" id="airflowRouteOverlay" aria-hidden="true" preserveAspectRatio="none"><path class="airflow-stream-base" data-flow-path="0"></path><path class="airflow-stream-glint" data-flow-path="0"></path><path class="airflow-stream-base" data-flow-path="1"></path><path class="airflow-stream-glint" data-flow-path="1"></path><g id="routeParticles"></g></svg><p class="model-loading" id="modelLoadingMessage" role="status" aria-live="polite">Memuat model anatomi 3D JeLiTa...</p><div class="mg-model-fallback" id="modelFallback" hidden><span aria-hidden="true">🫁</span><strong>Model 3D belum termuat</strong><small>Periksa koneksi, lalu muat ulang halaman.</small></div><div class="mg-camera-tag">Geser untuk memutar · cubit untuk zoom</div></div>
+                    <div class="mg-panel-heading"><div><span class="mg-eyebrow">ANATOMI INTERAKTIF</span><h2>Jelajahi sistem pernapasan</h2></div><span class="mg-model-badge">Model 3D JELITA</span></div>
+                    <div class="mg-model-wrap anatomy-viewer-wrap" id="gameViewerWrap"><model-viewer id="gameModel" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="0.25" shadow-intensity="0.25" camera-orbit="0deg 75deg auto" alt="Model 3D anatomi sistem pernapasan JELITA"></model-viewer><svg class="airflow-route-overlay" id="airflowRouteOverlay" aria-hidden="true" preserveAspectRatio="none"><path class="airflow-stream-base" data-flow-path="0"></path><path class="airflow-stream-glint" data-flow-path="0"></path><path class="airflow-stream-base" data-flow-path="1"></path><path class="airflow-stream-glint" data-flow-path="1"></path><g id="routeParticles"></g></svg><p class="model-loading" id="modelLoadingMessage" role="status" aria-live="polite">Memuat model anatomi 3D JELITA...</p><div class="mg-model-fallback" id="modelFallback" hidden><span aria-hidden="true">🫁</span><strong>Model 3D belum termuat</strong><small>Periksa koneksi, lalu muat ulang halaman.</small></div><div class="mg-camera-tag">Geser untuk memutar · cubit untuk zoom</div></div>
                     <div class="mg-camera-actions"><button type="button" id="cameraOverview">Tampilan paru-paru</button><button type="button" id="cameraReset">Reset kamera</button></div>
                     <div class="mg-organ-explorer-wrap"><div class="mg-organ-heading"><div><span class="mg-eyebrow">EKSPLORASI ORGAN</span><h3>Pilih organ untuk melihat fungsinya</h3></div></div>
                         <div class="respiratory-exploration-list mg-organ-choices" id="gameOrganChoices" aria-label="Pilih organ pernapasan"></div>
@@ -86,17 +86,17 @@
                     <div class="mg-drag-area" id="dragArea"><button type="button" id="particleGroup" class="mg-particle-group" aria-label="Seret kelompok partikel udara"><span>●</span><span>●</span><span>●</span><b id="particleLabel">Udara segar</b></button><small>Seret kelompok ini ke titik target Hidung pada model 3D.</small></div>
                     <div class="mg-action-feedback" id="actionFeedback" role="status" hidden></div>
                     <div class="mg-challenge" id="challengePanel" hidden></div>
-                    <div class="mg-action-bottom"><button type="button" id="repeatAnimation" class="mg-secondary" hidden>Ulangi Animasi</button><button type="button" id="continueChallenge" class="mg-primary" hidden>Lanjutkan <span aria-hidden="true">→</span></button></div>
+                    <div class="mg-action-bottom"><button type="button" id="repeatAnimation" class="mg-secondary" hidden>Ulangi Animasi</button><button type="button" id="continueChallenge" class="mg-primary" hidden>Lanjutkan</button></div>
                 </aside>
             </section>
 
             <section class="mg-decision-panel" id="animationDecision" hidden aria-labelledby="decisionTitle">
                 <div class="mg-decision-icon" aria-hidden="true">✦</div><span class="mg-eyebrow">PERJALANAN PARTIKEL SELESAI</span><h2 id="decisionTitle">Kamu sudah melihat jalur udara!</h2><p>Pilih untuk melihat animasi sekali lagi atau lanjut ke tantangan.</p>
-                <div><button type="button" class="mg-secondary" id="backToSelectionDecision">Pilih Eksperimen Lain</button><button type="button" class="mg-secondary" id="replayDecision">Ulangi Animasi</button><button type="button" class="mg-primary" id="continueDecision">Lanjutkan <span aria-hidden="true">→</span></button></div>
+                <div><button type="button" class="mg-secondary" id="backToSelectionDecision">Pilih Eksperimen Lain</button><button type="button" class="mg-secondary" id="replayDecision">Ulangi Animasi</button><button type="button" class="mg-primary" id="continueDecision">Lanjutkan</button></div>
             </section>
 
             <section class="mg-success-panel" id="challengeSuccess" hidden aria-labelledby="successTitle">
-                <div class="mg-success-icon" aria-hidden="true">✓</div><span class="mg-eyebrow">TANTANGAN SELESAI</span><h2 id="successTitle">Hebat, Body Explorer!</h2><p id="successCopy"></p><div class="mg-earned-xp" id="earnedXp" hidden>+50 XP · hadiah sudah masuk ke akunmu</div><button type="button" class="mg-primary" id="continueAfterChallenge">Lanjutkan <span aria-hidden="true">→</span></button>
+                <div class="mg-success-icon" aria-hidden="true">✓</div><span class="mg-eyebrow">TANTANGAN SELESAI</span><h2 id="successTitle">Hebat, Body Explorer!</h2><p id="successCopy"></p><div class="mg-earned-xp" id="earnedXp" hidden>+50 XP · hadiah sudah masuk ke akunmu</div><button type="button" class="mg-primary" id="continueAfterChallenge">Lanjutkan</button>
             </section>
 
         <section class="mg-completion" id="completionScreen" hidden aria-labelledby="completionTitle">
@@ -105,6 +105,6 @@
             <div class="mg-completion-actions"><button class="mg-secondary" id="replayGame" type="button">Pilih eksperimen lagi</button><a class="mg-secondary" href="{{ route('home') }}">Kembali ke Beranda</a></div>
         </section>
     </main>
-    <footer class="mg-footer"><span>JeLiTa · Jelajahi Tubuh Kita</span><a href="{{ route('home') }}">Kembali ke Beranda</a></footer>
+    <footer class="mg-footer"><span>JELITA · Jelajahi Tubuh Kita</span><a href="{{ route('home') }}">Kembali ke Beranda</a></footer>
 </body>
 </html>

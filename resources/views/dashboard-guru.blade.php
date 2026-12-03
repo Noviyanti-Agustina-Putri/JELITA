@@ -29,8 +29,8 @@
             <a class="nav-item" href="{{ route('account.settings') }}"><span class="nav-icon">◎</span>Akun Saya</a>
             <a class="nav-item" href="{{ url('/') }}"><span class="nav-icon">⌂</span>Kembali ke Beranda</a>
         </nav>
-        <div class="sidebar-help"><span class="help-art">☁</span><strong>Media siap digunakan</strong><p>Materi JELITA tersedia untuk mendampingi kegiatan belajar.</p><a href="{{ route('belajar') }}">Buka media belajar </a></div>
-        <div class="sidebar-user"><div class="avatar avatar-small">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</div><span><strong>{{ auth()->user()->name }}</strong><small>Guru JeLiTa</small></span><form method="POST" action="{{ route('auth.logout') }}">@csrf<button class="more" type="submit" aria-label="Keluar">Keluar</button></form></div>
+        <div class="sidebar-help"><span class="help-art">☁</span><strong>Media siap digunakan</strong><p>Materi JELITA tersedia untuk mendampingi kegiatan belajar.</p><a href="{{ route('belajar') }}">Buka media belajar</a></div>
+        <div class="sidebar-user"><div class="avatar avatar-small">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</div><span><strong>{{ auth()->user()->name }}</strong><small>Guru JELITA</small></span><form method="POST" action="{{ route('auth.logout') }}">@csrf<button class="more" type="submit" aria-label="Keluar">Keluar</button></form></div>
     </aside>
 
     <main class="main-content" id="dashboard">
@@ -60,7 +60,7 @@
                     <div><h2 id="assessment-dashboard-title">Rekap Nilai Evaluasi Siswa</h2><p>Nilai evaluasi akhir Bab 2 · Kelas {{ $selectedKelas?->nama_kelas ?? 'belum tersedia' }}</p></div>
                     <div class="assessment-dashboard-actions">
                         <form method="GET" action="{{ route('dashboard.guru') }}" class="class-filter"><label for="dashboard-kelas">Pilih kelas</label><select id="dashboard-kelas" name="kelas_id" onchange="this.form.submit()">@forelse ($kelasList as $kelas)<option value="{{ $kelas->kelas_id }}" @selected($selectedKelas && $selectedKelas->kelas_id === $kelas->kelas_id)>{{ $kelas->nama_kelas }}</option>@empty<option value="">Belum ada kelas</option>@endforelse</select></form>
-                        <a class="assessment-export-button" href="{{ route('dashboard.guru.evaluasi.export', $selectedKelas ? ['kelas_id' => $selectedKelas->kelas_id] : []) }}"><span aria-hidden="true">↓</span> Ekspor Nilai ke Excel</a>
+                        <a class="assessment-export-button" href="{{ route('dashboard.guru.evaluasi.export', $selectedKelas ? ['kelas_id' => $selectedKelas->kelas_id] : []) }}">Ekspor Nilai ke Excel</a>
                     </div>
                 </div>
                 <div class="assessment-summary-cards">

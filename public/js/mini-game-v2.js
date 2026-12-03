@@ -75,7 +75,7 @@
             title: 'Udara Segar', particle: 'Udara segar', color: 'fresh',
             instruction: 'Seret kelompok partikel udara segar ke titik Hidung pada model 3D.',
             guide: 'Ayo ikuti udara bersih! Seret partikel ke hidung. Setelah itu, amati jalur udara sampai alveolus.',
-            hint: 'Jalur udara: hidung → faring → laring → trakea → bronkus → bronkiolus → alveolus.',
+            hint: 'Jalur udara: hidung, faring, laring, trakea, bronkus, bronkiolus, alveolus.',
             explanation: 'Di alveolus, oksigen berpindah ke darah dan karbon dioksida berpindah dari darah untuk dikeluarkan.',
         },
         2: {
@@ -493,7 +493,7 @@
         $('taskStatusText').textContent = 'Partikel tiba di paru-paru';
         $('guideTitle').textContent = 'Partikel sampai di paru-paru!';
         $('guideDialogue').textContent = experimentContent[game.experiment].explanation;
-        $('guideHint').textContent = 'Jalur udara mengikuti titik organ pada model 3D JeLiTa. Kamu bisa memutar model dan memperbesar tampilannya.';
+        $('guideHint').textContent = 'Jalur udara mengikuti titik organ pada model 3D JELITA. Kamu bisa memutar model dan memperbesar tampilannya.';
         if (model) model.cameraOrbit = '0deg 75deg 68%';
         try {
             if (saveWhenDone && !game.state.experiments[game.experiment].airflow_completed) {
@@ -623,7 +623,7 @@
         const reward = Number(response.reward || 0);
         $('earnedXp').hidden = reward !== 50;
         if (reward === 50) $('earnedXp').textContent = '+50 XP · tersimpan di perangkat ini';
-        $('continueAfterChallenge').textContent = response.state?.completed ? 'Lihat Hasil Akhir →' : 'Pilih Eksperimen Lain →';
+        $('continueAfterChallenge').textContent = response.state?.completed ? 'Lihat Hasil Akhir' : 'Pilih Eksperimen Lain';
         $('playScreen').hidden = true;
         showOnly('challengeSuccess');
         updateProgress();
@@ -671,7 +671,7 @@
     });
     model?.addEventListener('progress', (event) => {
         const percent = Math.round((event.detail?.totalProgress ?? 0) * 100);
-        if (percent > 0 && percent < 100) $('modelLoadingMessage').textContent = `Memuat model anatomi 3D JeLiTa... ${percent}%`;
+        if (percent > 0 && percent < 100) $('modelLoadingMessage').textContent = `Memuat model anatomi 3D JELITA... ${percent}%`;
     });
     model?.addEventListener('error', () => {
         modelReady = false;
@@ -748,7 +748,7 @@
         showOnly('experimentSelectScreen');
     });
     updateProgress();
-    $('startGame').textContent = game.state.completed ? 'Lihat Semua Eksperimen →' : 'Pilih Eksperimen →';
+    $('startGame').textContent = game.state.completed ? 'Lihat Semua Eksperimen' : 'Pilih Eksperimen';
     renderExperimentSelection();
     showOnly('experimentSelectScreen');
 })();

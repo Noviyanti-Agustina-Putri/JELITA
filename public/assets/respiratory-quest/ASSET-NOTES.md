@@ -17,7 +17,7 @@
 
 The visual is simplified for a Grade V learning game and is not a clinical illustration.
 
-## Reused JeLiTa GLB models
+## Reused JELITA GLB models
 
 The project audit found 11 `.glb` files in `public/models` and no `.gltf` files. The organ-named assets are `hidung.glb`, `faring.glb`, `laring.glb`, `trakea.glb`, `bronkiolus.glb`, `alveolus.glb`, `diafragma.glb`, `paru_paru_kanan.glb`, and `paru_paru_kiri.glb`; `lung-anatomy-3d-model.glb` and `lungs_3d_model.glb` are also present. Inspection found one mesh and one material in each model, with no embedded animations. The generic mesh/material names mean separate internal organ parts are not available for independent selection.
 

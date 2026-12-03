@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#F5FAFF">
-    <meta name="description" content="Coba simulasi perjalanan udara menuju paru-paru sebagai Body Explorer di mini game JeLiTa.">
+    <meta name="description" content="Coba simulasi perjalanan udara menuju paru-paru sebagai Body Explorer di mini game JELITA.">
     <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo.png') }}">
     <link rel="stylesheet" href="{{ asset('css/mini-game.css') }}">
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/mini-game.js') }}" defer></script>
-    <title>Apa yang Terjadi pada Paru-Paruku? | JeLiTa</title>
+    <title>Apa yang Terjadi pada Paru-Paruku? | JELITA</title>
 </head>
 <body data-lung-model="{{ asset('models/lung-anatomy-3d-model.glb') }}">
     <header class="game-header">
-        <a class="game-brand" href="{{ route('home') }}"><img src="{{ asset('img/jelita-logo.png') }}" alt="JeLiTa, Jelajahi Tubuh Kita"></a>
-        <nav aria-label="Navigasi mini game"><a href="{{ route('home') }}">← Beranda</a><span>Mini Game</span></nav>
+        <a class="game-brand" href="{{ route('home') }}"><img src="{{ asset('img/jelita-logo.png') }}" alt="JELITA, Jelajahi Tubuh Kita"></a>
+        <nav aria-label="Navigasi mini game"><a href="{{ route('home') }}">Beranda</a><span>Mini Game</span></nav>
     </header>
     <main class="game-shell">
         <div class="game-topline"><span class="game-kicker">BODY EXPLORER</span><div id="progressSummary" class="progress-summary" aria-live="polite">Siap menjelajah</div></div>
@@ -25,7 +25,7 @@
                 <h1 id="introTitle">Apa yang Terjadi pada <em>Paru-Paruku?</em></h1>
                 <p>Coba berbagai kondisi udara dan lihat bagaimana pengaruhnya terhadap sistem pernapasanmu!</p>
                 <div class="guide-note"><span class="guide-avatar" aria-hidden="true">🧑‍🚀</span><span><strong>Halo, Body Explorer!</strong><small>Ayo ikuti perjalanan udara menuju paru-paru.</small></span></div>
-                <div class="intro-actions"><button class="button button-primary" id="startGame" type="button">Mulai Bermain <span aria-hidden="true">→</span></button><a class="text-link" href="{{ route('home') }}">Kembali ke Beranda</a></div>
+                <div class="intro-actions"><button class="button button-primary" id="startGame" type="button">Mulai Bermain</button><a class="text-link" href="{{ route('home') }}">Kembali ke Beranda</a></div>
             </div>
             <div class="intro-art" aria-label="Ilustrasi paru-paru dan perjalanan udara"><div class="art-orbit"></div><div class="art-lungs" aria-hidden="true">🫁</div><span class="art-cloud cloud-one">✦</span><span class="art-cloud cloud-two">✧</span><div class="art-caption">Jelajahi jalur udara</div></div>
         </section>
@@ -33,14 +33,14 @@
         <section class="game-screen" id="screen-choose" data-screen="choose" aria-labelledby="chooseTitle" hidden>
             <div class="screen-heading"><span class="friendly-label">LANGKAH 1 · PILIH KONDISI</span><h1 id="chooseTitle">Udara seperti apa yang ingin kamu coba?</h1><p>Pilih satu kondisi untuk memulai simulasi. Kamu akan mencoba ketiganya.</p></div>
             <div class="condition-grid" id="conditionGrid" role="group" aria-label="Pilihan kondisi udara"></div>
-            <div class="screen-actions"><button class="button button-primary" id="beginSimulation" type="button" disabled>Mulai Simulasi <span aria-hidden="true">→</span></button><span class="selection-help" id="selectionHelp">Pilih satu kartu terlebih dahulu.</span></div>
+            <div class="screen-actions"><button class="button button-primary" id="beginSimulation" type="button" disabled>Mulai Simulasi</button><span class="selection-help" id="selectionHelp">Pilih satu kartu terlebih dahulu.</span></div>
         </section>
 
         <section class="game-screen" id="screen-simulation" data-screen="simulation" aria-labelledby="simulationTitle" hidden>
             <div class="screen-heading simulation-heading"><div><span class="friendly-label">LANGKAH 2 · AMATI PERJALANAN UDARA</span><h1 id="simulationTitle">Simulasi Pernapasan</h1></div><span class="condition-pill" id="simulationCondition"></span></div>
             <div class="simulation-grid">
-                <article class="model-card"><div class="card-heading"><div><span class="friendly-label">MODEL 3D</span><h2>Paru-paru manusia</h2></div><span class="rotate-hint">↻ Putar · cubit untuk zoom</span></div>
-                    <div class="model-stage"><model-viewer id="lungModel" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D paru-paru manusia JeLiTa"></model-viewer><div class="model-fallback" id="modelFallback" hidden><span aria-hidden="true">🫁</span><strong>Model 3D belum dapat dimuat</strong><small>Diagram jalur udara tetap bisa kamu ikuti.</small></div></div>
+                <article class="model-card"><div class="card-heading"><div><span class="friendly-label">MODEL 3D</span><h2>Paru-paru manusia</h2></div><span class="rotate-hint">Geser untuk memutar · cubit untuk zoom</span></div>
+                    <div class="model-stage"><model-viewer id="lungModel" camera-controls interaction-prompt="auto" touch-action="pan-y" environment-image="neutral" exposure="1" shadow-intensity="0.35" camera-orbit="0deg 75deg auto" alt="Model 3D paru-paru manusia JELITA"></model-viewer><div class="model-fallback" id="modelFallback" hidden><span aria-hidden="true">🫁</span><strong>Model 3D belum dapat dimuat</strong><small>Diagram jalur udara tetap bisa kamu ikuti.</small></div></div>
                     <div class="camera-actions"><button class="small-button" id="frontCamera" type="button">Tampilan depan</button><button class="small-button" id="resetCamera" type="button">Reset tampilan</button></div>
                 </article>
                 <article class="airflow-card" id="airflowCard"><div class="card-heading"><div><span class="friendly-label">SKEMA ALUR UDARA</span><h2>Ikuti jalurnya</h2></div><span class="illustration-label">Skema ilustratif</span></div>
@@ -59,13 +59,13 @@
                     <p class="impact-note" id="impactNote" hidden>Ilustrasi dampak paparan. Perubahan ini bukan kerusakan instan.</p>
                 </article>
             </div>
-            <div class="simulation-controls"><div class="simulation-status" id="simulationStatus" aria-live="polite">Animasi sedang berjalan</div><div class="control-buttons"><button class="small-button" id="pauseSimulation" type="button">Jeda</button><button class="small-button" id="resumeSimulation" type="button" hidden>Lanjut</button><button class="small-button" id="replaySimulation" type="button">Putar Ulang Simulasi</button></div><button class="button button-primary" id="toExplanation" type="button" hidden>Lanjut ke Penjelasan <span aria-hidden="true">→</span></button></div>
+            <div class="simulation-controls"><div class="simulation-status" id="simulationStatus" aria-live="polite">Animasi sedang berjalan</div><div class="control-buttons"><button class="small-button" id="pauseSimulation" type="button">Jeda</button><button class="small-button" id="resumeSimulation" type="button" hidden>Lanjut</button><button class="small-button" id="replaySimulation" type="button">Putar Ulang Simulasi</button></div><button class="button button-primary" id="toExplanation" type="button" hidden>Lanjut ke Penjelasan</button></div>
         </section>
 
         <section class="game-screen" id="screen-explanation" data-screen="explanation" aria-labelledby="explanationTitle" hidden>
             <div class="screen-heading"><span class="friendly-label">LANGKAH 3 · PAHAMI YANG TERJADI</span><h1 id="explanationTitle">Apa yang terjadi?</h1></div>
             <article class="explanation-card" id="explanationCard"></article>
-            <div class="screen-actions"><button class="button button-primary" id="toQuestion" type="button">Lanjut ke Pertanyaan <span aria-hidden="true">→</span></button><button class="small-button" id="replayFromExplanation" type="button">Ulangi Simulasi</button></div>
+            <div class="screen-actions"><button class="button button-primary" id="toQuestion" type="button">Lanjut ke Pertanyaan</button><button class="small-button" id="replayFromExplanation" type="button">Ulangi Simulasi</button></div>
         </section>
 
         <section class="game-screen" id="screen-question" data-screen="question" aria-labelledby="questionTitle" hidden>
@@ -74,13 +74,13 @@
         </section>
 
         <section class="game-screen" id="screen-feedback" data-screen="feedback" aria-labelledby="feedbackTitle" hidden>
-            <div class="feedback-mark" aria-hidden="true">✓</div><span class="friendly-label">JAWABAN BENAR</span><h1 id="feedbackTitle">Jawaban Benar!</h1><p class="feedback-copy" id="feedbackCopy"></p><div class="screen-actions feedback-actions"><button class="button button-primary" id="continueGame" type="button">Lanjut ke Kondisi Berikutnya <span aria-hidden="true">→</span></button><button class="small-button" id="replayFromFeedback" type="button">Ulangi Simulasi</button></div>
+            <div class="feedback-mark" aria-hidden="true">✓</div><span class="friendly-label">JAWABAN BENAR</span><h1 id="feedbackTitle">Jawaban Benar!</h1><p class="feedback-copy" id="feedbackCopy"></p><div class="screen-actions feedback-actions"><button class="button button-primary" id="continueGame" type="button">Lanjut ke Kondisi Berikutnya</button><button class="small-button" id="replayFromFeedback" type="button">Ulangi Simulasi</button></div>
         </section>
 
         <section class="game-screen result-screen" id="screen-result" data-screen="result" aria-labelledby="resultTitle" hidden>
-            <div class="result-confetti" aria-hidden="true">✦</div><span class="friendly-label">JELAJAH SELESAI</span><h1 id="resultTitle">Kamu Hebat!</h1><p class="result-intro">Kamu sudah mencoba semua kondisi udara.</p><div class="result-grid"><article class="result-card"><h2>Kondisi yang sudah dicoba</h2><ul id="resultConditions"></ul></article><article class="result-card"><h2>Yang sudah kamu pelajari</h2><p>Udara bergerak melalui hidung dan saluran pernapasan menuju paru-paru. Udara segar membantu tubuh memperoleh oksigen, sedangkan asap dapat mengganggu pernapasan. Yuk, jaga kesehatan sistem pernapasan!</p></article></div><div class="screen-actions result-actions"><button class="button button-primary" id="playAgain" type="button">Main Lagi <span aria-hidden="true">↻</span></button><a class="small-button" href="{{ route('home') }}">Kembali ke Beranda</a></div>
+            <div class="result-confetti" aria-hidden="true">✦</div><span class="friendly-label">JELAJAH SELESAI</span><h1 id="resultTitle">Kamu Hebat!</h1><p class="result-intro">Kamu sudah mencoba semua kondisi udara.</p><div class="result-grid"><article class="result-card"><h2>Kondisi yang sudah dicoba</h2><ul id="resultConditions"></ul></article><article class="result-card"><h2>Yang sudah kamu pelajari</h2><p>Udara bergerak melalui hidung dan saluran pernapasan menuju paru-paru. Udara segar membantu tubuh memperoleh oksigen, sedangkan asap dapat mengganggu pernapasan. Yuk, jaga kesehatan sistem pernapasan!</p></article></div><div class="screen-actions result-actions"><button class="button button-primary" id="playAgain" type="button">Main Lagi</button><a class="small-button" href="{{ route('home') }}">Kembali ke Beranda</a></div>
         </section>
     </main>
-    <footer class="game-footer"><span>JeLiTa · Jelajahi Tubuh Kita</span><a href="{{ route('home') }}">Beranda</a></footer>
+    <footer class="game-footer"><span>JELITA · Jelajahi Tubuh Kita</span><a href="{{ route('home') }}">Beranda</a></footer>
 </body>
 </html>

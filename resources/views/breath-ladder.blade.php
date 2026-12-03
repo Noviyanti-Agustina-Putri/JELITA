@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}">
-<title>Breath &amp; Ladder Adventure | JeLiTa</title><link rel="stylesheet" href="{{ asset('css/breath-ladder.css') }}">
+<title>Breath &amp; Ladder Adventure | JELITA</title><link rel="stylesheet" href="{{ asset('css/breath-ladder.css') }}">
 </head>
 <body>
-<header class="top"><a href="{{ route('mini-game') }}" class="back">Kembali ke Mini Game</a><strong>JeLiTa <span>BREATH &amp; LADDER</span></strong><span class="student">{{ $studentName }}</span></header>
+<header class="top"><a href="{{ route('mini-game') }}" class="back">Kembali ke Mini Game</a><strong>JELITA <span>BREATH &amp; LADDER</span></strong><span class="student">{{ $studentName }}</span></header>
 <main id="app" data-start-url="{{ route('mini-game.breath-ladder.start') }}" data-action-url="{{ route('mini-game.breath-ladder.action') }}">
 <section id="setup" class="setup card">
   <div class="hero"><div><p class="eyebrow">PAPAN PETUALANGAN PERNAPASAN</p><h1>Breath &amp; Ladder Adventure</h1><p>Lempar dadu, jelajahi tiga zona, dan jawab tantangan untuk menjadi Penjaga Pernapasan.</p></div><div class="oxy-hero" aria-label="Oxy">OXY<span>Siap menjelajah!</span></div></div>

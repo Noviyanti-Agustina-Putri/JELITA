@@ -25,7 +25,7 @@
             <p class="eyebrow">MEDIA PEMBELAJARAN INTERAKTIF | IPAS KELAS VI SD</p>
             <h1>Jelajahi <span>sistem</span><br><em>pernapasan</em> <strong>manusia!</strong></h1>
             <p class="hero-description">Kenali organ pernapasan dan pahami cara tubuh kita bernapas melalui materi, animasi, permainan, dan tantangan belajar yang seru.</p>
-            <div class="hero-actions"><a class="start" href="{{ route('belajar') }}">MULAI BELAJAR</a><a class="learn-link" href="{{ route('mini-game') }}">Main Mini Game <b aria-hidden="true">→</b></a></div>
+            <div class="hero-actions"><a class="start" href="{{ route('belajar') }}">MULAI BELAJAR</a><a class="learn-link" href="{{ route('mini-game') }}">MINI GAME</a></div>
             <div class="quick-facts" aria-label="Ringkasan materi"><div class="fact"><span class="fact-icon" aria-hidden="true">3</span><span><strong>3 Bagian</strong><small>Siap dijelajahi</small></span></div><div class="fact"><span class="fact-icon" aria-hidden="true">IPAS</span><span><strong>Belajar aktif</strong><small>Materi dan aktivitas</small></span></div></div>
         </section>
         <div class="hero-art" aria-hidden="true"><img class="welcome-logo-art" src="{{ asset('img/jelita-logo.png') }}" alt=""></div>

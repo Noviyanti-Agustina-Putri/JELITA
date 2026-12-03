@@ -15,7 +15,7 @@ const chapters = [
     { title: 'Misi Hidup Sehat', subtitle: 'Rawat pernapasan dengan kebiasaan baik', sky: 0xc5e8d2, ground: 0x9dc98f, deck: 0xc9aa70, bank: 0x52956d }
 ];
 
-// 15 situasi per bagian, disusun dari cakupan materi JeLiTa pada halaman Materi.
+// 15 situasi per bagian, disusun dari cakupan materi JELITA pada halaman Materi.
 const bank = [
     [
         ['A01','Organ apakah yang pertama kali dilalui udara saat kita bernapas?',['Hidung','Trakea','Bronkus','Alveolus'],0,'Hidung menjadi pintu awal jalur udara menuju tubuh.','Organ ini berada di tengah wajah.','mudah'],
@@ -347,7 +347,7 @@ function handleItem(item, dt) {
     if(item.userData.kind==='obstacle'&&item.position.z>-.05&&item.position.z<1.45&&!item.userData.hit&&item.userData.lane===run.lane)hitObstacle(item);
 }
 function makeFinalQuestion() {
-    if(run.chapter===0)return {final:true,type:'order',part:sectionNames[0],question:'Susun jalur udara dari pintu masuk hingga menuju paru-paru.',hint:'Mulai dari organ yang berada di wajah, lalu ikuti saluran ke arah dalam.',items:['Hidung','Faring','Laring','Trakea'],answer:['Hidung','Faring','Laring','Trakea'],explanation:'Urutan awal jalur udara adalah hidung → faring → laring → trakea.',difficulty:'tantangan'};
+    if(run.chapter===0)return {final:true,type:'order',part:sectionNames[0],question:'Susun jalur udara dari pintu masuk hingga menuju paru-paru.',hint:'Mulai dari organ yang berada di wajah, lalu ikuti saluran ke arah dalam.',items:['Hidung','Faring','Laring','Trakea'],answer:['Hidung','Faring','Laring','Trakea'],explanation:'Urutan awal jalur udara adalah hidung, faring, laring, trakea.',difficulty:'tantangan'};
     if(run.chapter===1)return {final:true,type:'choice',part:sectionNames[1],question:'Asap tebal muncul dekat tempat bermain. Pilih tindakan paling aman.',hint:'Utamakan mengurangi paparan dan minta bantuan orang dewasa.',options:['Menjauh ke tempat berudara lebih bersih dan memberi tahu orang dewasa','Tetap bermain agar terbiasa','Mendekati sumber asap','Membakar sampah lain supaya cepat selesai'],answer:0,explanation:'Menjauh dari asap mengurangi paparan. Beri tahu orang dewasa agar dapat membantu.',difficulty:'tantangan'};
     return {final:true,type:'multi',part:sectionNames[2],question:'Pilih tiga kebiasaan yang mendukung kesehatan pernapasan.',hint:'Pilih kegiatan yang aman, aktif, dan menjauhi sumber polusi.',options:['Berolahraga sesuai kemampuan','Menjauhi asap rokok','Membakar sampah setiap hari','Memilih tempat bermain dengan udara lebih bersih','Bermain dekat knalpot'],answer:[0,1,3],explanation:'Aktif bergerak, menjauhi asap, dan memilih lingkungan yang lebih bersih membantu menjaga kesehatan pernapasan.',difficulty:'tantangan'};
 }
@@ -365,7 +365,7 @@ function openQuiz() {
     const list=$('answerList');list.replaceChildren();
     if(currentQuestion.type==='order'){
         const instructions=document.createElement('p');instructions.className='rr-order-help';instructions.textContent='Klik bagian sesuai urutan jalur udara:';list.append(instructions);
-        const options=[...currentQuestion.items].sort(()=>Math.random()-.5);options.forEach(label=>{const b=document.createElement('button');b.type='button';b.className='rr-answer';b.textContent=label;b.addEventListener('click',()=>{if(quizDone||ordered.includes(label))return;ordered.push(label);b.classList.add('is-selected');b.disabled=true;b.textContent=`${ordered.length}. ${label}`;$('orderCurrent').textContent=`Urutanmu: ${ordered.join(' → ')}`;$('checkAnswer').disabled=ordered.length!==currentQuestion.items.length;});list.append(b);});
+        const options=[...currentQuestion.items].sort(()=>Math.random()-.5);options.forEach(label=>{const b=document.createElement('button');b.type='button';b.className='rr-answer';b.textContent=label;b.addEventListener('click',()=>{if(quizDone||ordered.includes(label))return;ordered.push(label);b.classList.add('is-selected');b.disabled=true;b.textContent=`${ordered.length}. ${label}`;$('orderCurrent').textContent=`Urutanmu: ${ordered.join(', ')}`;$('checkAnswer').disabled=ordered.length!==currentQuestion.items.length;});list.append(b);});
         const current=document.createElement('p');current.className='rr-order-current';current.id='orderCurrent';current.textContent='Urutanmu: belum dipilih';list.append(current);
     } else currentQuestion.options.forEach((text,index)=>{const b=document.createElement('button');b.type='button';b.className='rr-answer';b.dataset.index=String(index);b.innerHTML=`<span>${String.fromCharCode(65+index)}</span><b>${text}</b>`;b.addEventListener('click',()=>{if(quizDone)return;if(currentQuestion.type==='multi'){selectedMany=selectedMany.includes(index)?selectedMany.filter(n=>n!==index):[...selectedMany,index];b.classList.toggle('is-selected');$('checkAnswer').disabled=selectedMany.length!==3;}else{selectedAnswer=index;list.querySelectorAll('.rr-answer').forEach(x=>x.classList.toggle('is-selected',x===b));$('checkAnswer').disabled=false;}});list.append(b);});
     $('hintButton').onclick=()=>{$('hintBox').hidden=false;$('hintBox').textContent=`💡 Petunjuk: ${currentQuestion.hint}`;$('hintButton').disabled=true;};

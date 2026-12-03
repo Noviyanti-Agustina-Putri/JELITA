@@ -224,7 +224,7 @@
         game.completed[game.current] = { correct: true, answer };
         $('feedbackCopy').textContent = item.reason;
         const hasNext = conditionOrder.some((key) => !game.completed[key]);
-        $('continueGame').textContent = hasNext ? 'Lanjut ke Kondisi Berikutnya →' : 'Lihat Hasil Akhir →';
+        $('continueGame').textContent = hasNext ? 'Lanjut ke Kondisi Berikutnya' : 'Lihat Hasil Akhir';
         showScreen('feedback');
     }
 
