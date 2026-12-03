@@ -37,9 +37,26 @@ class BreathLadderFlowTest extends TestCase
     {
         $this->get('/mini-game/breath-ladder')->assertRedirect();
         $this->login($this->student());
-        $this->get('/mini-game/breath-ladder')->assertOk()->assertSeeText('Breath & Ladder Adventure')->assertSee('Mulai petualangan');
+        $this->get('/mini-game/breath-ladder')->assertOk()->assertSeeText('Ular Tangga Pernapasan')->assertSee('Mulai petualangan');
     }
 
+    public function test_bot_answers_only_on_its_turn_and_feedback_can_be_acknowledged(): void
+    {
+        $this->login($this->student());
+        $game = $this->start('multiplayer', ['partner_name' => 'Oxy Bot']);
+        $this->assertTrue($game['state']['players'][1]['is_bot']);
+        $this->postJson('/mini-game/breath-ladder/action', ['game_id' => $game['game_id'], 'action' => 'bot_answer', 'revision' => 0])->assertStatus(409);
+        $state = $game['state'];
+        $state['current_player'] = 1;
+        $state['players'][1]['position'] = 4;
+        $state['pending'] = ['kind' => 'cell', 'cell' => 4, 'ids' => ['A04'], 'index' => 0];
+        DB::table('breath_ladder_games')->where('game_id', $game['game_id'])->update(['state' => json_encode($state)]);
+        $result = $this->postJson('/mini-game/breath-ladder/action', ['game_id' => $game['game_id'], 'action' => 'bot_answer', 'revision' => 0])->assertOk()->json();
+        $this->assertTrue($result['feedback']['correct']);
+        $this->assertSame(0, $result['state']['current_player']);
+        $this->assertSame(1, $result['state']['last_feedback']['player_index']);
+        $this->postJson('/mini-game/breath-ladder/action', ['game_id' => $game['game_id'], 'action' => 'ack', 'revision' => 1])->assertOk()->assertJsonPath('state.last_feedback', null);
+    }
     public function test_solo_start_is_persisted_without_xp_award(): void
     {
         $student = $this->student(); $this->login($student);

@@ -25,9 +25,16 @@ final class BreathLadderController extends Controller
             $completed = DB::table('breath_ladder_games')->where('siswa_id', $student->siswa_id)->where('status', 'completed')->latest('game_id')->first();
             if ($completed && !empty(json_decode($completed->state, true)['last_feedback'])) $row = $completed;
         }
+        $gameState = $row ? json_decode($row->state, true) : null;
+        if ($row && $row->status === 'active' && ($gameState['mode'] ?? null) === 'multiplayer' && isset($gameState['players'][1]) && !array_key_exists('is_bot', $gameState['players'][1])) {
+            // Existing two-player sessions become bot games without resetting their progress.
+            $gameState['players'][1]['is_bot'] = true;
+            DB::table('breath_ladder_games')->where('game_id', $row->game_id)->where('state', $row->state)
+                ->update(['state' => json_encode($gameState), 'updated_at' => now()]);
+        }
         return view('breath-ladder', [
             'studentName' => $student->nama,
-            'gameState' => $row ? json_decode($row->state, true) : null,
+            'gameState' => $gameState,
             'gameId' => $row?->game_id,
             'questions' => $this->publicQuestionsWithHints(),
         ]);
@@ -66,7 +73,7 @@ final class BreathLadderController extends Controller
         if ($validated['mode'] === 'multiplayer') {
             $players[] = [
                 'name' => trim($validated['partner_name']),
-                'character' => $validated['characters'][1],
+                'character' => $validated['characters'][1], 'is_bot' => true,
                 'position' => 1,
                 'stats' => $this->emptyStats(),
                 'answered_ids' => [],
@@ -102,7 +109,7 @@ final class BreathLadderController extends Controller
     {
         $validated = $request->validate([
             'game_id' => ['required', 'integer', 'min:1'],
-            'action' => ['required', 'in:roll,answer,ack'],
+            'action' => ['required', 'in:roll,answer,bot_answer,ack'],
             'revision' => ['nullable', 'integer', 'min:0'],
             'question_id' => ['required_if:action,answer', 'nullable', 'string', 'max:16'],
             'answer' => ['required_if:action,answer', 'array'],
@@ -125,6 +132,15 @@ final class BreathLadderController extends Controller
             }
             if (isset($validated['revision']) && !empty($state['last_feedback'])) return response()->json(['message' => 'Lanjutkan umpan balik terlebih dahulu.'], 409);
             $playerIndex = $state['current_player'];
+            if ($validated['action'] === 'bot_answer') {
+                if (empty($state['players'][$playerIndex]['is_bot']) || empty($state['pending'])) return response()->json(['message' => 'Belum giliran bot menjawab.'], 409);
+                $botId = $state['pending']['ids'][$state['pending']['index']] ?? null;
+                $botQuestion = BreathLadderBank::all()[$botId] ?? null;
+                if (!$botQuestion) return response()->json(['message' => 'Soal bot tidak ditemukan.'], 409);
+                $botAnswer = in_array($botQuestion['type'], ['choice', 'scenario'], true) ? ['value' => $botQuestion['correct']] : $botQuestion['correct'];
+                $validated['question_id'] = $botId;
+                $validated['answer'] = $botAnswer;
+            }
             $result = $validated['action'] === 'roll'
                 ? $this->roll($state)
                 : $this->answer($state, $validated['question_id'], $validated['answer']);
@@ -133,7 +149,7 @@ final class BreathLadderController extends Controller
             $state = $result['state'];
             $report = $state['status'] === 'completed' ? $this->report($state) : null;
             $state['revision'] = ($state['revision'] ?? 0) + 1;
-            if (isset($validated['revision']) && $validated['action'] === 'answer') {
+            if (isset($validated['revision']) && in_array($validated['action'], ['answer', 'bot_answer'], true)) {
                 $state['last_feedback'] = ['question_id' => $validated['question_id'], 'feedback' => $result['feedback'], 'event' => $result['event'] ?? null, 'player_index' => $playerIndex, 'report' => $report];
             }
             DB::table('breath_ladder_games')->where('game_id', $row->game_id)->update([
@@ -174,7 +190,7 @@ final class BreathLadderController extends Controller
         if ($from === 40) {
             $set = BreathLadderBank::finalSet($state['final_attempts']++);
             $state['pending'] = ['kind' => 'final', 'cell' => 40, 'ids' => $set, 'index' => 0, 'correct' => 0];
-            return ['state' => $state, 'event' => ['type' => 'final', 'die' => $die, 'from' => $from, 'to' => 40, 'message' => 'Coba kembali Final Challenge dengan lima soal baru.']];
+            return ['state' => $state, 'event' => ['type' => 'final', 'die' => $die, 'from' => $from, 'to' => 40, 'message' => 'Coba kembali Tantangan Akhir dengan lima soal baru.']];
         }
 
         $to = $from + $die;
@@ -187,7 +203,7 @@ final class BreathLadderController extends Controller
         if ($to === 40) {
             $state['final_attempts']++;
             $state['pending'] = ['kind' => 'final', 'cell' => 40, 'ids' => BreathLadderBank::finalSet($state['final_attempts'] - 1), 'index' => 0, 'correct' => 0];
-            return ['state' => $state, 'event' => ['type' => 'final', 'die' => $die, 'from' => $from, 'to' => 40, 'message' => 'Kamu tiba di Final Challenge: Penjaga Pernapasan!']];
+            return ['state' => $state, 'event' => ['type' => 'final', 'die' => $die, 'from' => $from, 'to' => 40, 'message' => 'Kamu tiba di Tantangan Akhir: Penjaga Pernapasan!']];
         }
         $ids = BreathLadderBank::forCell($to);
         if ($ids !== []) {

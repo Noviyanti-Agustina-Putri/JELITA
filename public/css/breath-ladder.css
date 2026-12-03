@@ -18,3 +18,73 @@
 /* Saved-game dialog */
 .resume-dialog{width:min(500px,100%);padding:30px}.resume-dialog h2{font-size:clamp(23px,4vw,28px);letter-spacing:-.025em;margin:8px 0}.resume-dialog #resume-description{margin:0 0 20px;font-size:14px;line-height:1.5}.resume-mode{display:flex;justify-content:space-between;gap:8px;color:#668099;font-size:12px;font-weight:800;margin-bottom:8px}.resume-mode span{color:#2674ad}.resume-dialog .resume-player{padding:14px 16px;background:#f4f8fb;border:1px solid #e3edf4;border-radius:12px;margin:0 0 8px;line-height:1.4}.resume-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}.resume-player-head strong{color:#2674ad;font-size:13px}.resume-player-head strong span{color:#8294a4;font-weight:700}.resume-player-detail{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:6px;color:#637d93;font-size:12px}.resume-player-detail span{white-space:nowrap}.resume-progress{height:6px;background:#dce9f2;border-radius:9px;overflow:hidden;margin-top:12px}.resume-progress>span{display:block;height:100%;background:#3888bd;border-radius:9px}.resume-progress-label{display:flex;justify-content:space-between;margin-top:5px;color:#8194a5;font-size:11px}.resume-actions{display:grid;gap:10px;margin-top:20px}.resume-actions>.primary{width:100%}.resume-secondary-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.resume-secondary-actions button{font:inherit;font-size:12px;font-weight:800}.resume-back{justify-self:center;padding:6px;color:#668099;font-size:12px;font-weight:800;text-decoration:none}.resume-back:hover{text-decoration:underline}.resume-actions :focus-visible{outline:3px solid #174c79;outline-offset:3px}@media(max-width:460px){.resume-dialog{padding:23px 20px}.resume-secondary-actions{grid-template-columns:1fr}.resume-mode{flex-wrap:wrap}.resume-player-detail{flex-direction:column}}
 .picture-instruction{font-size:13px;color:#60768a;line-height:1.5;margin:10px 0}.picture-activity{position:relative;width:min(100%,360px);aspect-ratio:1;margin:12px auto 18px;border:1px solid #d4e6ef;border-radius:16px;background:#edf7fb;overflow:hidden}.picture-activity-image{display:block;width:100%;height:100%;object-fit:contain}.picture-marker{position:absolute;transform:translate(-50%,-50%);cursor:pointer}.picture-marker input{position:absolute;opacity:0;width:1px;height:1px}.picture-marker span{display:grid;place-items:center;width:42px;height:42px;border:3px solid #fff;border-radius:50%;background:#2674ad;color:#fff;font-size:16px;font-weight:900;box-shadow:0 3px 10px #173d5b66;transition:transform .15s,background .15s}.picture-marker:hover span,.picture-marker input:checked+span{background:#e98a28;transform:scale(1.1)}.picture-marker input:focus-visible+span{outline:3px solid #173e5e;outline-offset:3px}@media(max-width:500px){.picture-activity{width:min(100%,300px)}.picture-marker span{width:40px;height:40px}}
+/* Adventure landscape is a separate visual layer; the grid and routes remain interactive data. */
+.board-wrap{background:linear-gradient(145deg,#bc8554,#80502f);border:7px solid #a96f42;border-radius:25px;box-shadow:inset 0 2px 4px #ffe5a97a,0 12px 0 #69452d,0 20px 28px #34453140;padding:12px;overflow-x:auto}
+.board{min-width:640px;grid-template-rows:repeat(5,minmax(90px,1fr));gap:5px;padding:10px;border-radius:15px;background:#bde3da url('../assets/breath-ladder/adventure-landscape.png') center/100% 100% no-repeat;box-shadow:inset 0 2px 18px #31584855;overflow:hidden}
+.cell,.cell.zone-a,.cell.zone-b,.cell.zone-c{background:rgba(255,255,255,.54);border:1px solid #fff9;border-radius:18px;box-shadow:inset 0 2px 3px #fff9,0 3px 3px #446c5a2e;overflow:visible}
+.cell.zone-a{background:rgba(221,244,255,.66)}.cell.zone-b{background:rgba(228,250,218,.64)}.cell.zone-c{background:rgba(255,242,205,.68)}
+.cellnum{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:50%;background:#fff;color:#234d5c;box-shadow:0 2px 4px #315f6240;font-size:13px;font-weight:900}
+.cellhint{position:absolute;bottom:3px;left:5px;right:5px;width:max-content;max-width:90%;padding:2px 4px;border-radius:5px;background:#fffD;color:#315b55;font-size:9px}
+.cell[data-cell="1"] .cellhint,.cell[data-cell="40"] .cellhint{font-weight:900;text-transform:uppercase;background:#ffdc80;color:#664718}
+.activity-mark{z-index:4;border:2px solid white;width:20px;height:20px;top:4px;right:4px;font-size:11px}
+#track-overlay{overflow:visible}.track-overlay svg{display:block;overflow:visible}.ladder-art.route-glow,.snake-art.route-glow{animation:none;filter:drop-shadow(0 0 7px #ffe982)}
+#board .tokens span.pawn{width:42px;height:52px;filter:drop-shadow(0 3px 3px #23483e70)}.pawn-sprite{image-rendering:auto}.board-key{color:#fff5df;padding:12px 4px 0}.key-sprite{image-rendering:auto}
+.dice-face{image-rendering:auto;filter:drop-shadow(0 6px 5px #34496250);animation:oxy-idle 2s ease-in-out infinite}.dice-face.rolling{animation:adventure-dice .3s linear infinite}.dice-face.dice-stop{animation:dice-bounce .28s ease-out}@keyframes adventure-dice{0%{transform:rotate(0) translateY(0)}50%{transform:rotate(180deg) translateY(-12px)}100%{transform:rotate(360deg) translateY(0)}}
+@media(max-width:700px){.board-wrap{padding:8px}.board{min-width:640px;grid-template-rows:repeat(5,90px)}.board-key{position:sticky;left:0;width:max-content}.cellhint{display:block}.cell.mark-ladder .cellhint,.cell.mark-snake .cellhint{position:absolute;left:5px;bottom:3px;font-size:9px}#board .tokens span.pawn{width:38px;height:48px}}
+@media(prefers-reduced-motion:reduce){.pawn,.dice-face,.oxy-hero{animation:none!important}}
+.transfer-pawn{position:absolute;z-index:8;pointer-events:none;line-height:0;filter:drop-shadow(0 3px 4px #23483e80)}.transfer-pawn img{width:100%;height:100%;object-fit:contain}
+#setup .avatar-chip.sprite-chip{width:36px;height:45px;image-rendering:auto}
+.cell[data-cell="1"],.cell[data-cell="40"]{border:2px solid #f8ca66;background:linear-gradient(145deg,#fff2c8dc,#f5c567bc);box-shadow:inset 0 2px 3px #fff,0 4px 0 #b38349}
+.cell[data-cell="1"] .cellhint,.cell[data-cell="40"] .cellhint{font-size:10px;letter-spacing:.04em}
+/* Soften the landscape so the playing spaces remain easy to distinguish. */
+.board{background-image:linear-gradient(rgba(245,252,247,.38),rgba(245,252,247,.38)),url('../assets/breath-ladder/adventure-landscape.png')}
+.bot-notice{margin:0 0 12px;padding:13px;border:1px solid #c3e5d2;border-radius:12px;background:#eaf8ef;color:#286348;text-align:left}.bot-notice strong{display:block;font-size:15px}.bot-notice p{margin:5px 0 0;font-size:13px;line-height:1.45}
+
+/* Breath & Ladder: consistent, quieter game interface. */
+:root{font-family:'Segoe UI',system-ui,sans-serif;color:#263f58;background:#f3f7f9}
+body,button,input,select{font-family:inherit}
+body{color:#263f58;background:#f3f7f9}
+.top{background:#fff;border-color:#e1e9ed}
+.top strong,.back{color:#287a8c}
+.top strong span{color:#66858e}
+.student{color:#607886}
+main{width:min(1400px,calc(100% - 40px));margin:26px auto 60px}
+.game-head{align-items:center;gap:24px;margin:22px 0 18px}
+.game-head h1{font-size:clamp(27px,3vw,36px);line-height:1.15;letter-spacing:-.025em;color:#263f58}
+.game-head p:not(.eyebrow){margin:8px 0 0;color:#667f8d;font-size:14px}
+.eyebrow{color:#358495;letter-spacing:.09em;font-size:11px;font-weight:800}
+.game-head .actions{gap:7px;max-width:760px}
+.primary,.secondary,.character{font-family:inherit;font-size:13px;font-weight:700;line-height:1.25}
+.secondary,.character{border-color:#d9e5e9;border-radius:10px;color:#456471;background:#fff;padding:10px 13px;box-shadow:none}
+.secondary:hover,.character:hover{background:#f1f8f8;border-color:#b8d7d8}
+.character.selected{border-color:#55a99b;background:#ebf8f4;color:#286d63}
+.primary{background:#318b80;box-shadow:0 3px 0 #246e65;border-radius:10px}
+.primary:hover{background:#28796f}
+.primary:disabled{background:#9cbdb8;opacity:.7}
+.zones{gap:8px;margin-bottom:14px}
+.zones span,.zone-a-tag,.zone-b-tag,.zone-c-tag{font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;color:#496b71;background:#fff!important;border:1px solid #dbe8e7!important}
+.layout{align-items:start;gap:18px;grid-template-columns:minmax(0,1fr) 285px}
+.board-wrap{align-self:start;min-width:0}
+.board-key{font-size:11px;font-weight:700;gap:18px;padding:12px 4px 2px}
+.side{gap:12px}
+.dice-card,.objective,.oxy-tip{border:1px solid #e0e9e9;border-radius:16px;background:#fff;box-shadow:0 4px 16px #284a4810;padding:17px}
+.dice-card{min-height:0}
+.dice-card #status-text,.objective p,.oxy-tip p{font-size:13px;line-height:1.5;color:#6a8188}
+.dice-card #status-text{min-height:0;margin:12px 0 0}
+#dice-result{color:#357f78;font-size:14px;font-weight:700}
+.objective>b{font-size:15px;color:#304e5d}
+.player-line{border-color:#edf2f1;color:#314e5b}
+.player-line b{font-size:13px;font-weight:700}
+.player-place,.zone-progress{color:#788d94;font-size:11px}
+.active-player{background:#f0f8f6;border-radius:10px}
+.zone-progress i b{background:#64ac94}
+.oxy-tip{background:#f5faf5;align-items:center}
+.oxy-badge{background:#64a99d;color:#fff;font-size:12px}
+.bot-notice{background:#eef8f4;border-color:#d5ece1;color:#356c60}
+.dialog{color:#263f58}.dialog h2{color:#263f58;letter-spacing:-.02em}.dialog>p:not(.eyebrow){color:#687f89}
+.answer-choice,.order-item,.activity-row select{border-color:#dce9e9;color:#34525e}
+.answer-choice:has(input:checked){border-color:#6db5aa;background:#eef9f6}
+.resume-progress>span{background:#62ad9e}.resume-dialog .resume-player{background:#f5faf9;border-color:#e2eeeb}
+:where(button,a,input,select):focus-visible{outline:3px solid #4aa99c;outline-offset:3px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.board-wrap{width:100%}.game-head{align-items:flex-start}.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){main{width:calc(100% - 24px);margin:16px auto 35px}.game-head{flex-direction:column;gap:14px}.game-head .actions{justify-content:flex-start}.side{grid-template-columns:1fr}.top{padding:0 12px}.zones span{font-size:11px}.board-wrap{padding:8px}}

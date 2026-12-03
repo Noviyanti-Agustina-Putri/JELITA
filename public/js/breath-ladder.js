@@ -19,6 +19,8 @@
   let submitting = false;
   let rolling = false;
   let movingPlayerIndex = null;
+  let botTimer = null;
+  let botBusy = false;
   let muted = false;
   let audioContext = null;
   let hintIndex = 0;
@@ -73,7 +75,7 @@
     if (list.length > 1) return `${list.length} aktivitas`;
     if (list[0]?.picture_activity) return 'Tantangan gambar';
     const types = { choice: 'Pilih jawaban', scenario: 'Pilih tindakan', order: 'Urutkan', match: 'Pasangkan', sort: 'Kelompokkan' };
-    return list.length ? (types[list[0].type] || 'Tantangan') : (cell === 1 ? 'Mulai' : cell === 40 ? 'Final' : `Zona ${zoneFor(cell).toUpperCase()}`);
+    return list.length ? (types[list[0].type] || 'Tantangan') : (cell === 1 ? 'Mulai' : cell === 40 ? 'Tantangan akhir' : `Zona ${zoneFor(cell).toUpperCase()}`);
   }
 
   function renderBoard() {
@@ -117,25 +119,31 @@
     const { bounds, points } = centers();
     if (!bounds.width || !bounds.height) return;
     overlay.replaceChildren();
-    const placeSprite = (from, to, file, kind) => {
-      const a = points[from], b = points[to];
-      const dx = b.x - a.x, dy = b.y - a.y;
-      const length = Math.hypot(dx, dy) || 1;
-      const sprite = document.createElement('img');
-      sprite.className = `track-sprite ${kind}-art`;
-      sprite.dataset.from = from;
-      sprite.src = `${cfg.assetBase}/${file}`;
-      sprite.alt = '';
-      sprite.draggable = false;
-      sprite.style.left = `${(a.x + b.x) / 2}px`;
-      sprite.style.top = `${(a.y + b.y) / 2}px`;
-      sprite.style.width = `${Math.max(28, length * .9)}px`;
-      sprite.style.height = `${Math.max(20, Math.min(54, bounds.width / 11))}px`;
-      sprite.style.transform = `translate(-50%, -50%) rotate(${Math.atan2(dy, dx)}rad)`;
-      overlay.append(sprite);
-    };
-    Object.entries(ladders).forEach(([from, to]) => placeSprite(from, to, 'ladder.svg', 'ladder'));
-    Object.entries(snakes).forEach(([from, to]) => placeSprite(from, to, `snake-${from}.svg`, 'snake'));
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
+    svg.setAttribute('width', bounds.width); svg.setAttribute('height', bounds.height);
+    svg.innerHTML = '<defs><linearGradient id="wood" x2="1" y2="1"><stop stop-color="#ffe4a3"/><stop offset=".55" stop-color="#bc8041"/><stop offset="1" stop-color="#805027"/></linearGradient><linearGradient id="skin" x2="0" y2="1"><stop stop-color="#b4eca4"/><stop offset=".45" stop-color="#48ab73"/><stop offset="1" stop-color="#26755e"/></linearGradient></defs>';
+    const add = (tag, attrs, parent) => { const el = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([key,value]) => el.setAttribute(key,value)); parent.append(el); return el; };
+    Object.entries(ladders).forEach(([from,to]) => {
+      const a=points[from], b=points[to], dx=b.x-a.x, dy=b.y-a.y, len=Math.hypot(dx,dy), nx=-dy/len, ny=dx/len, w=Math.min(11,bounds.width/75);
+      const group=add('g',{'class':'ladder-art','data-from':from},svg);
+      add('path',{'class':'route-path',d:`M ${a.x} ${a.y} L ${b.x} ${b.y}`,fill:'none',stroke:'none'},group);
+      [-1,1].forEach(side => { const x1=a.x+nx*w*side,y1=a.y+ny*w*side,x2=b.x+nx*w*side,y2=b.y+ny*w*side; add('line',{x1:x1+2,y1:y1+3,x2:x2+2,y2:y2+3,stroke:'#4b392c',opacity:'.3','stroke-width':w*.75,'stroke-linecap':'round'},group); add('line',{x1,y1,x2,y2,stroke:'url(#wood)','stroke-width':w*.7,'stroke-linecap':'round'},group); });
+      const steps=Math.max(3,Math.floor(len/22)); for(let i=1;i<steps;i++){const t=i/steps,x=a.x+dx*t,y=a.y+dy*t; add('line',{x1:x-nx*w,y1:y-ny*w,x2:x+nx*w,y2:y+ny*w,stroke:'#855426','stroke-width':w*.4,'stroke-linecap':'round'},group); add('line',{x1:x-nx*w,y1:y-ny*w-1,x2:x+nx*w,y2:y+ny*w-1,stroke:'#f8d58d','stroke-width':w*.14,'stroke-linecap':'round'},group);}
+    });
+    Object.entries(snakes).forEach(([from,to]) => {
+      const a=points[from],b=points[to],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,bend=Math.min(24,len*.18),w=Math.min(17,bounds.width/48);
+      const d=`M ${a.x} ${a.y} C ${a.x+dx*.3+nx*bend} ${a.y+dy*.3+ny*bend}, ${a.x+dx*.7-nx*bend} ${a.y+dy*.7-ny*bend}, ${b.x} ${b.y}`;
+      const group=add('g',{'class':'snake-art','data-from':from},svg);
+      add('path',{d,fill:'none',stroke:'#234b3c',opacity:'.25','stroke-width':w+5,'stroke-linecap':'round',transform:'translate(2 3)'},group);
+      add('path',{d,'class':'route-path',fill:'none',stroke:'url(#skin)','stroke-width':w,'stroke-linecap':'round'},group);
+      add('path',{d,fill:'none',stroke:'#d4f4bd',opacity:'.7','stroke-width':w*.15,'stroke-dasharray':'1 10','stroke-linecap':'round'},group);
+      add('ellipse',{cx:a.x,cy:a.y,rx:w*.7,ry:w*.55,fill:'url(#skin)',stroke:'#347c5c','stroke-width':'1.5'},group);
+      [-1,1].forEach(side=>{add('circle',{cx:a.x+side*w*.3,cy:a.y-w*.14,r:w*.15,fill:'#fff'},group);add('circle',{cx:a.x+side*w*.3,cy:a.y-w*.14,r:w*.065,fill:'#173c34'},group)});
+      add('path',{d:`M ${a.x-w*.22} ${a.y+w*.17} Q ${a.x} ${a.y+w*.37} ${a.x+w*.22} ${a.y+w*.17}`,fill:'none',stroke:'#235844','stroke-width':'1.2','stroke-linecap':'round'},group);
+    });
+    overlay.append(svg);
   }
 
   function renderTokens() {
@@ -151,7 +159,7 @@
       pawn.title = `${player.name} - petak ${player.position}`;
       const sprite = document.createElement('img');
       const chosen = player.character || (index === 1 ? character2 : character);
-      sprite.src = `${cfg.assetBase}/pawn-${chosen === 'oxy' ? 'oxy' : 'explorer'}.svg`;
+      sprite.src = chosen === 'oxy' ? `${cfg.assetBase}/oxy-adventure.png` : `${cfg.assetBase}/explorer-adventure.png`;
       sprite.alt = '';
       sprite.draggable = false;
       sprite.className = 'pawn-sprite';
@@ -164,11 +172,19 @@
     if (!state) return;
     renderTokens();
     const player = me();
+    const botFeedback = state.last_feedback && state.players[state.last_feedback.player_index]?.is_bot;
+    const botPlaying = Boolean(player.is_bot || botFeedback || botBusy);
+    $('#bot-notice').hidden = !botPlaying;
+    if (botPlaying) {
+      const bot = state.players.find(person => person.is_bot);
+      $('#bot-notice-title').textContent = `Giliran ${bot?.name || 'lawan'}`;
+      if (!$('#bot-notice-text').textContent || (!botBusy && !botFeedback)) $('#bot-notice-text').textContent = 'Lawan sedang bermain. Tunggu sebentar, ya.';
+    }
     const turn = state.mode === 'multiplayer' ? `Giliran ${player.name}` : `Petualangan ${player.name}`;
     $('#turn-label').textContent = `${turn} - petak ${player.position}`;
-    $('#roll').disabled = phase !== 'ACTIVE' || Boolean(state.pending || state.last_feedback) || state.status !== 'active' || rolling || submitting || syncBlocked;
-    $('#reopen-challenge').hidden = !(state.pending || state.last_feedback) || !$('#challenge').hidden;
-    $('#reopen-challenge').textContent = state.last_feedback ? 'Lihat Feedback' : 'Buka Tantangan';
+    $('#roll').disabled = Boolean(player.is_bot) || botBusy || Boolean(botTimer) || phase !== 'ACTIVE' || Boolean(state.pending || state.last_feedback) || state.status !== 'active' || rolling || submitting || syncBlocked;
+    $('#reopen-challenge').hidden = !(state.pending || state.last_feedback) || !$('#challenge').hidden || Boolean(state.last_feedback ? state.players[state.last_feedback.player_index]?.is_bot : player.is_bot);
+    $('#reopen-challenge').textContent = state.last_feedback ? 'Lihat Hasil Jawaban' : 'Buka Tantangan';
     $('#reopen-challenge').disabled = submitting || syncBlocked;
     $('#retry-sync').hidden = !syncBlocked;
     $('#player-stats').innerHTML = state.players.map((person, index) => {
@@ -179,12 +195,13 @@
       }).join('');
       return `<div class="player-line${index === state.current_player ? ' active-player' : ''}"><b>${safe(person.name)}${index === state.current_player ? ' - giliran' : ''}</b><span class="player-place">Petak ${person.position} | Benar ${person.stats.correct} | Salah ${person.stats.wrong}</span>${zones}</div>`;
     }).join('');
-    if (state.pending?.kind === 'final') $('#objective-text').textContent = 'Final Challenge: jawab benar minimal 4 dari 5 soal.';
+    if (state.pending?.kind === 'final') $('#objective-text').textContent = 'Tantangan Akhir: jawab benar minimal 4 dari 5 soal.';
     else if (state.pending) $('#objective-text').textContent = `Selesaikan ${cellLabel(state.pending.cell)} di petak ${state.pending.cell}.`;
-    else $('#objective-text').textContent = 'Capai petak 40, lalu jawab Final Challenge.';
+    else $('#objective-text').textContent = 'Capai petak 40, lalu jawab Tantangan Akhir.';
+    scheduleBot();
   }
 
-  function setStatus(message) { $('#status-text').textContent = message; }
+  function setStatus(message) { $('#status-text').textContent = String(message).replaceAll('Final Challenge', 'Tantangan Akhir'); }
   async function animateDice(number) {
     const die = $('#dice-face');
     die.classList.remove('rolling', 'dice-stop');
@@ -194,13 +211,13 @@
     let displayFace = 1;
     const ticks = setInterval(() => {
       displayFace = displayFace % 6 + 1;
-      die.src = `${cfg.assetBase}/dice-${displayFace}.svg`;
+      die.src = `${cfg.assetBase}/dice-adventure-${displayFace}.svg`;
       playTone(260 + Math.random() * 160, .035, 'square', .018);
     }, 130);
     await wait(1250);
     clearInterval(ticks);
     die.classList.remove('rolling');
-    die.src = `${cfg.assetBase}/dice-${number}.svg`;
+    die.src = `${cfg.assetBase}/dice-adventure-${number}.svg`;
     die.classList.add('dice-stop');
     die.setAttribute('alt', `Dadu menunjukkan angka ${number}`);
     $('#dice-result').textContent = `Hasil lemparan: ${number}`;
@@ -244,7 +261,38 @@
     setStatus(isLadder ? 'Tangga ditemukan! Bidak sedang naik.' : 'Ups, ada ular ramah! Bidak meluncur turun.');
     playTone(isLadder ? 660 : 230, .25, isLadder ? 'sine' : 'triangle', .05);
     await wait(350);
-    await movePawn(playerIndex, origin, destination);
+    const pawn = cell?.querySelector('.pawn');
+    const path = routeArt?.querySelector('.route-path');
+    if (pawn && path && typeof path.getTotalLength === 'function') {
+      const board = $('#board');
+      const boardRect = board.getBoundingClientRect();
+      const pawnRect = pawn.getBoundingClientRect();
+      const copy = pawn.cloneNode(true);
+      copy.className = 'transfer-pawn';
+      copy.style.width = `${pawnRect.width}px`;
+      copy.style.height = `${pawnRect.height}px`;
+      board.append(copy);
+      pawn.style.visibility = 'hidden';
+      const length = path.getTotalLength();
+      const start = path.getPointAtLength(0);
+      const xOffset = pawnRect.left - boardRect.left - start.x;
+      const yOffset = pawnRect.top - boardRect.top - start.y;
+      const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 950;
+      await new Promise(resolve => {
+        let started;
+        function frame(now) {
+          started ??= now;
+          const t = duration ? Math.min((now - started) / duration, 1) : 1;
+          const eased = t * t * (3 - 2 * t);
+          const point = path.getPointAtLength(length * eased);
+          copy.style.left = `${point.x + xOffset}px`;
+          copy.style.top = `${point.y + yOffset}px`;
+          if (t < 1) requestAnimationFrame(frame); else resolve();
+        }
+        requestAnimationFrame(frame);
+      });
+      copy.remove();
+    }
     state.players[playerIndex].position = destination;
     cell?.classList.remove('route-active');
     routeArt?.classList.remove('route-glow');
@@ -254,6 +302,43 @@
     setStatus(event.message || (isLadder ? 'Hore! Kamu naik tangga dan makin dekat ke tujuan.' : 'Kamu bertemu ular. Yuk lanjutkan dari petak ini!'));
   }
 
+  function scheduleBot() {
+    if (botTimer || botBusy || rolling || submitting || syncBlocked || phase !== 'ACTIVE' || !state || !$('#setup').hidden) return;
+    const feedbackIsBot = state.last_feedback && state.players[state.last_feedback.player_index]?.is_bot;
+    if (state.status !== 'active' && !feedbackIsBot) return;
+    if (state.last_feedback && !feedbackIsBot) return;
+    if (!feedbackIsBot && !me().is_bot) return;
+    botTimer = setTimeout(async () => {
+      botTimer = null;
+      if (botBusy || rolling || submitting || syncBlocked || phase !== 'ACTIVE' || !$('#setup').hidden) return;
+      botBusy = true;
+      try {
+        if (state.last_feedback) {
+          const saved = state.last_feedback;
+          const response = await request(app.dataset.actionUrl, {game_id:gameId, action:'ack', revision:state.revision ?? 0});
+          state = response.state;
+          if (state.status === 'completed') { showReport(saved.report); return; }
+          if (saved.event && ['snake','ladder'].includes(saved.event.type)) await animateTransfer(saved.event, saved.player_index);
+          if (!state.pending && !me().is_bot) setStatus('Giliran lawan selesai. Sekarang giliranmu!');
+        } else if (state.pending && me().is_bot) {
+          const questionId = state.pending.ids[state.pending.index];
+          $('#bot-notice-text').textContent = `Lawan sedang menjawab: ${questions[questionId]?.question || 'tantangan ini'}`;
+          setStatus(`${me().name} sedang menjawab tantangan...`);
+          await wait(1600);
+          const response = await request(app.dataset.actionUrl, {game_id:gameId, action:'bot_answer', revision:state.revision ?? 0});
+          state = response.state;
+          $('#bot-notice-text').textContent = response.feedback.correct ? 'Lawan menjawab benar.' : 'Jawaban lawan belum tepat.';
+          setStatus(`${state.players[response.state.last_feedback.player_index].name} selesai menjawab.`);
+          await wait(1400);
+        } else if (me().is_bot) {
+          $('#bot-notice-text').textContent = 'Lawan sedang melempar dadu dan bergerak.';
+          setStatus(`Giliran ${me().name} melempar dadu.`);
+          await roll();
+        }
+      } catch (_) { await syncState(); }
+      finally { botBusy = false; renderState(); }
+    }, 800);
+  }
   async function roll() {
     if (phase !== 'ACTIVE' || !gameId || !state || state.pending || state.last_feedback || rolling || syncBlocked) return;
     rolling = true;
@@ -275,7 +360,7 @@
       renderState();
       if (event.type === 'challenge' || event.type === 'final') {
         setStatus(event.message);
-        openChallenge(event.question_id || state.pending.ids[0]);
+        if (!state.players[playerIndex].is_bot) openChallenge(event.question_id || state.pending.ids[0]);
       } else if (event.type === 'overshoot') {
         setStatus(event.message);
       } else {
@@ -331,7 +416,7 @@
         row.className = 'order-item';
         row.draggable = true;
         row.dataset.value = item;
-        row.innerHTML = `<span class="drag-handle" aria-hidden="true">::</span><span class="order-label">${safe(item)}</span><span class="order-controls"><button type="button" class="order-up" aria-label="Naikkan urutan">Up</button><button type="button" class="order-down" aria-label="Turunkan urutan">Down</button></span>`;
+        row.innerHTML = `<span class="drag-handle" aria-hidden="true">::</span><span class="order-label">${safe(({faring:"faring (belakang hidung dan mulut)",trakea:"trakea (batang tenggorokan)",bronkus:"bronkus (cabang tenggorokan)",alveolus:"alveolus (kantung udara)"})[item] || item)}</span><span class="order-controls"><button type="button" class="order-up" aria-label="Naikkan urutan">Naik</button><button type="button" class="order-down" aria-label="Turunkan urutan">Turun</button></span>`;
         list.append(row);
       });
       enableSort(list);
@@ -403,7 +488,7 @@
     $('#continue').hidden = true;
     const activityLabel = currentQuestion.picture_activity ? 'TANTANGAN GAMBAR' : ({choice:'PILIH JAWABAN',scenario:'PILIH TINDAKAN',order:'URUTKAN',match:'PASANGKAN',sort:'KELOMPOKKAN'}[currentQuestion.type] || 'TANTANGAN');
     $('#challenge-meta').textContent = `PETAK ${currentQuestion.cell} - ZONA ${currentQuestion.zone.toUpperCase()} - ${activityLabel}`;
-    $('#challenge-title').textContent = currentQuestion.cell === 40 ? 'Final Challenge: Penjaga Pernapasan' : `Tantangan petak ${currentQuestion.cell}`;
+    $('#challenge-title').textContent = currentQuestion.cell === 40 ? 'Tantangan Akhir: Penjaga Pernapasan' : `Tantangan petak ${currentQuestion.cell}`;
     $('#challenge-prompt').textContent = currentQuestion.question;
     $('#hint-toggle').hidden = false;
     $('#hint-toggle').textContent = 'Butuh petunjuk?';
@@ -513,8 +598,8 @@
       if (!response.ok) throw new Error('Tidak dapat memuat progres.');
       const data = await response.json(); state = data.state; syncBlocked = false;
       renderState();
-      if (state.last_feedback) presentFeedback(state.last_feedback);
-      else if (state.pending) openChallenge(state.pending.ids[state.pending.index]);
+      if (state.last_feedback && !state.players[state.last_feedback.player_index]?.is_bot) presentFeedback(state.last_feedback);
+      else if (state.pending && !me().is_bot) openChallenge(state.pending.ids[state.pending.index]);
       else { $('#challenge').hidden = true; setStatus('Progres terbaru berhasil dimuat.'); }
     } catch (_) { setStatus('Progres belum dapat diperiksa. Periksa koneksi lalu coba lagi.'); }
     renderState();
@@ -522,8 +607,8 @@
   $('#retry-sync').addEventListener('click', syncState);
   $('#reopen-challenge').addEventListener('click', () => {
     if (submitting || syncBlocked) return;
-    if (state.last_feedback) presentFeedback(state.last_feedback);
-    else if (state.pending) openChallenge(state.pending.ids[state.pending.index]);
+    if (state.last_feedback && !state.players[state.last_feedback.player_index]?.is_bot) presentFeedback(state.last_feedback);
+    else if (state.pending && !me().is_bot) openChallenge(state.pending.ids[state.pending.index]);
     renderState();
   });
 
@@ -542,7 +627,7 @@
       const accuracy = stats.answered ? Math.round(stats.correct / stats.answered * 100) : 0;
       const revisit = ['a', 'b', 'c'].filter(zone => stats.by_zone[zone].answered && stats.by_zone[zone].correct / stats.by_zone[zone].answered < .6).map(zone => `Zona ${zone.toUpperCase()}`);
       return `<div class="report-player"><h3>${safe(player.name)}${report?.winner === index ? ' - Pemenang' : ''}</h3><p>Posisi: petak ${player.position} - Benar ${stats.correct}/${stats.answered} (${accuracy}%) - Salah ${stats.wrong}</p><p>Zona A ${stats.by_zone.a.correct}/${stats.by_zone.a.answered} - Zona B ${stats.by_zone.b.correct}/${stats.by_zone.b.answered} - Zona C ${stats.by_zone.c.correct}/${stats.by_zone.c.answered}</p><p>Ditemukan: ${safe((player.found_organs || []).join(', ') || 'Belum ada')}<br>Dipahami: ${safe((player.learned_organs || []).join(', ') || 'Belum ada')}<br>Dikuasai: ${safe((player.mastered_organs || []).join(', ') || 'Belum ada')}</p><b>${revisit.length ? 'Topik untuk diulang: ' + revisit.join(', ') : 'Terus berlatih semua zona.'}</b></div>`;
-    }).join('') + (report?.status === 'completed' ? '<div class="win-banner">Hebat! Kamu menyelesaikan Final Challenge.</div>' : '<p class="small">Laporan tersimpan otomatis setelah setiap aksi.</p>');
+    }).join('') + (report?.status === 'completed' ? '<div class="win-banner">Hebat! Kamu menyelesaikan Tantangan Akhir.</div>' : '<p class="small">Laporan tersimpan otomatis setelah setiap aksi.</p>');
     $('#report-modal').hidden = false;
   }
 
@@ -557,7 +642,7 @@
       if (!data.games.length) { root.textContent = 'Belum ada permainan yang selesai.'; return; }
       data.games.forEach(game => {
         const row = document.createElement('div'); row.className = 'report-player';
-        const label = document.createElement('p'); label.textContent = (game.completed_at || 'Tanggal tidak tersedia') + ' - ' + (game.report?.mode === 'multiplayer' ? 'Bermain Berdua' : 'Bermain Sendiri');
+        const label = document.createElement('p'); label.textContent = (game.completed_at || 'Tanggal tidak tersedia') + ' - ' + (game.report?.mode === 'multiplayer' ? 'Melawan komputer' : 'Bermain sendiri');
         const button = document.createElement('button'); button.className = 'secondary'; button.textContent = 'Lihat Laporan'; button.disabled = !game.report;
         button.addEventListener('click', () => { $('#history-modal').hidden = true; showReport(game.report); });
         row.append(label, button); root.append(row);
@@ -602,7 +687,7 @@
     finally { $('#start').disabled = false; }
   });
   $('#configure').addEventListener('click', () => {
-    if (rolling || state.pending) return;
+    if (rolling || submitting || syncBlocked) return;
     $('#game').hidden = true;
     $('#setup').hidden = false;
     $('#setup-cancel').hidden = false;
@@ -641,7 +726,7 @@
     renderBoard();
     renderState();
     setStatus('Petualangan siap dilanjutkan.');
-    if (state.last_feedback) { presentFeedback(state.last_feedback); } else if (state.pending) {
+    if (state.last_feedback && !state.players[state.last_feedback.player_index]?.is_bot) { presentFeedback(state.last_feedback); } else if (state.pending && !me().is_bot) {
       const questionId = state.pending.ids[state.pending.index];
       if (questionId) openChallenge(questionId);
     }
@@ -706,7 +791,7 @@
     phase = 'AWAITING_PLAYER_CHOICE';
     const labels = { a: 'Organ & jalur udara', b: 'Kualitas udara', c: 'Kebiasaan sehat' };
     const multiplayer = state.mode === 'multiplayer';
-    $('#resume-summary').innerHTML = `<div class="resume-mode">${multiplayer ? `Bermain berdua · ${state.players.length} pemain <span>Giliran ${safe(me().name)}</span>` : 'Bermain sendiri'}</div>` + state.players.map(player => {
+    $('#resume-summary').innerHTML = `<div class="resume-mode">${multiplayer ? `Melawan komputer · ${state.players.length} pemain <span>Giliran ${safe(me().name)}</span>` : 'Bermain sendiri'}</div>` + state.players.map(player => {
       const zone = zoneFor(player.position);
       const progress = Math.round((player.position - 1) / 39 * 100);
       return `<div class="resume-player"><div class="resume-player-head"><b>${safe(player.name)}</b><strong>Petak ${player.position} <span>/ 40</span></strong></div><div class="resume-player-detail">Zona ${zone.toUpperCase()} · ${labels[zone]} <span>Benar ${player.stats.correct} · Salah ${player.stats.wrong}</span></div><div class="resume-progress" role="progressbar" aria-label="Progres papan ${safe(player.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div><div class="resume-progress-label">Progres papan <b>${progress}%</b></div></div>`;

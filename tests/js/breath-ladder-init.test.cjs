@@ -1,4 +1,4 @@
-﻿const test = require('node:test');
+const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
@@ -8,7 +8,7 @@ function initialize(state) {
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
       id, hidden: true, disabled: false, dataset: {}, style: {}, classList: { add(){}, remove(){}, toggle(){} },
-      addEventListener(){}, focus(){}, setAttribute(){}, append(){}, replaceChildren(){}, remove(){},
+      listeners: {}, addEventListener(type, handler){ this.listeners[type] = handler; }, focus(){}, setAttribute(){}, append(){}, replaceChildren(){}, remove(){},
       getBoundingClientRect(){ return {width:0,height:0,left:0,top:0}; },
       querySelector(){ return element('child'); }, querySelectorAll(){ return []; },
     });
@@ -50,4 +50,15 @@ test('an untouched saved session starts without a resume dialog', () => {
 test('a previous move is progress even when a player is back at the starting cell', () => {
   const { element } = initialize({status:'active',mode:'solo',current_player:0,moves:1,players:[{name:'Dika',position:1,stats:{answered:0,correct:0,wrong:0}}]});
   assert.equal(element('#resume-choice').hidden, false);
+});
+
+test('configuration remains available with a pending challenge without replacing progress', () => {
+  const stats = {answered:0,correct:0,wrong:0,by_zone:{a:{answered:0,correct:0},b:{answered:0,correct:0},c:{answered:0,correct:0}}};
+  const state = {status:'active',mode:'solo',current_player:0,moves:1,history:[],pending:{kind:'challenge',cell:2,ids:['A02'],index:0},players:[{name:'Dika',position:2,stats}]};
+  const { element } = initialize(state);
+  element('#resume-game').listeners.click();
+  element('#configure').listeners.click();
+  assert.equal(element('#setup').hidden, false);
+  assert.equal(element('#game').hidden, true);
+  assert.equal(state.pending.ids[0], 'A02');
 });
