@@ -30,7 +30,7 @@
             @endforeach
         </div><a class="button primary" href="{{ route('evaluasi-akhir', ['ulang' => 1]) }}">Kerjakan lagi</a></section>
     @else
-        <section class="intro"><span class="eyebrow">IPAS KELAS VI · EVALUASI SUMATIF</span><h1>Uji pemahamanmu</h1><p>Jawab 15 soal pilihan ganda tentang organ pernapasan, rumah sehat, dan cara menjaga kesehatan pernapasan.</p><div class="intro-facts"><span>15 soal</span><span>Pilihan ganda</span><span>KKM 75</span></div></section>
+        <section class="intro"><span class="eyebrow">IPAS KELAS VI · EVALUASI SUMATIF</span><h1>Uji pemahamanmu</h1><p>Jawab 15 soal pilihan ganda tentang organ pernapasan, rumah sehat, dan cara menjaga kesehatan pernapasan.</p><div class="intro-facts"><span>15 soal</span><span>Pilihan ganda</span></div></section>
         @if ($errors->any())<div class="error" role="alert">{{ $errors->first('answers') ?? $errors->first() }}</div>@endif
         <form id="assessment-form" method="post" action="{{ route('evaluasi-akhir.submit') }}">@csrf
             <div class="assessment-header"><span class="eyebrow">KUIS EVALUASI · 15 SOAL</span><h2>Kerjakan satu soal setiap langkah</h2></div>

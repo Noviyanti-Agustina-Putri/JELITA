@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/belajar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/belajar-redesign.css') }}?v={{ filemtime(public_path('css/belajar-redesign.css')) }}">
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/belajar.js') }}?v={{ filemtime(public_path('js/belajar.js')) }}" defer></script>
 </head>

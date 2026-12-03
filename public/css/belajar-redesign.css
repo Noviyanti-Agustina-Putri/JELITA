@@ -1,0 +1,310 @@
+/* Shared student learning experience: clearer type, richer lesson cards, visible feedback. */
+:root {
+    --learn-blue: #6fa8dc;
+    --learn-blue-deep: #3f81bd;
+    --learn-ink: #24476b;
+    --learn-copy: #506984;
+    --learn-line: #d7e9f8;
+    --learn-surface: #f4f9fe;
+    --learn-pink: #f4a6b8;
+    --learn-teal: #70c6b7;
+    --learn-yellow: #f9d77e;
+}
+
+body { background: #f7fbff; color: var(--learn-ink); }
+.sidebar { width: 292px; padding: 25px 19px 18px; }
+.main-area { margin-left: 292px; }
+.brand-logo { width: 100%; max-width: 218px; height: auto; object-fit: contain; }
+.nav-label { margin-top: 27px; font-size: 11px; letter-spacing: 1.3px; }
+.subtopic-name small { font-size: 10px; }
+.subtopic-name strong { font-size: 13px; line-height: 1.4; }
+.subtopic-number { width: 30px; height: 30px; font-size: 13px; }
+.current-marker { font-size: 10px; }
+.activity-list { gap: 4px; margin-left: 39px; padding: 6px 0 4px 11px; }
+.activity-link { min-height: 39px; gap: 9px; font-size: 13px; }
+.activity-icon { width: 23px; height: 23px; border-radius: 7px; font-size: 11px; }
+.final-assessment-link { min-height: 58px; }
+.final-assessment-link strong { font-size: 13px; }
+.final-assessment-link small { font-size: 11px; }
+.xp-card { padding: 14px; border-color: #d9eaf7; border-radius: 16px; background: linear-gradient(135deg, #fffdf5, #f5faff); }
+.xp-icon { width: 40px; height: 40px; font-size: 18px; }
+.xp-card small { font-size: 11px; }
+.xp-card strong { font-size: 15px; }
+.exit-link { min-height: 42px; font-size: 13px; }
+
+.topbar { height: 76px; padding-inline: clamp(24px, 3vw, 52px); }
+.breadcrumb { gap: 12px; font-size: 12px; }
+.learner-chip { gap: 11px; }
+.learner-avatar { width: 42px; height: 42px; font-size: 16px; box-shadow: 0 0 0 4px #edf6fd; }
+.learner-chip small { font-size: 11px; }
+.learner-chip strong { font-size: 14px; }
+.page-content { width: min(1450px, 100%); padding: 34px clamp(22px, 3vw, 48px) 26px; }
+.lesson-heading { min-height: 204px; padding: 28px 36px; border-color: #d9eafa; border-radius: 24px; background: radial-gradient(circle at 93% 8%, #fff6f8 0 85px, transparent 86px), linear-gradient(110deg, #fff 45%, #f2f9ff); box-shadow: 0 10px 30px #315d7d0a; }
+.lesson-heading h1 { max-width: 850px; margin-top: 10px; font-size: clamp(29px, 2.35vw, 37px); line-height: 1.16; letter-spacing: -.7px; }
+.lesson-heading p { max-width: 790px; font-size: 16px; line-height: 1.65; }
+.topic-pill { padding: 7px 11px; border: 1px solid #d9eafa; border-radius: 99px; background: #fff; font-size: 12px; letter-spacing: .8px; }
+.topic-pill span { width: 8px; height: 8px; }
+.lesson-heading .heading-art { width: clamp(190px, 21vw, 270px); height: 180px; padding: 7px; border-radius: 50%; background: radial-gradient(circle, #e9f6ff 0 53%, #f7fbff 54% 69%, transparent 70%); }
+.lesson-heading .heading-art img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 10px #315d7d18); }
+.activity-progress { gap: 12px; margin: 24px 0 18px; padding: 0 8px; }
+.activity-step { gap: 10px; }
+.activity-step span { width: 34px; height: 34px; border-width: 2px; font-size: 13px; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.activity-step strong { font-size: 14px; }
+.activity-step.active span { transform: scale(1.08); box-shadow: 0 0 0 5px #6fa8dc24; }
+.activity-step.done span { border-color: var(--learn-teal); background: var(--learn-teal); }
+.step-connector { height: 3px; min-width: 15px; border-radius: 99px; background: #dceaf5; }
+.lesson-card { border-color: #dceaf7; border-radius: 24px; box-shadow: 0 12px 34px #24476b0c; }
+.lesson-card-top { align-items: center; padding: 27px 34px 20px; }
+.section-eyebrow { font-size: 11px; letter-spacing: 1.1px; }
+.lesson-card-top h2 { margin-top: 7px; font-size: 25px; line-height: 1.25; }
+.page-count { padding: 9px 13px; border: 1px solid #e5eff8; border-radius: 99px; font-size: 12px; }
+.lesson-content { min-height: 390px; padding: 0 34px 30px; }
+.lesson-navigation { min-height: 82px; padding: 15px 30px; }
+.button { min-height: 48px; padding-inline: 20px; border-radius: 14px; font-size: 15px; }
+.button-next { box-shadow: 0 6px 15px #6fa8dc35; }
+.button-next:not(:disabled):active, .button-previous:not(:disabled):active { transform: translateY(1px) scale(.985); }
+.navigation-hint { max-width: 48%; font-size: 13px; line-height: 1.4; }
+.lesson-footer { padding: 17px 4px; font-size: 11px; letter-spacing: .3px; }
+
+.material-stream { gap: 22px; }
+.material-stream > .material-reading > p:first-child,
+.material-reading > p:first-child { color: #405d79; font-size: 17px; line-height: 1.8; }
+.material-reading { display: grid; gap: 18px; font-size: 16px; line-height: 1.8; }
+.material-reading p, .breath-info-card p, .gas-exchange-card p { color: var(--learn-copy); font-size: 16px; line-height: 1.75; }
+.material-reading > p { margin: 0; }
+.material-reading strong { color: var(--learn-ink); }
+.material-reading > .source-note { font-size: 13px; }
+.material-layout { gap: 34px; }
+.material-copy h3 { font-size: 25px; }
+.material-copy p { font-size: 16px; line-height: 1.75; }
+.fact-box { padding: 15px 17px; border-radius: 15px; font-size: 14px; }
+.diagram-card { min-height: 320px; border: 1px solid #d9eafa; border-radius: 20px; background: radial-gradient(circle at 50% 42%, #fff 0 32%, #f0f8ff 100%); }
+.respiratory-diagram { max-width: 390px; }
+.diagram-caption { font-size: 13px; }
+.organ-chips { gap: 8px; }
+.organ-chip { padding: 8px 12px; font-size: 13px; }
+.inline-animation { gap: 20px; padding: 24px; border-radius: 21px; }
+.inline-animation-copy h3 { font-size: 25px; }
+.inline-animation-copy p { font-size: 15px; line-height: 1.7; }
+.lung-viewer-shell { min-height: 430px; border-radius: 20px; background: radial-gradient(circle at 50% 45%, #fff 0, #f0f8ff 72%); }
+.lung-viewer-stage { min-height: 410px; }
+.breathing-controls { gap: 16px; padding: 19px; border-radius: 18px; }
+.breathing-status { font-size: 13px; }
+.breathing-status strong { font-size: 16px; }
+.breath-toggle { min-height: 48px; padding: 10px 16px; border-radius: 13px; font-size: 15px; }
+.anatomy-material { gap: 22px; }
+.anatomy-intro, .exploration-subtitle, .explore-instruction { margin: 0; font-size: 16px; line-height: 1.75; }
+.anatomy-dashboard { grid-template-columns: minmax(0, 1.2fr) minmax(340px, .8fr); gap: 20px; }
+.anatomy-model-card, .breathing-control-card, .organ-picker-card { padding: 22px; border-color: #dceaf7; border-radius: 20px; box-shadow: 0 7px 22px #24476b09; }
+.anatomy-card-heading h3, .breathing-control-card h3, .organ-picker-card h3 { font-size: 21px; }
+.anatomy-card-heading .exploration-camera-button, .exploration-camera-button { min-height: 42px; padding: 8px 13px; border-radius: 12px; font-size: 13px; }
+.anatomy-viewer-wrap { min-height: 510px; border-color: #d4e8f8; border-radius: 19px; background: radial-gradient(ellipse at 50% 44%, #fff 0 35%, #eaf5ff 100%); }
+.anatomy-viewer-wrap model-viewer { height: 510px; }
+.model-loading { padding: 10px 14px; border-radius: 99px; font-size: 13px; }
+.silhouette-caption, .model-limit-note, .source-note { font-size: 13px; line-height: 1.6; }
+.airflow-display { gap: 20px; padding: 17px; border-radius: 16px; }
+.airflow-copy strong { font-size: 15px; }
+.airflow-copy span { font-size: 14px; line-height: 1.5; }
+.airflow-labels { font-size: 12px; }
+.anatomy-side-panel { gap: 16px; }
+.anatomy-breath-buttons { gap: 10px; }
+.anatomy-breath-buttons .breath-toggle { min-height: 52px; font-size: 14px; }
+.anatomy-reading { gap: 18px; padding: 23px; border-radius: 19px; }
+.anatomy-reading > h3 { font-size: 24px; }
+.breath-compare-grid { gap: 16px; }
+.breath-info-card { min-height: 170px; padding: 21px; border-radius: 18px; }
+.breath-info-card h3 { margin: 10px 0; font-size: 21px; }
+.gas-exchange-card { gap: 18px; padding: 19px; border-radius: 18px; }
+.gas-exchange-icon { min-width: 94px; height: 72px; border-radius: 17px; font-size: 16px; }
+.gas-exchange-card h3 { font-size: 20px; }
+.exploration-discovery { grid-template-columns: minmax(0, 1.18fr) minmax(360px, .82fr); align-items: start; gap: 22px; }
+.exploration-viewer-shell { height: 520px; min-height: 520px; border: 1px solid #d8eafa; border-radius: 20px; background: radial-gradient(circle at 50% 45%, #fff 0 30%, #edf7ff 100%); }
+.exploration-activity, .respiratory-exploration-panel { gap: 14px; padding: 22px; border: 1px solid #dceaf7; border-radius: 20px; background: linear-gradient(155deg, #f5faff, #fff 65%); }
+.exploration-activity h3, .respiratory-exploration-panel h3 { margin: 0; font-size: 22px; }
+.exploration-step-count { padding: 10px 13px; border-radius: 12px; background: #e9f5ff; color: #3f81bd; font-size: 14px; font-weight: 900; }
+.respiratory-exploration-list { gap: 9px; }
+.respiratory-explore-part-button, .anatomy-part-button { min-height: 48px; padding: 10px 12px; border-radius: 12px; font-size: 14px; transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease; }
+.respiratory-explore-part-button:hover, .anatomy-part-button:hover { transform: translateY(-1px); }
+.respiratory-explore-part-button.is-active, .anatomy-part-button.is-selected { box-shadow: 0 0 0 2px #6fa8dc inset, 0 5px 13px #6fa8dc1d; }
+.respiratory-organ-detail, .anatomy-detail { padding: 17px; border-radius: 15px; background: #fff; }
+.respiratory-organ-detail h4, .anatomy-detail h4 { font-size: 21px; }
+.respiratory-organ-detail p, .anatomy-detail p { font-size: 15px; line-height: 1.7; }
+.detail-kicker { font-size: 11px; letter-spacing: .8px; }
+.detail-zoom-button { min-height: 42px; padding: 8px 13px; border-radius: 11px; font-size: 14px; }
+.exploration-hints { gap: 12px; margin-top: 10px; font-size: 13px; }
+.exploration-camera-controls { gap: 10px; margin-top: 12px; }
+.anatomy-callout-label { padding: 8px 12px; border-radius: 11px; font-size: 14px; }
+.anatomy-hotspot { width: 34px; height: 34px; }
+.anatomy-highlight { width: 25px; height: 25px; }
+
+.summary-card { border-color: #dceaf7; border-radius: 21px; box-shadow: 0 8px 24px #24476b09; }
+.summary-banner { padding: 23px 27px; background: linear-gradient(105deg, #eaf5ff, #f8fcff); }
+.summary-banner .section-eyebrow { padding: 6px 10px; border-radius: 99px; font-size: 11px; }
+.summary-banner h3 { margin-top: 9px; font-size: 24px; }
+.summary-points { counter-reset: summary-point; gap: 12px; padding: 22px 26px; list-style: none; font-size: 16px; line-height: 1.65; }
+.summary-points li { position: relative; min-height: 54px; padding: 14px 16px 14px 58px; border: 1px solid #e4eff8; border-left: 4px solid var(--learn-blue); border-radius: 14px; background: #fff; }
+.summary-points li:nth-child(2) { border-left-color: var(--learn-teal); background: #f7fcfb; }
+.summary-points li:nth-child(3) { border-left-color: var(--learn-yellow); background: #fffdf6; }
+.summary-points li:nth-child(4) { border-left-color: var(--learn-pink); background: #fff9fb; }
+.summary-points li::before { counter-increment: summary-point; content: counter(summary-point); position: absolute; top: 50%; left: 16px; display: grid; width: 28px; height: 28px; place-items: center; border-radius: 9px; background: #eaf4fc; color: #477fae; font-size: 13px; font-weight: 900; transform: translateY(-50%); }
+.breathing-summary-grid { gap: 14px; padding: 22px; }
+.breathing-summary-item { min-height: 185px; padding: 20px; border-radius: 17px; box-shadow: 0 5px 15px #24476b08; }
+.breathing-summary-item:nth-child(1) { border-top: 5px solid var(--learn-blue); background: linear-gradient(155deg, #f2f8ff, #fff 70%); }
+.breathing-summary-item:nth-child(2) { border-top: 5px solid var(--learn-pink); background: linear-gradient(155deg, #fff4f7, #fff 70%); }
+.breathing-summary-item:nth-child(3) { border-top: 5px solid var(--learn-teal); background: linear-gradient(155deg, #f0fbf8, #fff 70%); }
+.breathing-summary-item > span { font-size: 11px; letter-spacing: .7px; }
+.breathing-summary-item h4 { margin: 11px 0; font-size: 21px; }
+.breathing-summary-item p { margin: 0; color: var(--learn-copy); font-size: 15px; line-height: 1.7; }
+.remember-card { align-items: center; gap: 13px; margin: 0 22px; padding: 16px 19px; border-radius: 15px; background: #fff9e8; font-size: 15px; line-height: 1.65; }
+.remember-card strong { display: grid; min-width: 67px; min-height: 42px; place-items: center; border-radius: 12px; background: #ffedbb; font-size: 15px; }
+
+.quiz-layout { display: grid; align-content: start; gap: 17px; max-width: 980px; margin: 0 auto; padding: 8px 0 18px; }
+.quiz-progress-wrap { display: grid; gap: 9px; padding: 16px 18px; border: 1px solid #dceaf7; border-radius: 16px; background: linear-gradient(100deg, #f1f8ff, #fff); }
+.quiz-progress-copy { display: flex; justify-content: space-between; gap: 10px; color: var(--learn-copy); font-size: 14px; }
+.quiz-progress-copy strong { color: #3f81bd; font-weight: 900; }
+.quiz-progress-copy span { color: #7890a8; font-weight: 800; }
+.quiz-progress-track { height: 11px; overflow: hidden; border-radius: 99px; background: #e2edf7; }
+.quiz-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #6fa8dc, #8dd3c7); transition: width .35s ease; }
+.activity-description { margin: 0; color: #617991; font-size: 15px; }
+.quiz-question { margin: 0; padding: 20px 23px; border: 1px solid #dceaf7; border-left: 5px solid var(--learn-blue); border-radius: 16px; background: #f6faff; color: var(--learn-ink); font-size: clamp(21px, 2vw, 27px); line-height: 1.4; }
+.quiz-options { display: grid; gap: 12px; }
+.quiz-option { position: relative; display: flex; min-height: 62px; align-items: center; padding: 14px 18px 14px 58px; border: 2px solid #dce9f4; border-radius: 16px; background: #fff; color: #3d5874; font-size: 17px; line-height: 1.5; text-align: left; cursor: pointer; transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease; }
+.quiz-option::before { position: absolute; left: 17px; display: grid; width: 27px; height: 27px; place-items: center; border: 2px solid #c8dced; border-radius: 9px; background: #f7fbff; color: #5c8eb9; font-size: 13px; font-weight: 900; content: attr(data-choice-letter); }
+.quiz-option:hover:not(:disabled) { transform: translateY(-2px); border-color: #8ab9df; background: #f8fcff; box-shadow: 0 6px 15px #6fa8dc1c; }
+.quiz-option:focus-visible { outline: 3px solid #6fa8dc66; outline-offset: 3px; }
+.quiz-option.selected { box-shadow: 0 0 0 2px currentColor inset; }
+.quiz-option.correct { border-color: #62b79b; background: #effaf6; color: #267b5c; }
+.quiz-option.correct::before { border-color: #62b79b; background: #dff5ed; color: #267b5c; content: '✓'; }
+.quiz-option.wrong { border-color: #e58b9f; background: #fff4f6; color: #a94e65; }
+.quiz-option.wrong::before { border-color: #e58b9f; background: #ffe6ec; color: #a94e65; content: '×'; }
+.quiz-option:disabled { cursor: default; opacity: 1; }
+.quiz-feedback { min-height: 47px; padding: 13px 16px; border: 1px solid #e1edf6; border-radius: 13px; background: #f7fbff; color: #637b94; font-size: 14px; font-weight: 800; line-height: 1.5; }
+.quiz-feedback:not(:empty) { transition: background .2s ease, color .2s ease; }
+.quiz-feedback.is-correct { border-color: #b9e7d5; background: #effaf6; color: #267b5c; }
+.quiz-feedback.is-wrong { border-color: #f1c5cf; background: #fff4f6; color: #a94e65; }
+.result-panel { display: grid; justify-items: center; gap: 12px; padding: 36px; border: 1px solid #dceaf7; border-radius: 22px; background: radial-gradient(circle at 50% 0, #eff8ff, #fff 68%); text-align: center; }
+.result-panel h3 { margin: 0; font-size: 27px; }
+.result-panel p { margin: 0; font-size: 17px; line-height: 1.6; }
+.result-mark { display: grid; width: 66px; height: 66px; place-items: center; border-radius: 22px; background: #e2f6ee; color: #3d9a7b; font-size: 34px; font-weight: 900; }
+
+.field-observation { padding: 24px; border-color: #dceaf7; border-radius: 20px; background: linear-gradient(145deg, #f4faff, #fff 65%); font-size: 16px; line-height: 1.7; }
+.observation-checklist { gap: 12px; }
+.observation-checklist label { padding: 16px; border-color: #dfeaf4; border-radius: 14px; font-size: 15px; line-height: 1.55; transition: border-color .16s ease, background .16s ease, box-shadow .16s ease; }
+.observation-checklist label:has(input:checked) { border-color: #70c6b7; background: #f0fbf8; box-shadow: 0 0 0 2px #70c6b733; }
+.observation-checklist input { width: 21px; height: 21px; }
+.observation-record { gap: 13px; }
+.observation-record label { gap: 8px; font-size: 14px; }
+.observation-input { min-height: 48px; padding: 10px 12px; border-radius: 12px; font-size: 15px; }
+
+@media (max-width: 1100px) {
+    .sidebar { width: 272px; }
+    .main-area { margin-left: 272px; }
+    .page-content { padding-inline: 24px; }
+    .lesson-heading { padding: 24px; }
+    .lesson-heading .heading-art { width: 205px; height: 165px; }
+    .anatomy-dashboard, .exploration-discovery { grid-template-columns: 1fr; }
+    .anatomy-viewer-wrap, .anatomy-viewer-wrap model-viewer { height: 470px; min-height: 470px; }
+    .exploration-viewer-shell { height: 470px; min-height: 470px; }
+    .anatomy-side-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+    .sidebar { width: min(320px, 88vw); }
+    .main-area { margin-left: 0; }
+    .page-content { width: min(760px, 100%); padding: 24px 22px; }
+    .lesson-heading { min-height: 185px; }
+    .lesson-heading h1 { font-size: clamp(27px, 4vw, 34px); }
+    .lesson-heading p { font-size: 15px; }
+    .lesson-content { min-height: 0; }
+    .material-layout { grid-template-columns: 1fr 1fr; }
+    .breathing-summary-grid { grid-template-columns: 1fr; }
+    .breathing-summary-item { min-height: auto; }
+}
+
+@media (max-width: 560px) {
+    .topbar { height: 64px; padding-inline: 13px; }
+    .breadcrumb { gap: 6px; margin-left: 9px; font-size: 10px; }
+    .learner-avatar { width: 36px; height: 36px; }
+    .learner-chip strong { font-size: 12px; }
+    .page-content { padding: 17px 13px 15px; }
+    .lesson-heading { min-height: 150px; padding: 18px 16px; border-radius: 19px; }
+    .lesson-heading h1 { max-width: 100%; font-size: 26px; }
+    .lesson-heading p { max-width: 100%; padding-right: 55px; font-size: 14px; line-height: 1.5; }
+    .topic-pill { padding: 6px 8px; font-size: 10px; }
+    .lesson-heading .heading-art { position: absolute; right: 5px; bottom: 7px; width: 95px; height: 92px; opacity: .96; }
+    .activity-progress { gap: 3px; margin: 18px 0 13px; }
+    .activity-step { flex-direction: column; gap: 5px; min-width: 0; }
+    .activity-step span { width: 28px; height: 28px; font-size: 11px; }
+    .activity-step strong { font-size: 11px; }
+    .lesson-card { border-radius: 19px; }
+    .lesson-card-top { gap: 8px; padding: 19px 16px 14px; }
+    .section-eyebrow { font-size: 10px; }
+    .lesson-card-top h2 { font-size: 21px; }
+    .page-count { flex: none; padding: 7px 9px; font-size: 10px; }
+    .lesson-content { padding: 0 15px 18px; }
+    .lesson-navigation { gap: 9px; padding: 12px; }
+    .button { min-height: 45px; padding-inline: 13px; font-size: 13px; }
+    .navigation-hint { order: 3; width: 100%; max-width: none; font-size: 12px; }
+    .lesson-footer { gap: 8px; padding: 13px 2px; font-size: 9px; }
+    .material-reading { gap: 14px; font-size: 15px; }
+    .material-reading p, .breath-info-card p, .gas-exchange-card p { font-size: 15px; }
+    .material-layout { grid-template-columns: 1fr; gap: 15px; }
+    .material-copy h3 { font-size: 22px; }
+    .diagram-card { min-height: 240px; }
+    .respiratory-diagram { max-width: 300px; }
+    .inline-animation { gap: 13px; padding: 15px; }
+    .inline-animation-copy h3 { font-size: 22px; }
+    .inline-animation-copy p { font-size: 14px; }
+    .lung-viewer-shell, .lung-viewer-stage { min-height: 320px; }
+    .breathing-controls { padding: 14px; }
+    .breath-toggle { min-height: 48px; font-size: 14px; }
+    .anatomy-model-card, .breathing-control-card, .organ-picker-card { padding: 14px; }
+    .anatomy-card-heading { align-items: flex-start; }
+    .anatomy-card-heading h3, .breathing-control-card h3 { font-size: 18px; }
+    .anatomy-viewer-wrap, .anatomy-viewer-wrap model-viewer { height: min(108vw, 410px); min-height: 300px; }
+    .anatomy-side-panel { grid-template-columns: 1fr; }
+    .anatomy-reading { padding: 15px; }
+    .anatomy-reading > h3 { font-size: 21px; }
+    .breath-info-card { min-height: auto; padding: 16px; }
+    .breath-info-card h3 { font-size: 19px; }
+    .gas-exchange-card { align-items: flex-start; padding: 14px; }
+    .gas-exchange-icon { min-width: 72px; height: 56px; font-size: 12px; }
+    .exploration-viewer-shell { height: min(106vw, 400px); min-height: 300px; }
+    .exploration-activity, .respiratory-exploration-panel { padding: 15px; }
+    .exploration-activity h3, .respiratory-exploration-panel h3 { font-size: 19px; }
+    .respiratory-exploration-list { gap: 7px; }
+    .respiratory-explore-part-button { min-height: 45px; padding: 9px; font-size: 13px; }
+    .respiratory-organ-detail h4 { font-size: 19px; }
+    .respiratory-organ-detail p { font-size: 14px; }
+    .anatomy-callout-label { max-width: 125px; padding: 6px 8px; font-size: 11px; }
+    .summary-banner { padding: 17px; }
+    .summary-banner h3 { font-size: 21px; }
+    .summary-points { gap: 9px; padding: 14px; font-size: 14px; }
+    .summary-points li { padding: 12px 12px 12px 46px; }
+    .summary-points li::before { left: 10px; width: 26px; height: 26px; }
+    .breathing-summary-grid { gap: 10px; padding: 14px; }
+    .breathing-summary-item { padding: 16px; }
+    .breathing-summary-item h4 { font-size: 19px; }
+    .breathing-summary-item p { font-size: 14px; }
+    .remember-card { align-items: flex-start; margin: 0 14px; padding: 13px; font-size: 14px; }
+    .remember-card strong { min-width: 55px; min-height: 37px; font-size: 13px; }
+    .quiz-layout { gap: 13px; padding-top: 4px; }
+    .quiz-progress-wrap { padding: 12px; }
+    .quiz-progress-copy { font-size: 12px; }
+    .activity-description { font-size: 14px; }
+    .quiz-question { padding: 16px; font-size: 21px; }
+    .quiz-option { min-height: 58px; padding: 12px 13px 12px 51px; border-radius: 14px; font-size: 15px; }
+    .quiz-option::before { left: 13px; width: 26px; height: 26px; }
+    .quiz-feedback { font-size: 13px; }
+    .result-panel { padding: 24px 16px; }
+    .result-panel h3 { font-size: 23px; }
+    .result-panel p { font-size: 15px; }
+    .field-observation { padding: 15px; font-size: 15px; }
+    .observation-checklist label { padding: 12px; font-size: 14px; }
+    .observation-record { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .activity-step span, .button, .quiz-progress-track span, .quiz-option,
+    .observation-checklist label, .respiratory-explore-part-button { transition: none !important; }
+}
