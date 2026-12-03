@@ -14,7 +14,7 @@ class MiniGameTest extends TestCase
         $this->withSession(['auth_role' => 'siswa', 'auth_siswa_id' => 1])->get('/mini-game')
             ->assertOk()
             ->assertSeeText('Pilih Permainan')
-            ->assertSeeText('JELITA: Respiratory Run')
+            ->assertSeeText('BUKAH!')
             ->assertSeeText('Memory Flip Card')
             ->assertDontSeeText('NISN')
             ->assertDontSeeText('Kode siswa');
@@ -75,5 +75,28 @@ class MiniGameTest extends TestCase
 
         $this->assertFalse(app('router')->getRoutes()->hasNamedRoute('mini-game.login'));
         $this->assertFalse(app('router')->getRoutes()->hasNamedRoute('mini-game.progress.save'));
+    }
+
+    public function test_bukah_homepage_renders_wetland_redesign_and_preserves_controls(): void
+    {
+        $this->withSession(['auth_role' => 'siswa', 'auth_siswa_id' => 1])
+            ->get(route('mini-game.respiratory-run'))
+            ->assertOk()
+            ->assertSeeText('BUKAH!')
+            ->assertSeeText('MISI MENYELAMATKAN UDARA BERSIH')
+            ->assertSeeText('Berlarilah, hindari bahaya, dan selamatkan pernapasanmu!')
+            ->assertSeeText('Mulai Petualangan')
+            ->assertSeeText('Lanjutkan Perjalanan')
+            ->assertSeeText('Cara Bermain')
+            ->assertSeeText('Hutan Rawa')
+            ->assertSeeText('Sungai Kalimantan')
+            ->assertSee('img/jelita-logo-display.png')
+            ->assertSee('img/bukah-mascot.jpg')
+            ->assertSee('css/bukah-home.css')
+            ->assertSee('id="startButton"', false)
+            ->assertSee('id="continueSaved"', false)
+            ->assertSee('id="howButton"', false)
+            ->assertSee('id="boyCharacterPreview"', false)
+            ->assertSee('id="girlCharacterPreview"', false);
     }
 }

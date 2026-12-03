@@ -1,0 +1,1177 @@
+/* BUKAH! Homepage Redesign — Colorful Adventure Game (Tropical Wetland of South Kalimantan) */
+
+body.bukah-page {
+    background: #F5FAFF;
+    color: #213B5D;
+    overflow-x: hidden;
+}
+
+/* Header */
+.bukah-page .rr-header {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 76px;
+    padding: 10px clamp(16px, 4vw, 52px);
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1.5px solid #DCEBF6;
+    box-shadow: 0 6px 20px rgba(45, 96, 134, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+    z-index: 20;
+}
+
+.bukah-page .rr-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.bukah-page .rr-brand img {
+    width: auto;
+    height: 54px;
+    max-width: 170px;
+    object-fit: contain;
+    display: block;
+}
+
+.bukah-page .rr-brand-game {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #FCE4EC;
+    border: 1.5px solid #F4A6B8;
+    color: #B93F6D;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+.bukah-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bukah-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 999px;
+    color: #315274;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.bukah-nav a svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.bukah-nav a:hover {
+    background: #EDF6FD;
+    color: #2568A2;
+    transform: translateY(-1px);
+}
+
+.bukah-nav a.is-active {
+    background: #FCE4EC;
+    color: #B83A69;
+    border: 1.5px solid #F4A6B8;
+    box-shadow: 0 3px 10px rgba(244, 166, 184, 0.25);
+}
+
+.bukah-page .rr-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.bukah-page .rr-header-chapter {
+    margin-right: 4px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #E6F7F4;
+    border: 1px solid #B7E7DF;
+    color: #257166;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+}
+
+.bukah-page .rr-icon-button {
+    height: 40px;
+    min-width: 40px;
+    padding: 0 11px;
+    border: 1.5px solid #D3E6F5;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #366996;
+    font-size: 15px;
+    font-weight: 900;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.bukah-page .rr-icon-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: #6FA8DC;
+    background: #F2F8FE;
+}
+
+.bukah-page .rr-exit {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 12px;
+    border: 1.5px solid #B9D9F2;
+    background: #FFFFFF;
+    color: #2E6B9E;
+    font-size: 13px;
+    font-weight: 900;
+    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.bukah-page .rr-exit:hover {
+    transform: translateY(-1px);
+    border-color: #6FA8DC;
+    background: #EDF6FE;
+}
+
+/* Main Stage */
+.bukah-page .rr-main {
+    width: min(1360px, calc(100% - 36px));
+    margin: 18px auto 18px;
+}
+
+.bukah-page .rr-game-shell {
+    position: relative;
+    overflow: hidden;
+    min-height: 650px;
+    height: clamp(650px, 80vh, 760px);
+    max-height: 760px;
+    border: 2px solid #FFFFFF;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #8ED4FA 0%, #BCE8FF 48%, #8CD7E4 100%);
+    box-shadow: 0 22px 54px rgba(38, 88, 126, 0.15), 0 4px 12px rgba(38, 88, 126, 0.08);
+}
+
+.bukah-page .rr-game-shell::after {
+    display: none;
+}
+
+.bukah-page #runCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+}
+
+/* Loading Screen Harmonization */
+.bukah-page .rr-loading {
+    background: linear-gradient(180deg, rgba(245, 250, 255, 0.94), rgba(226, 246, 244, 0.94));
+    backdrop-filter: blur(8px);
+}
+
+.bukah-page .rr-spinner {
+    width: 44px;
+    height: 44px;
+    border: 4px solid #D6EEF0;
+    border-top-color: #F4A6B8;
+    border-right-color: #6FA8DC;
+}
+
+.bukah-page .rr-load-track {
+    height: 10px;
+    background: #E2F0F5;
+}
+
+.bukah-page .rr-load-track i {
+    background: linear-gradient(90deg, #6FA8DC, #8DD3C7, #F9D77E);
+}
+
+/* Start Screen — Tropical Wetland of South Kalimantan */
+.bukah-page .rr-start:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 44px);
+    padding: clamp(24px, 3.2vw, 44px) clamp(26px, 4.5vw, 60px);
+    background: transparent;
+    backdrop-filter: none;
+    overflow: hidden;
+}
+
+/* Layered Scenic Wetland Backdrop */
+.bukah-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: linear-gradient(180deg, #86D2FA 0%, #BCE8FF 45%, #84D5E2 100%);
+}
+
+.bukah-scene-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("/img/wetland-wonderland.webp");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    filter: saturate(1.06) brightness(1.02);
+}
+
+.bukah-scene-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(96deg, rgba(245, 250, 255, 0.86) 0%, rgba(245, 250, 255, 0.64) 36%, rgba(245, 250, 255, 0.14) 64%, rgba(245, 250, 255, 0.04) 100%),
+        linear-gradient(180deg, rgba(164, 223, 255, 0.16) 0%, transparent 45%, rgba(111, 168, 220, 0.08) 100%);
+}
+
+/* Decorative Wetland Props */
+.bukah-clouds {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    right: 0;
+    height: 130px;
+}
+
+.bukah-cloud {
+    position: absolute;
+    opacity: 0.9;
+    filter: drop-shadow(0 4px 10px rgba(111, 168, 220, 0.16));
+}
+
+.bukah-cloud--left {
+    top: 10px;
+    left: 26%;
+    width: 118px;
+    animation: bukah-drift 16s ease-in-out infinite alternate;
+}
+
+.bukah-cloud--right {
+    top: 22px;
+    right: 12%;
+    width: 146px;
+    animation: bukah-drift 20s ease-in-out infinite alternate-reverse;
+}
+
+.bukah-kelotok {
+    position: absolute;
+    left: 38%;
+    bottom: 24%;
+    width: clamp(120px, 12vw, 165px);
+    height: auto;
+    filter: drop-shadow(0 8px 12px rgba(34, 86, 118, 0.22));
+    animation: bukah-float 5.2s ease-in-out infinite;
+}
+
+.bukah-foliage-left {
+    position: absolute;
+    left: -12px;
+    bottom: -10px;
+    width: clamp(140px, 16vw, 220px);
+    opacity: 0.94;
+}
+
+.bukah-foliage-right {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    width: clamp(170px, 18vw, 250px);
+    opacity: 0.96;
+}
+
+/* Left Column — Information */
+.bukah-page .rr-start-copy {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 580px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.bukah-page .rr-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #F794B5 0%, #EB6D98 100%);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 6px 16px rgba(235, 109, 152, 0.28);
+    color: #FFFFFF;
+    font-size: clamp(12px, 1vw, 14px);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+}
+
+.bukah-title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 14px 0 8px;
+    position: relative;
+}
+
+.bukah-page .rr-start h1 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: clamp(54px, 5.8vw, 82px);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: 0.02em;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 10px #2D4D7E;
+    text-shadow: 0 6px 0 #233C64, 0 12px 24px rgba(35, 60, 100, 0.24);
+}
+
+.bukah-title-lungs {
+    width: clamp(54px, 5vw, 72px);
+    height: auto;
+    flex-shrink: 0;
+    filter: drop-shadow(0 5px 10px rgba(45, 77, 126, 0.22));
+    animation: bukah-breathe 4s ease-in-out infinite;
+}
+
+.bukah-title-spark {
+    position: absolute;
+    top: -12px;
+    right: -20px;
+    width: 30px;
+    height: 30px;
+    filter: drop-shadow(0 3px 6px rgba(214, 158, 46, 0.35));
+    animation: bukah-twinkle 3.2s ease-in-out infinite;
+}
+
+.bukah-page .rr-start-copy > p.bukah-tagline {
+    max-width: 500px;
+    margin: 0 0 18px;
+    color: #1F3C61;
+    font-size: clamp(18px, 1.45vw, 22px);
+    font-weight: 800;
+    line-height: 1.42;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Three Adventure Highlights */
+.bukah-page .rr-chapter-preview {
+    display: grid;
+    gap: 9px;
+    margin: 0 0 22px;
+    width: min(100%, 340px);
+}
+
+.bukah-feature-pill {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 8px 16px 8px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid #E2EFF8;
+    box-shadow: 0 5px 14px rgba(46, 91, 130, 0.1);
+    color: #214063;
+    font-size: clamp(15px, 1.1vw, 17px);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.bukah-feature-pill b {
+    color: #1F3E63;
+    font-size: inherit;
+    font-weight: 800;
+}
+
+.bukah-feature-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.bukah-feature-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.bukah-feature-icon--air {
+    background: #E2F5E6;
+    color: #469B56;
+}
+
+.bukah-feature-icon--clean {
+    background: #E1F4FC;
+    color: #4393C3;
+}
+
+.bukah-feature-icon--healthy {
+    background: #FCE4EC;
+    color: #E3638F;
+}
+
+/* Action Buttons */
+.bukah-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.bukah-page .rr-primary.bukah-btn-start {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 0 24px;
+    border: 3px solid #FFFFFF;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #F68EB1 0%, #EB5E90 100%);
+    color: #FFFFFF;
+    box-shadow: 0 6px 0 #C84070, 0 12px 24px rgba(235, 94, 144, 0.34);
+    font-size: clamp(16px, 1.2vw, 18px);
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.bukah-page .rr-primary.bukah-btn-start:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, #F89AB9 0%, #EE6998 100%);
+    box-shadow: 0 8px 0 #C84070, 0 16px 28px rgba(235, 94, 144, 0.4);
+}
+
+.bukah-page .rr-primary.bukah-btn-start:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #C84070, 0 6px 14px rgba(235, 94, 144, 0.28);
+}
+
+.bukah-page .rr-primary.bukah-btn-start svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.bukah-btn-play-dot {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.bukah-btn-play-dot svg {
+    width: 11px !important;
+    height: 11px !important;
+    margin-left: 1px;
+}
+
+.bukah-page .rr-primary.rr-resume-save.bukah-btn-resume {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 22px;
+    border: 2.5px solid #6FA8DC;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #215182;
+    box-shadow: 0 5px 0 #BBD9F3, 0 10px 22px rgba(74, 134, 189, 0.18);
+    font-size: clamp(16px, 1.15vw, 17px);
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.bukah-page .rr-primary.rr-resume-save.bukah-btn-resume:hover {
+    transform: translateY(-2px);
+    background: #F4FAFF;
+    box-shadow: 0 7px 0 #BBD9F3, 0 14px 26px rgba(74, 134, 189, 0.24);
+}
+
+.bukah-page .rr-primary.rr-resume-save.bukah-btn-resume svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.bukah-secondary-row {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.bukah-page .rr-start .rr-text-button.bukah-btn-how {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-left: 0;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1.5px solid rgba(111, 168, 220, 0.45);
+    color: #1F4973;
+    font-size: clamp(15px, 1.1vw, 17px);
+    font-weight: 900;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
+    box-shadow: 0 4px 12px rgba(45, 96, 134, 0.08);
+    transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.bukah-page .rr-start .rr-text-button.bukah-btn-how:hover {
+    transform: translateY(-1px);
+    background: #FFFFFF;
+    color: #2463A0;
+}
+
+.bukah-page .rr-start .rr-text-button.bukah-btn-how svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.bukah-page .rr-offline-note {
+    max-width: 440px !important;
+    margin: 12px 0 0 !important;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.76);
+    color: #365674 !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    line-height: 1.45 !important;
+}
+
+/* Right Column — Mascot Composition & Wetland Cards */
+.bukah-page .rr-hero-badges {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border-radius: 0;
+}
+
+.bukah-orbit-outer {
+    position: relative;
+    width: clamp(320px, 31vw, 430px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.78) 0%, rgba(141, 211, 199, 0.38) 62%, rgba(255, 255, 255, 0.14) 100%);
+    border: 3px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 24px 60px rgba(36, 98, 134, 0.18), inset 0 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+.bukah-orbit-outer::before {
+    content: "";
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+}
+
+.bukah-page .rr-badge-player {
+    position: relative;
+    width: 78%;
+    height: 78%;
+    border-radius: 50%;
+    background: #FFF5D6;
+    border: 7px solid #FFFFFF;
+    box-shadow: 0 16px 36px rgba(45, 92, 124, 0.2);
+    display: grid;
+    place-items: center;
+    overflow: visible;
+}
+
+.bukah-mascot-crop {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #FFF5D6;
+}
+
+.bukah-mascot-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+}
+
+/* Adventure Ribbon at Bottom of Medallion */
+.bukah-ribbon {
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    transform: translateX(-50%);
+    z-index: 4;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #F78EB2 0%, #EB6494 100%);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 6px 14px rgba(200, 64, 112, 0.28);
+    color: #FFFFFF;
+    font-size: clamp(13px, 1.05vw, 15px);
+    font-weight: 900;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+}
+
+/* Exclamation Marks & Sparkle Stars */
+.bukah-exclaim {
+    position: absolute;
+    top: -12px;
+    right: 12%;
+    z-index: 4;
+    width: 58px;
+    height: 52px;
+    filter: drop-shadow(0 4px 8px rgba(235, 94, 144, 0.28));
+    animation: bukah-float 3.8s ease-in-out infinite;
+}
+
+.bukah-star {
+    position: absolute;
+    z-index: 4;
+    filter: drop-shadow(0 3px 6px rgba(224, 168, 46, 0.35));
+    animation: bukah-twinkle 3.4s ease-in-out infinite;
+}
+
+.bukah-star--top {
+    top: 24%;
+    right: -10px;
+    width: 30px;
+}
+
+.bukah-star--left {
+    bottom: 24%;
+    left: -14px;
+    width: 24px;
+    animation-delay: 1.1s;
+}
+
+/* Decorative Floating Wetland Cards */
+.bukah-page .rr-badge-forest,
+.bukah-page .rr-badge-river {
+    position: absolute;
+    z-index: 5;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: 124px;
+    padding: 12px 12px 11px;
+    border: 2px solid #FFFFFF;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 14px 30px rgba(38, 88, 126, 0.16);
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.bukah-page .rr-badge-forest {
+    top: 8%;
+    left: 2%;
+    transform: rotate(-5deg);
+    color: #2A6847;
+}
+
+.bukah-page .rr-badge-river {
+    right: 2%;
+    bottom: 8%;
+    transform: rotate(3deg);
+    color: #215784;
+}
+
+.bukah-page .rr-badge-forest:hover {
+    transform: rotate(-3deg) translateY(-3px);
+}
+
+.bukah-page .rr-badge-river:hover {
+    transform: rotate(1deg) translateY(-3px);
+}
+
+.bukah-card-art {
+    width: 68px;
+    height: 54px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.bukah-card-art--forest {
+    background: #E9F7EC;
+}
+
+.bukah-card-art--river {
+    background: #E4F4FD;
+}
+
+.bukah-card-art svg {
+    width: 60px;
+    height: 48px;
+    display: block;
+}
+
+.bukah-page .rr-badge-forest span,
+.bukah-page .rr-badge-river span {
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+/* Footer */
+.bukah-page .rr-footer {
+    width: min(1360px, calc(100% - 36px));
+    margin: 0 auto;
+    min-height: 44px;
+    padding-bottom: 14px;
+    color: #4E6D8A;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.bukah-page .rr-footer a {
+    color: #2E6FA8;
+}
+
+/* Character Selection Screen */
+.bukah-page .rr-character-screen {
+    width: min(720px, 100%);
+    border-radius: 26px;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 24px 60px rgba(36, 78, 114, 0.2);
+}
+
+.bukah-page .rr-character-screen h2 {
+    font-size: clamp(24px, 2.5vw, 30px);
+    color: #213B5D;
+}
+
+.bukah-page .rr-character-screen > p {
+    font-size: 14px;
+    color: #546F8A;
+}
+
+.bukah-page .rr-character-options {
+    gap: 16px;
+    margin: 20px 0 22px;
+}
+
+.bukah-page .rr-character-option {
+    min-height: 256px;
+    padding: 18px 16px 16px;
+    gap: 8px;
+    border: 2px solid #DCEBF6;
+    border-radius: 22px;
+    background: #FFFFFF;
+    color: #264568;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.bukah-page .rr-character-option:hover {
+    transform: translateY(-2px);
+    border-color: #8DD3C7;
+    box-shadow: 0 12px 26px rgba(64, 134, 152, 0.14);
+}
+
+.bukah-page .rr-character-option.is-selected {
+    border-color: #EB6494;
+    background: linear-gradient(180deg, #FFF9FB 0%, #FCE4EC 100%);
+    box-shadow: 0 0 0 3px rgba(244, 166, 184, 0.35), 0 12px 26px rgba(235, 100, 148, 0.16);
+}
+
+.bukah-page .rr-character-silhouette {
+    width: 150px;
+    height: 172px;
+    padding: 6px;
+    border-radius: 22px;
+    border: 2px solid #FFFFFF;
+    background: radial-gradient(circle at 50% 34%, #FFFFFF 0%, #E7F7F4 62%, #D7ECF9 100%);
+    box-shadow: inset 0 0 0 1px #DCEEF7, 0 8px 18px rgba(45, 96, 134, 0.1);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.bukah-page .rr-character-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 6px 10px rgba(34, 68, 96, 0.18));
+}
+
+.bukah-page .rr-character-fallback {
+    width: 78px;
+    height: 92px;
+    display: grid;
+    place-items: center;
+}
+
+.bukah-page .rr-character-fallback svg {
+    width: 100%;
+    height: 100%;
+}
+
+.bukah-page .rr-character-option b {
+    font-size: 16px;
+    font-weight: 900;
+    color: #213B5D;
+}
+
+.bukah-page .rr-character-option small {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5C7792;
+}
+
+.bukah-page #characterStartButton:not(:disabled) {
+    border-radius: 999px;
+    min-height: 48px;
+    padding: 0 24px;
+    background: linear-gradient(180deg, #F68EB1 0%, #EB5E90 100%);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 5px 0 #C84070, 0 10px 20px rgba(235, 94, 144, 0.28);
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.bukah-page #characterStartButton:disabled {
+    border-radius: 999px;
+    min-height: 48px;
+    padding: 0 24px;
+    font-size: 15px;
+}
+
+@media (max-width: 560px) {
+    .bukah-page .rr-character-silhouette {
+        width: 118px;
+        height: 138px;
+        border-radius: 18px;
+    }
+
+    .bukah-page .rr-character-option {
+        min-height: 215px;
+        padding: 12px 10px;
+    }
+
+    .bukah-page .rr-character-option b {
+        font-size: 14px;
+    }
+
+    .bukah-page .rr-character-option small {
+        font-size: 11px;
+    }
+}
+
+/* Focus Ring Accessibility */
+.bukah-page button:focus-visible,
+.bukah-page a:focus-visible {
+    outline: 3px solid #F9D77E;
+    outline-offset: 3px;
+}
+
+/* Subtle Animations */
+@keyframes bukah-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes bukah-drift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(18px); }
+}
+
+@keyframes bukah-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes bukah-twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.92; }
+    50% { transform: scale(1.14) rotate(8deg); opacity: 1; }
+}
+
+/* Tablet Breakpoint */
+@media (max-width: 1120px) {
+    .bukah-nav {
+        display: none;
+    }
+
+    .bukah-page .rr-game-shell {
+        height: auto;
+        min-height: 620px;
+    }
+
+    .bukah-page .rr-start:not([hidden]) {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 20px;
+        padding: 30px 26px;
+    }
+
+    .bukah-orbit-outer {
+        width: clamp(260px, 34vw, 340px);
+    }
+
+    .bukah-page .rr-badge-forest,
+    .bukah-page .rr-badge-river {
+        width: 108px;
+        padding: 10px 8px;
+    }
+
+    .bukah-card-art {
+        width: 56px;
+        height: 44px;
+    }
+
+    .bukah-page .rr-badge-forest span,
+    .bukah-page .rr-badge-river span {
+        font-size: 12px;
+    }
+}
+
+/* Small Tablet / Mobile Breakpoint — Clean 1-Column Stack */
+@media (max-width: 860px) {
+    .bukah-page .rr-header {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .bukah-page .rr-brand img {
+        height: 44px;
+        max-width: 132px;
+    }
+
+    .bukah-page .rr-brand-game {
+        font-size: 10px;
+        padding: 4px 9px;
+    }
+
+    .bukah-page .rr-header-chapter {
+        display: none;
+    }
+
+    .bukah-page .rr-main {
+        width: calc(100% - 24px);
+        margin: 12px auto 16px;
+    }
+
+    .bukah-page .rr-game-shell {
+        height: auto;
+        min-height: 580px;
+        max-height: none;
+        border-radius: 22px;
+    }
+
+    /* While start screen is hidden (gameplay), restore fixed game viewport height */
+    .bukah-page .rr-game-shell:has(#startScreen[hidden]) {
+        height: min(82vh, 720px);
+    }
+
+    .bukah-page .rr-start:not([hidden]) {
+        position: relative;
+        inset: auto;
+        grid-template-columns: 1fr;
+        gap: 26px;
+        padding: 26px 20px 30px;
+    }
+
+    .bukah-scene-scrim {
+        background:
+            linear-gradient(180deg, rgba(245, 250, 255, 0.88) 0%, rgba(245, 250, 255, 0.72) 52%, rgba(245, 250, 255, 0.24) 100%);
+    }
+
+    .bukah-kelotok {
+        left: 62%;
+        bottom: 36%;
+        width: 110px;
+        opacity: 0.85;
+    }
+
+    .bukah-page .rr-start-copy {
+        max-width: 100%;
+    }
+
+    .bukah-page .rr-start h1 {
+        font-size: clamp(46px, 12vw, 64px);
+        -webkit-text-stroke: 8px #2D4D7E;
+    }
+
+    .bukah-page .rr-start-copy > p.bukah-tagline {
+        font-size: 17px;
+    }
+
+    .bukah-page .rr-chapter-preview {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .bukah-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bukah-page .rr-primary.bukah-btn-start,
+    .bukah-page .rr-primary.rr-resume-save.bukah-btn-resume {
+        width: 100%;
+        min-height: 52px;
+        font-size: 16px;
+    }
+
+    .bukah-secondary-row {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .bukah-page .rr-hero-badges {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        min-height: 320px;
+        opacity: 1;
+        transform: none;
+        padding: 12px 0 18px;
+    }
+
+    .bukah-orbit-outer {
+        width: min(76vw, 290px);
+    }
+
+    .bukah-page .rr-badge-forest,
+    .bukah-page .rr-badge-river {
+        display: grid;
+        width: 102px;
+        padding: 9px 7px;
+        border-radius: 18px;
+    }
+
+    .bukah-page .rr-badge-forest {
+        top: 2%;
+        left: 0;
+    }
+
+    .bukah-page .rr-badge-river {
+        right: 0;
+        bottom: 2%;
+    }
+
+    .bukah-card-art {
+        width: 52px;
+        height: 40px;
+    }
+
+    .bukah-card-art svg {
+        width: 46px;
+        height: 36px;
+    }
+
+    .bukah-page .rr-badge-forest span,
+    .bukah-page .rr-badge-river span {
+        font-size: 11px;
+    }
+
+    .bukah-ribbon {
+        font-size: 12px;
+        padding: 7px 16px;
+    }
+
+    .bukah-page .rr-footer {
+        width: calc(100% - 24px);
+    }
+}
+
+@media (max-width: 440px) {
+    .bukah-page .rr-brand-game {
+        display: none;
+    }
+
+    .bukah-page .rr-icon-button {
+        height: 36px;
+        min-width: 36px;
+        padding: 0 8px;
+        font-size: 14px;
+    }
+
+    .bukah-page .rr-exit {
+        height: 36px;
+        min-height: 36px;
+        padding: 0 11px;
+        font-size: 12px;
+    }
+
+    .bukah-page .rr-hero-badges {
+        min-height: 280px;
+    }
+
+    .bukah-orbit-outer {
+        width: min(72vw, 250px);
+    }
+
+    .bukah-page .rr-badge-forest,
+    .bukah-page .rr-badge-river {
+        width: 90px;
+        padding: 7px 6px;
+    }
+
+    .bukah-card-art {
+        width: 44px;
+        height: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bukah-cloud,
+    .bukah-kelotok,
+    .bukah-title-lungs,
+    .bukah-title-spark,
+    .bukah-exclaim,
+    .bukah-star {
+        animation: none !important;
+    }
+}

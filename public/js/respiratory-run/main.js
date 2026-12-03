@@ -249,6 +249,64 @@ function updateLoading(value, detail) {
     $('loadProgress').style.width = `${Math.max(0, Math.min(100, value))}%`;
     $('loadPercent').textContent = `${Math.round(value)}%`; if (detail) $('loadingDetail').textContent = detail;
 }
+function captureCharacterPortraits(entries) {
+    let portraitRenderer = null;
+    try {
+        portraitRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+        portraitRenderer.setSize(280, 320, false);
+        portraitRenderer.setPixelRatio(1);
+        portraitRenderer.outputColorSpace = THREE.SRGBColorSpace;
+        portraitRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        portraitRenderer.toneMappingExposure = 1.1;
+        const portraitScene = new THREE.Scene();
+        portraitScene.add(new THREE.HemisphereLight(0xf3fbff, 0x798f79, 2.2));
+        const key = new THREE.DirectionalLight(0xfff7ea, 2.5);
+        key.position.set(1.6, 3.2, 4.2);
+        portraitScene.add(key);
+        const rim = new THREE.DirectionalLight(0xd2eeff, 1.1);
+        rim.position.set(-2.2, 2.0, -3.0);
+        portraitScene.add(rim);
+        const portraitCam = new THREE.PerspectiveCamera(32, 280 / 320, 0.1, 25);
+
+        for (const { model, imgId, fallbackId } of entries) {
+            if (!model) continue;
+            const imgEl = $(imgId);
+            const fallbackEl = $(fallbackId);
+            if (!imgEl) continue;
+            const prevParent = model.parent;
+            const prevPos = model.position.clone();
+            const prevRotY = model.rotation.y;
+            const prevVisible = model.visible;
+
+            portraitScene.add(model);
+            model.visible = true;
+            model.rotation.y = 0.18;
+            model.updateMatrixWorld(true);
+            const box = new THREE.Box3().setFromObject(model);
+            const size = box.getSize(new THREE.Vector3());
+            const center = box.getCenter(new THREE.Vector3());
+            const dist = Math.max(size.y, size.x, 1) * 2.05;
+            portraitCam.position.set(center.x, center.y + size.y * 0.06, center.z + dist);
+            portraitCam.lookAt(center.x, center.y + size.y * 0.04, center.z);
+            portraitRenderer.render(portraitScene, portraitCam);
+            imgEl.src = portraitRenderer.domElement.toDataURL('image/png');
+            imgEl.hidden = false;
+            if (fallbackEl) fallbackEl.hidden = true;
+
+            if (prevParent) prevParent.add(model);
+            model.position.copy(prevPos);
+            model.rotation.y = prevRotY;
+            model.visible = prevVisible;
+        }
+    } catch {
+        // Keep clean SVG fallback if offscreen WebGL snapshot is unavailable.
+    } finally {
+        if (portraitRenderer) {
+            portraitRenderer.dispose();
+            portraitRenderer.forceContextLoss?.();
+        }
+    }
+}
 async function prepareAssets() {
     try {
         $('loadingTitle').textContent = 'Memuat aset lokal…';
@@ -293,6 +351,10 @@ async function prepareAssets() {
         };
         $('boyCharacterCard').addEventListener('click', () => selectCharacter('boy'));
         $('girlCharacterCard').addEventListener('click', () => selectCharacter('girl'));
+        captureCharacterPortraits([
+            { model: boyModel, imgId: 'boyCharacterPreview', fallbackId: 'boyCharacterFallback' },
+            { model: playerModel, imgId: 'girlCharacterPreview', fallbackId: 'girlCharacterFallback' }
+        ]);
         updateLoading(28, 'Karakter siap. Menyiapkan lingkungan…');
         const nature = [
             ['environment/glTF/CommonTree_1.gltf','Pohon hutan',15,[7.4,5.5],2.9,11],
