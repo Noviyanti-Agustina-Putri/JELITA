@@ -30,7 +30,7 @@ final class BreathLadderBank
             ['B18','b',18,'choice','Apa tindakan aman saat ada asap pembakaran di sekitar?','Menjaga jarak dari asap dan mengusulkan perbaikan lingkungan',['Berdiri dekat asap untuk mencium baunya','Menghirup asap dalam-dalam','Menambah bahan yang dibakar'],'Jaga jarak dari asap. Pengamatan polusi dilakukan dari tempat aman.','Bagian B · Pengamatan aman · public/js/belajar.js.','mudah'],
             ['B19','b',19,'choice','Apa yang sebaiknya dicatat saat mengamati kualitas udara?','Kondisi udara dan kemungkinan sumber polutan',['Rasa asap dengan mencicipinya','Jumlah asap yang dihirup','Warna pakaian pengamat'],'Materi mengajak siswa mencatat kondisi lingkungan dan potensi sumber polutan tanpa menghirupnya.','Bagian B · Pengamatan lingkungan · public/js/belajar.js (halaman 50–51).','mudah'],
             ['B20','b',20,'choice','Asap pembakaran dapat mengganggu bagian tubuh yang mana?','Mata, hidung, dan saluran pernapasan',['Rambut dan kuku saja','Tulang kaki saja','Tidak berdampak pada tubuh'],'Asap dapat mengiritasi mata, hidung, dan saluran pernapasan.','Bagian B · Dampak polutan · public/js/belajar.js (halaman 44–51).','sedang'],
-            ['B21','b',21,'sort','Kelompokkan setiap contoh ke kategori yang tepat.',['Asap kendaraan'=>'polutan','Udara bersih'=>'bersih','Asap pembakaran sampah'=>'polutan','Udara segar di taman'=>'bersih'],['polutan','bersih'],'Asap kendaraan dan pembakaran merupakan polutan; udara segar tanpa sumber polusi adalah kondisi lebih bersih.','Bagian B · Kualitas udara · public/js/belajar.js.','sedang',['Asap kendaraan','Udara bersih','Asap pembakaran sampah','Udara segar di taman']],
+            ['B21','b',21,'sort','Pilih apakah setiap contoh mengotori udara atau merupakan udara bersih.',['Asap kendaraan'=>'polutan','Udara bersih'=>'bersih','Asap pembakaran sampah'=>'polutan','Udara segar di taman'=>'bersih'],['polutan','bersih'],'Asap kendaraan dan asap pembakaran mengotori udara. Zat yang mengotori udara disebut polutan.','Bagian B · Kualitas udara · public/js/belajar.js.','sedang',['Asap kendaraan','Udara bersih','Asap pembakaran sampah','Udara segar di taman']],
             ['B22','b',22,'choice','Mengapa kita perlu menjaga kualitas udara?','Udara yang dihirup melewati saluran pernapasan menuju paru-paru',['Agar paru-paru berhenti bekerja','Agar tubuh tidak memerlukan oksigen','Agar asap terlihat lebih jelas'],'Kualitas lingkungan memengaruhi udara yang masuk ke saluran pernapasan.','Bagian B · Udara dan tubuh · public/js/belajar.js.','mudah'],
             ['B23','b',23,'scenario','Kamu melewati jalan yang penuh asap kendaraan. Apa pilihan yang lebih aman?','Menjauh dari sumber asap dan memilih jalur yang lebih bersih',['Berjalan tepat di belakang knalpot','Berhenti untuk menghirup asap','Membakar sampah agar asap tertutup'],'Menjaga jarak dari polutan membantu mengurangi paparan.','Bagian B · Pengamatan aman · public/js/belajar.js.','sedang'],
             ['B24','b',24,'choice','Selain polusi, faktor apa yang juga dapat memengaruhi kesehatan pernapasan?','Infeksi mikroorganisme',['Warna sepatu','Bentuk tas','Hari ulang tahun'],'Materi menyebut infeksi mikroorganisme, faktor genetik, dan gaya hidup sebagai faktor lain.','Bagian B · Faktor kesehatan · public/js/belajar.js.','sedang'],
@@ -40,9 +40,9 @@ final class BreathLadderBank
             // Zone C: 13 questions, including two activities at gate 39.
             ['C28','c',28,'choice','Aktivitas apa yang dapat melatih otot pernapasan?','Bersepeda secara teratur sesuai kemampuan',['Menghirup asap','Duduk dekat knalpot','Membakar sampah'],'Bersepeda merupakan contoh aktivitas fisik yang melatih otot pernapasan.','Bagian C · Aktivitas fisik · public/js/belajar.js (halaman 52–56).','mudah'],
             ['C29','c',29,'choice','Apa arti kapasitas paru-paru?','Kemampuan paru-paru menampung udara',['Jumlah tulang di kaki','Kecepatan seseorang berlari','Banyaknya rambut di hidung'],'Kapasitas paru-paru adalah kemampuan paru-paru menampung udara yang masuk.','Bagian C · Kapasitas paru-paru · public/js/belajar.js.','mudah'],
-            ['C30','c',30,'sort','Kelompokkan kebiasaan berikut.',['Joging sesuai kemampuan'=>'mendukung','Menghindari asap rokok'=>'mendukung','Membakar sampah dekat rumah'=>'berisiko','Membiarkan rumah berdebu'=>'berisiko'],['mendukung','berisiko'],'Aktivitas fisik dan menghindari asap mendukung kesehatan; asap dan debu dapat berisiko.','Bagian C · Kebiasaan sehat · public/js/belajar.js.','sedang',['Joging sesuai kemampuan','Menghindari asap rokok','Membakar sampah dekat rumah','Membiarkan rumah berdebu']],
+            ['C30','c',30,'sort','Pilih apakah setiap kebiasaan baik atau kurang baik untuk pernapasan.',['Joging sesuai kemampuan'=>'mendukung','Menghindari asap rokok'=>'mendukung','Membakar sampah dekat rumah'=>'berisiko','Membiarkan rumah berdebu'=>'berisiko'],['mendukung','berisiko'],'Olahraga dan menjauhi asap baik untuk pernapasan. Asap dan debu dapat mengganggu pernapasan.','Bagian C · Kebiasaan sehat · public/js/belajar.js.','sedang',['Joging sesuai kemampuan','Menghindari asap rokok','Membakar sampah dekat rumah','Membiarkan rumah berdebu']],
             ['C31','c',31,'scenario','Rumah terasa lembap dan berdebu. Apa langkah yang membantu menjaga lingkungan rumah?','Menjaga kebersihan dan sanitasi rumah',['Menutup semua ventilasi selamanya','Menambah debu di dalam rumah','Membakar sampah di kamar'],'Kebersihan dan sanitasi rumah mendukung kesehatan pernapasan.','Bagian C · Kebiasaan sehat · public/js/belajar.js.','sedang'],
-            ['C32','c',32,'choice','Manakah contoh aktivitas fisik yang disebut dalam materi?','Berenang',['Menghirup asap rokok','Membakar daun','Berdiri dekat knalpot'],'Berenang, joging, bersepeda, dan yoga merupakan contoh aktivitas fisik dalam materi.','Bagian C · Aktivitas fisik · public/js/belajar.js.','mudah'],
+            ['C32','c',32,'choice','Dika rutin berenang. Apa manfaat berenang bagi pernapasannya?','Membantu melatih otot pernapasan',['Membuat tubuh tidak membutuhkan oksigen','Menggantikan tugas paru-paru','Menghentikan udara masuk ke paru-paru'],'Berenang adalah salah satu olahraga yang dapat melatih otot pernapasan. Olahraga teratur juga dapat membantu meningkatkan kemampuan paru-paru menampung udara.','Bagian C · Aktivitas fisik · public/js/belajar.js.','mudah'],
             ['C33','c',33,'choice','Aktivitas fisik teratur dapat membantu ...','Melatih otot pernapasan',['Menghentikan kerja paru-paru','Mengubah alveolus menjadi tulang','Menghilangkan kebutuhan bernapas'],'Aktivitas fisik dapat melatih otot pernapasan dan meningkatkan kapasitas paru-paru.','Bagian C · Aktivitas fisik · public/js/belajar.js.','mudah'],
             ['C34','c',34,'choice','Faktor mana yang dapat memengaruhi kapasitas paru-paru?','Usia dan kondisi kesehatan',['Warna baju','Nama sekolah','Bentuk sepatu'],'Materi menyebut usia, jenis kelamin, dan kondisi kesehatan sebagai faktor yang memengaruhi kapasitas paru-paru.','Bagian C · Kapasitas paru-paru · public/js/belajar.js.','sedang'],
             ['C35','c',35,'scenario','Seorang teman mulai batuk karena berada dekat asap rokok. Apa tindakan yang baik?','Ajak menjauh dari asap dan cari udara yang lebih bersih',['Ajak menghirup asap lebih dekat','Menambah asap di ruangan','Mengabaikan dan menutup semua jendela'],'Menghindari paparan asap membantu melindungi pernapasan.','Bagian C · Asap rokok · public/js/belajar.js.','mudah'],
@@ -102,6 +102,29 @@ final class BreathLadderBank
             if ($question['type'] === 'order') {
                 shuffle($question['items']);
                 unset($question['options']);
+            }
+            if ($question['id'] === 'A02') {
+                $question['question'] = 'Amati gambar. Ketuk titik tempat udara pertama kali masuk saat bernapas melalui hidung.';
+                $question['picture_activity'] = [
+                    'image' => 'respiratory',
+                    'alt' => 'Ilustrasi sistem pernapasan dengan tiga titik pilihan pada hidung, tenggorokan, dan dada.',
+                    'markers' => [
+                        ['x' => 35, 'y' => 20, 'value' => 'Hidung', 'description' => 'di bagian hidung'],
+                        ['x' => 48, 'y' => 29, 'value' => 'Faring', 'description' => 'di belakang hidung dan mulut'],
+                        ['x' => 50, 'y' => 62, 'value' => 'Bronkus', 'description' => 'di tengah dada, tempat saluran bercabang'],
+                    ],
+                ];
+            } elseif ($question['id'] === 'A08') {
+                $question['question'] = 'Amati gambar. Ketuk titik pada percabangan trakea menuju kedua paru-paru.';
+                $question['picture_activity'] = [
+                    'image' => 'respiratory',
+                    'alt' => 'Ilustrasi sistem pernapasan dengan tiga titik pilihan pada saluran napas dan diafragma.',
+                    'markers' => [
+                        ['x' => 48, 'y' => 29, 'value' => 'Faring', 'description' => 'di belakang hidung dan mulut'],
+                        ['x' => 50, 'y' => 62, 'value' => 'Bronkus', 'description' => 'di tengah dada, tempat saluran bercabang'],
+                        ['x' => 50, 'y' => 86, 'value' => 'Diafragma', 'description' => 'di bawah paru-paru'],
+                    ],
+                ];
             }
             unset($question['correct']);
             return $question;

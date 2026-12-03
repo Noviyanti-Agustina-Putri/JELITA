@@ -86,6 +86,49 @@ class BreathLadderFlowTest extends TestCase
         $this->assertNull($result['state']['pending']);
     }
 
+    public function test_picture_activity_uses_existing_answer_validation(): void
+    {
+        $this->login($this->student()); $game = $this->start();
+        $state = $game['state'];
+        $state['players'][0]['position'] = 8;
+        $state['pending'] = ['kind' => 'cell', 'cell' => 8, 'ids' => ['A08'], 'index' => 0];
+        DB::table('breath_ladder_games')->where('game_id', $game['game_id'])->update(['state' => json_encode($state)]);
+        $question = BreathLadderBank::publicQuestions()['A08'];
+        $this->assertCount(3, $question['picture_activity']['markers']);
+        $this->assertArrayNotHasKey('correct', $question);
+        $answer = $question['picture_activity']['markers'][1]['value'];
+        $result = $this->postJson('/mini-game/breath-ladder/action', ['game_id' => $game['game_id'], 'action' => 'answer', 'question_id' => 'A08', 'answer' => ['value' => $answer]])->assertOk()->json();
+        $this->assertTrue($result['feedback']['correct']);
+        $this->assertSame(16, $result['state']['players'][0]['position']);
+    }
+
+    public function test_versioned_actions_preserve_feedback_and_reject_stale_actions(): void
+    {
+        $student = $this->student(); $this->login($student); $game = $this->start();
+        $roll = $this->postJson('/mini-game/breath-ladder/action', ['game_id' => $game['game_id'], 'action' => 'roll', 'revision' => 0])->assertOk()->json();
+        $this->postJson('/mini-game/breath-ladder/action', ['game_id' => $game['game_id'], 'action' => 'roll', 'revision' => 0])->assertStatus(409);
+        $id = $roll['state']['pending']['ids'][0]; $q = BreathLadderBank::all()[$id];
+        $answer = in_array($q['type'], ['choice', 'scenario'], true) ? ['value' => $q['correct']] : $q['correct'];
+        $result = $this->postJson('/mini-game/breath-ladder/action', ['game_id' => $game['game_id'], 'action' => 'answer', 'question_id' => $id, 'answer' => $answer, 'revision' => 1])->assertOk()->json();
+        $this->assertSame($id, $result['state']['last_feedback']['question_id']);
+        $this->getJson('/mini-game/breath-ladder/state/'.$game['game_id'])->assertOk()->assertJsonPath('state.last_feedback.question_id', $id)->assertJsonPath('state.players.0.stats.answered', 1);
+        $this->postJson('/mini-game/breath-ladder/action', ['game_id' => $game['game_id'], 'action' => 'answer', 'question_id' => $id, 'answer' => $answer, 'revision' => 1])->assertStatus(409);
+        $this->postJson('/mini-game/breath-ladder/action', ['game_id' => $game['game_id'], 'action' => 'ack', 'revision' => 2])->assertOk()->assertJsonPath('state.last_feedback', null);
+        $this->getJson('/mini-game/breath-ladder/state/'.$game['game_id'])->assertJsonPath('state.players.0.stats.answered', 1)->assertJsonPath('state.revision', 3);
+    }
+
+    public function test_history_and_state_are_scoped_to_the_logged_in_student(): void
+    {
+        $first = $this->student(); $this->login($first); $game = $this->start();
+        $classId = $first->kelas_id;
+        $other = Siswa::create(['nisn' => '1000000088', 'nama' => 'Bima', 'kelas_id' => $classId, 'kode_masuk' => 'VIA', 'password' => 'secret']);
+        DB::table('breath_ladder_games')->where('game_id', $game['game_id'])->update(['status' => 'completed', 'report' => json_encode(['players' => []])]);
+        $this->getJson('/mini-game/breath-ladder/history')->assertOk()->assertJsonCount(1, 'games');
+        $this->login($other);
+        $this->getJson('/mini-game/breath-ladder/history')->assertOk()->assertJsonCount(0, 'games');
+        $this->getJson('/mini-game/breath-ladder/state/'.$game['game_id'])->assertNotFound();
+    }
+
     public function test_multiplayer_turn_changes_only_after_challenge_is_complete(): void
     {
         $this->login($this->student()); $game = $this->start('multiplayer', ['partner_name' => 'Bima']);

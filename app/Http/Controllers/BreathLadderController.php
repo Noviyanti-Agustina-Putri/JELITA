@@ -21,6 +21,10 @@ final class BreathLadderController extends Controller
         $student = $this->student($request);
         $row = DB::table('breath_ladder_games')->where('siswa_id', $student->siswa_id)
             ->where('status', 'active')->latest('game_id')->first();
+        if (!$row) {
+            $completed = DB::table('breath_ladder_games')->where('siswa_id', $student->siswa_id)->where('status', 'completed')->latest('game_id')->first();
+            if ($completed && !empty(json_decode($completed->state, true)['last_feedback'])) $row = $completed;
+        }
         return view('breath-ladder', [
             'studentName' => $student->nama,
             'gameState' => $row ? json_decode($row->state, true) : null,
@@ -72,7 +76,7 @@ final class BreathLadderController extends Controller
         $state = [
             'mode' => $validated['mode'], 'players' => $players, 'current_player' => 0,
             'turn' => 1, 'moves' => 0, 'pending' => null, 'status' => 'active',
-            'winner' => null, 'final_attempts' => 0, 'completed_challenges' => [],
+            'winner' => null, 'final_attempts' => 0, 'completed_challenges' => [], 'revision' => 0,
             'history' => [], 'started_at' => now()->toIso8601String(), 'completed_at' => null,
         ];
         return DB::transaction(function () use ($student, $validated, $state): JsonResponse {
@@ -98,7 +102,8 @@ final class BreathLadderController extends Controller
     {
         $validated = $request->validate([
             'game_id' => ['required', 'integer', 'min:1'],
-            'action' => ['required', 'in:roll,answer'],
+            'action' => ['required', 'in:roll,answer,ack'],
+            'revision' => ['nullable', 'integer', 'min:0'],
             'question_id' => ['required_if:action,answer', 'nullable', 'string', 'max:16'],
             'answer' => ['required_if:action,answer', 'array'],
         ]);
@@ -109,7 +114,17 @@ final class BreathLadderController extends Controller
                 ->where('siswa_id', $student->siswa_id)->lockForUpdate()->first();
             abort_unless($row, 404);
             $state = json_decode($row->state, true);
-            if ($state['status'] !== 'active') return response()->json(['message' => 'Permainan ini sudah selesai.'], 409);
+            if (isset($validated['revision']) && $validated['revision'] !== ($state['revision'] ?? 0)) return response()->json(['message' => 'Permainan berubah. Progres terbaru akan dimuat.'], 409);
+            if ($state['status'] !== 'active' && $validated['action'] !== 'ack') return response()->json(['message' => 'Permainan ini sudah selesai.'], 409);
+            if ($validated['action'] === 'ack') {
+                if (empty($state['last_feedback'])) return response()->json(['message' => 'Tidak ada umpan balik yang menunggu.'], 409);
+                $state['last_feedback'] = null;
+                $state['revision'] = ($state['revision'] ?? 0) + 1;
+                DB::table('breath_ladder_games')->where('game_id', $row->game_id)->update(['state' => json_encode($state), 'updated_at' => now()]);
+                return response()->json(['state' => $state]);
+            }
+            if (isset($validated['revision']) && !empty($state['last_feedback'])) return response()->json(['message' => 'Lanjutkan umpan balik terlebih dahulu.'], 409);
+            $playerIndex = $state['current_player'];
             $result = $validated['action'] === 'roll'
                 ? $this->roll($state)
                 : $this->answer($state, $validated['question_id'], $validated['answer']);
@@ -117,6 +132,10 @@ final class BreathLadderController extends Controller
 
             $state = $result['state'];
             $report = $state['status'] === 'completed' ? $this->report($state) : null;
+            $state['revision'] = ($state['revision'] ?? 0) + 1;
+            if (isset($validated['revision']) && $validated['action'] === 'answer') {
+                $state['last_feedback'] = ['question_id' => $validated['question_id'], 'feedback' => $result['feedback'], 'event' => $result['event'] ?? null, 'player_index' => $playerIndex, 'report' => $report];
+            }
             DB::table('breath_ladder_games')->where('game_id', $row->game_id)->update([
                 'status' => $state['status'], 'state' => json_encode($state),
                 'report' => $report ? json_encode($report, JSON_UNESCAPED_UNICODE) : null,
@@ -124,6 +143,21 @@ final class BreathLadderController extends Controller
             ]);
             return response()->json(['state' => $state, 'event' => $result['event'] ?? null, 'feedback' => $result['feedback'] ?? null, 'report' => $report]);
         }, 3);
+    }
+
+    public function state(Request $request, int $gameId): JsonResponse
+    {
+        $student = $this->student($request);
+        $row = DB::table('breath_ladder_games')->where('siswa_id', $student->siswa_id)->where('game_id', $gameId)->first();
+        abort_unless($row, 404);
+        return response()->json(['state' => json_decode($row->state, true)]);
+    }
+
+    public function history(Request $request): JsonResponse
+    {
+        $student = $this->student($request);
+        $rows = DB::table('breath_ladder_games')->where('siswa_id', $student->siswa_id)->where('status', 'completed')->latest('game_id')->limit(50)->get(['game_id', 'completed_at', 'report']);
+        return response()->json(['games' => $rows->map(static fn ($row) => ['game_id' => $row->game_id, 'completed_at' => $row->completed_at, 'report' => json_decode($row->report ?? 'null', true)])]);
     }
 
     private function roll(array $state): array

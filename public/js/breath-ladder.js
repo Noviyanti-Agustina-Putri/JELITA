@@ -10,11 +10,13 @@
   let state = cfg.state;
   let gameId = cfg.gameId;
   let phase = 'INITIALIZING';
+  let syncBlocked = false;
   let character = 'oxy';
   let character2 = 'explorer';
   let currentQuestionId = null;
   let currentQuestion = null;
   let answerLocked = false;
+  let submitting = false;
   let rolling = false;
   let movingPlayerIndex = null;
   let muted = false;
@@ -69,6 +71,7 @@
   function cellLabel(cell) {
     const list = questionsForCell(cell);
     if (list.length > 1) return `${list.length} aktivitas`;
+    if (list[0]?.picture_activity) return 'Tantangan gambar';
     const types = { choice: 'Pilih jawaban', scenario: 'Pilih tindakan', order: 'Urutkan', match: 'Pasangkan', sort: 'Kelompokkan' };
     return list.length ? (types[list[0].type] || 'Tantangan') : (cell === 1 ? 'Mulai' : cell === 40 ? 'Final' : `Zona ${zoneFor(cell).toUpperCase()}`);
   }
@@ -163,7 +166,11 @@
     const player = me();
     const turn = state.mode === 'multiplayer' ? `Giliran ${player.name}` : `Petualangan ${player.name}`;
     $('#turn-label').textContent = `${turn} - petak ${player.position}`;
-    $('#roll').disabled = phase !== 'ACTIVE' || Boolean(state.pending) || state.status !== 'active' || rolling;
+    $('#roll').disabled = phase !== 'ACTIVE' || Boolean(state.pending || state.last_feedback) || state.status !== 'active' || rolling || submitting || syncBlocked;
+    $('#reopen-challenge').hidden = !(state.pending || state.last_feedback) || !$('#challenge').hidden;
+    $('#reopen-challenge').textContent = state.last_feedback ? 'Lihat Feedback' : 'Buka Tantangan';
+    $('#reopen-challenge').disabled = submitting || syncBlocked;
+    $('#retry-sync').hidden = !syncBlocked;
     $('#player-stats').innerHTML = state.players.map((person, index) => {
       const zones = ['a', 'b', 'c'].map(zone => {
         const values = person.stats.by_zone[zone];
@@ -248,7 +255,7 @@
   }
 
   async function roll() {
-    if (phase !== 'ACTIVE' || !gameId || !state || state.pending || rolling) return;
+    if (phase !== 'ACTIVE' || !gameId || !state || state.pending || state.last_feedback || rolling || syncBlocked) return;
     rolling = true;
     const playerIndex = state.current_player;
     movingPlayerIndex = playerIndex;
@@ -258,7 +265,7 @@
     setStatus('Meminta hasil dadu...');
     try {
       // The server chooses the secure random result before its matching die animation starts.
-      const response = await request(app.dataset.actionUrl, { game_id: gameId, action: 'roll' });
+      const response = await request(app.dataset.actionUrl, { game_id: gameId, action: 'roll', revision: state.revision ?? 0 });
       const event = response.event;
       state = response.state;
       await animateDice(event.die);
@@ -275,7 +282,7 @@
         setStatus(event.message || 'Kamu berhenti di petak aman. Giliran berikutnya.');
       }
     } catch (error) {
-      setStatus(error.message);
+      await syncState();
     } finally {
       rolling = false;
       movingPlayerIndex = null;
@@ -287,6 +294,28 @@
   function drawInput(question) {
     const root = $('#challenge-input');
     root.replaceChildren();
+    if (question.picture_activity?.image === 'respiratory') {
+      const prompt = document.createElement('p');
+      prompt.className = 'picture-instruction';
+      prompt.textContent = 'Pilih salah satu titik pada gambar, lalu periksa jawabanmu.';
+      const figure = document.createElement('div');
+      figure.className = 'picture-activity';
+      const image = document.createElement('img');
+      image.src = cfg.respiratoryImage;
+      image.alt = question.picture_activity.alt;
+      image.className = 'picture-activity-image';
+      figure.append(image);
+      question.picture_activity.markers.forEach((marker, index) => {
+        const label = document.createElement('label');
+        label.className = 'picture-marker';
+        label.style.left = `${marker.x}%`;
+        label.style.top = `${marker.y}%`;
+        label.innerHTML = `<input type="radio" name="picture-answer" value="${index}" aria-label="Titik ${index + 1}, ${safe(marker.description)}"><span aria-hidden="true">${index + 1}</span>`;
+        figure.append(label);
+      });
+      root.append(prompt, figure);
+      return;
+    }
     if (['choice', 'scenario'].includes(question.type)) {
       const group = document.createElement('div');
       group.className = 'answers';
@@ -314,7 +343,9 @@
     (question.keys || question.items || []).forEach(key => {
       const row = document.createElement('div');
       row.className = 'activity-row';
-      row.innerHTML = `<b>${safe(key)}</b><select data-key="${safe(key)}"><option value="">Pilih pasangan...</option>${question.options.map(option => `<option value="${safe(option)}">${safe(option)}</option>`).join('')}</select>`;
+      const labels = question.type === 'sort' ? { polutan: 'Mengotori udara', bersih: 'Udara bersih', mendukung: 'Baik untuk pernapasan', berisiko: 'Kurang baik untuk pernapasan' } : {};
+      const placeholder = question.type === 'sort' ? 'Pilih jawaban...' : 'Pilih pasangan...';
+      row.innerHTML = `<b>${safe(key)}</b><select data-key="${safe(key)}" aria-label="Jawaban untuk ${safe(key)}"><option value="">${placeholder}</option>${question.options.map(option => `<option value="${safe(option)}">${safe(labels[option] || option)}</option>`).join('')}</select>`;
       list.append(row);
     });
     root.append(list);
@@ -340,6 +371,11 @@
   }
 
   function collectAnswer() {
+    if (currentQuestion.picture_activity) {
+      const selected = $('input[name="picture-answer"]:checked');
+      const marker = selected && currentQuestion.picture_activity.markers[Number(selected.value)];
+      return marker ? { value: marker.value } : null;
+    }
     if (['choice', 'scenario'].includes(currentQuestion.type)) {
       const selected = $('input[name="answer"]:checked');
       return selected ? { value: currentQuestion.choices[Number(selected.value)] } : null;
@@ -365,7 +401,8 @@
     $('#submit-answer').hidden = false;
     $('#submit-answer').disabled = false;
     $('#continue').hidden = true;
-    $('#challenge-meta').textContent = `PETAK ${currentQuestion.cell} - ZONA ${currentQuestion.zone.toUpperCase()} - ${currentQuestion.type.toUpperCase()}`;
+    const activityLabel = currentQuestion.picture_activity ? 'TANTANGAN GAMBAR' : ({choice:'PILIH JAWABAN',scenario:'PILIH TINDAKAN',order:'URUTKAN',match:'PASANGKAN',sort:'KELOMPOKKAN'}[currentQuestion.type] || 'TANTANGAN');
+    $('#challenge-meta').textContent = `PETAK ${currentQuestion.cell} - ZONA ${currentQuestion.zone.toUpperCase()} - ${activityLabel}`;
     $('#challenge-title').textContent = currentQuestion.cell === 40 ? 'Final Challenge: Penjaga Pernapasan' : `Tantangan petak ${currentQuestion.cell}`;
     $('#challenge-prompt').textContent = currentQuestion.question;
     $('#hint-toggle').hidden = false;
@@ -397,8 +434,15 @@
     $('#hint-back').hidden = true;
   }
 
+  async function acknowledgeFeedback() {
+    $('#continue').disabled = true;
+    try { const response = await request(app.dataset.actionUrl, { game_id: gameId, action: 'ack', revision: state.revision ?? 0 }); state = response.state; return true; }
+    catch (_) { await syncState(); return false; }
+    finally { $('#continue').disabled = false; }
+  }
   function continueAfterChallenge(feedback, event, playerIndex) {
     $('#continue').onclick = async () => {
+      if (!await acknowledgeFeedback()) return;
       $('#challenge').hidden = true;
       if (state.status === 'completed') {
         $('#game').classList.add('victory');
@@ -417,46 +461,70 @@
   }
 
   $('#submit-answer').addEventListener('click', async () => {
-    if (answerLocked) return;
+    if (answerLocked || submitting || syncBlocked) return;
     const answer = collectAnswer();
     if (!answer) {
       $('#feedback').innerHTML = '<div class="feedback-box wrong">Lengkapi semua pilihan terlebih dahulu.</div>';
       return;
     }
     answerLocked = true;
+    submitting = true;
     $('#submit-answer').disabled = true;
+    renderState();
     const playerIndex = state.current_player;
     try {
-      const response = await request(app.dataset.actionUrl, { game_id: gameId, action: 'answer', question_id: currentQuestionId, answer });
+      const response = await request(app.dataset.actionUrl, { game_id: gameId, action: 'answer', question_id: currentQuestionId, answer, revision: state.revision ?? 0 });
       state = response.state;
-      window.lastBreathLadderReport = response.report;
-      const feedback = response.feedback || {};
-      const isCorrect = feedback.correct;
-      $('#feedback').innerHTML = `<div class="feedback-box ${isCorrect ? 'correct' : 'wrong'}"><span class="feedback-star" aria-hidden="true">${isCorrect ? '*' : '?'}</span><b>${isCorrect ? 'Benar!' : 'Belum tepat.'}</b> ${safe(feedback.explanation)}<div class="validation">Konten: ${safe(feedback.validation || 'PERLU_VALIDASI')} - Sumber: ${safe(currentQuestion.reference || '')}</div>${feedback.final_index !== undefined ? `<p>Benar pada tantangan ini: ${feedback.final_correct}/5 - soal ${feedback.final_index + 1}/5</p>` : ''}${feedback.final_complete === false ? `<p>${safe(feedback.message)}</p>` : ''}</div>`;
-      $('#submit-answer').hidden = true;
-      playTone(isCorrect ? 650 : 250, .16, isCorrect ? 'sine' : 'triangle', .05);
-      if (state.status === 'completed') {
-        renderState();
-        setStatus('Tantangan selesai! Progress dan laporan tersimpan.');
-        $('#continue').textContent = 'Lihat laporan';
-        continueAfterChallenge(feedback, response.event, playerIndex);
-        return;
-      }
-      const next = feedback.next_question_id || state.pending?.ids?.[state.pending.index];
-      if (next) {
-        $('#continue').textContent = 'Lanjut ke soal berikutnya';
-        $('#continue').hidden = false;
-        $('#continue').onclick = () => openChallenge(next);
-      } else {
-        $('#continue').textContent = 'Lanjutkan permainan';
-        continueAfterChallenge(feedback, response.event, playerIndex);
-      }
-      if (feedback.final_complete === false) setStatus(feedback.message);
+      presentFeedback(state.last_feedback);
     } catch (error) {
-      answerLocked = false;
-      $('#submit-answer').disabled = false;
-      $('#feedback').innerHTML = `<div class="feedback-box wrong">${safe(error.message)}</div>`;
+      await syncState();
+    } finally {
+      submitting = false;
+      renderState();
     }
+  });
+
+
+  function presentFeedback(saved) {
+    if (!saved) return;
+    openChallenge(saved.question_id);
+    answerLocked = true;
+    const feedback = saved.feedback || {};
+    const isCorrect = feedback.correct;
+    window.lastBreathLadderReport = saved.report;
+    $('#feedback').innerHTML = `<div class="feedback-box ${isCorrect ? 'correct' : 'wrong'}"><b>${isCorrect ? 'Benar!' : 'Belum tepat.'}</b> ${safe(feedback.explanation)}${feedback.final_complete === false ? `<p>${safe(feedback.message)}</p>` : ''}</div>`;
+    $('#submit-answer').hidden = true;
+    const next = feedback.next_question_id || state.pending?.ids?.[state.pending.index];
+    if (next) {
+      $('#continue').textContent = 'Lanjut ke soal berikutnya';
+      $('#continue').hidden = false;
+      $('#continue').onclick = async () => { if (await acknowledgeFeedback()) openChallenge(next); };
+    } else {
+      $('#continue').textContent = state.status === 'completed' ? 'Lihat laporan' : 'Lanjutkan permainan';
+      continueAfterChallenge(feedback, saved.event, saved.player_index);
+    }
+    renderState();
+  }
+  async function syncState() {
+    syncBlocked = true; renderState();
+    setStatus('Koneksi mengalami gangguan. Kami sedang memeriksa progres permainanmu.');
+    try {
+      const response = await fetch(app.dataset.stateUrl + '/' + encodeURIComponent(gameId), {headers:{'Accept':'application/json'}, cache:'no-store'});
+      if (!response.ok) throw new Error('Tidak dapat memuat progres.');
+      const data = await response.json(); state = data.state; syncBlocked = false;
+      renderState();
+      if (state.last_feedback) presentFeedback(state.last_feedback);
+      else if (state.pending) openChallenge(state.pending.ids[state.pending.index]);
+      else { $('#challenge').hidden = true; setStatus('Progres terbaru berhasil dimuat.'); }
+    } catch (_) { setStatus('Progres belum dapat diperiksa. Periksa koneksi lalu coba lagi.'); }
+    renderState();
+  }
+  $('#retry-sync').addEventListener('click', syncState);
+  $('#reopen-challenge').addEventListener('click', () => {
+    if (submitting || syncBlocked) return;
+    if (state.last_feedback) presentFeedback(state.last_feedback);
+    else if (state.pending) openChallenge(state.pending.ids[state.pending.index]);
+    renderState();
   });
 
   function showBook() {
@@ -467,15 +535,37 @@
   }
 
   function showReport(report) {
-    const players = report?.players || state.players;
+    const players = report?.players || state?.players || []; 
     $('#report-content').innerHTML = players.map((player, index) => {
-      const stats = player.stats;
+      const stats = player.stats || {answered:0,correct:0,wrong:0,by_zone:{a:{answered:0,correct:0},b:{answered:0,correct:0},c:{answered:0,correct:0}}};
+      stats.by_zone ||= {}; for (const z of ['a','b','c']) stats.by_zone[z] ||= {answered:0,correct:0};
       const accuracy = stats.answered ? Math.round(stats.correct / stats.answered * 100) : 0;
       const revisit = ['a', 'b', 'c'].filter(zone => stats.by_zone[zone].answered && stats.by_zone[zone].correct / stats.by_zone[zone].answered < .6).map(zone => `Zona ${zone.toUpperCase()}`);
-      return `<div class="report-player"><h3>${safe(player.name)}${report?.winner === index ? ' - Pemenang' : ''}</h3><p>Posisi: petak ${player.position} - Benar ${stats.correct}/${stats.answered} (${accuracy}%) - Salah ${stats.wrong}</p><p>Zona A ${stats.by_zone.a.correct}/${stats.by_zone.a.answered} - Zona B ${stats.by_zone.b.correct}/${stats.by_zone.b.answered} - Zona C ${stats.by_zone.c.correct}/${stats.by_zone.c.answered}</p><p>Ditemukan: ${safe(player.found_organs.join(', ') || 'Belum ada')}<br>Dipahami: ${safe(player.learned_organs.join(', ') || 'Belum ada')}<br>Dikuasai: ${safe(player.mastered_organs.join(', ') || 'Belum ada')}</p><b>${revisit.length ? 'Topik untuk diulang: ' + revisit.join(', ') : 'Terus berlatih semua zona.'}</b></div>`;
+      return `<div class="report-player"><h3>${safe(player.name)}${report?.winner === index ? ' - Pemenang' : ''}</h3><p>Posisi: petak ${player.position} - Benar ${stats.correct}/${stats.answered} (${accuracy}%) - Salah ${stats.wrong}</p><p>Zona A ${stats.by_zone.a.correct}/${stats.by_zone.a.answered} - Zona B ${stats.by_zone.b.correct}/${stats.by_zone.b.answered} - Zona C ${stats.by_zone.c.correct}/${stats.by_zone.c.answered}</p><p>Ditemukan: ${safe((player.found_organs || []).join(', ') || 'Belum ada')}<br>Dipahami: ${safe((player.learned_organs || []).join(', ') || 'Belum ada')}<br>Dikuasai: ${safe((player.mastered_organs || []).join(', ') || 'Belum ada')}</p><b>${revisit.length ? 'Topik untuk diulang: ' + revisit.join(', ') : 'Terus berlatih semua zona.'}</b></div>`;
     }).join('') + (report?.status === 'completed' ? '<div class="win-banner">Hebat! Kamu menyelesaikan Final Challenge.</div>' : '<p class="small">Laporan tersimpan otomatis setelah setiap aksi.</p>');
     $('#report-modal').hidden = false;
   }
+
+  async function showHistory() {
+    $('#history-modal').hidden = false;
+    $('#history-content').textContent = 'Memuat riwayat...';
+    try {
+      const response = await fetch(app.dataset.historyUrl, {headers:{'Accept':'application/json'},cache:'no-store'});
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      const root = $('#history-content'); root.replaceChildren();
+      if (!data.games.length) { root.textContent = 'Belum ada permainan yang selesai.'; return; }
+      data.games.forEach(game => {
+        const row = document.createElement('div'); row.className = 'report-player';
+        const label = document.createElement('p'); label.textContent = (game.completed_at || 'Tanggal tidak tersedia') + ' - ' + (game.report?.mode === 'multiplayer' ? 'Bermain Berdua' : 'Bermain Sendiri');
+        const button = document.createElement('button'); button.className = 'secondary'; button.textContent = 'Lihat Laporan'; button.disabled = !game.report;
+        button.addEventListener('click', () => { $('#history-modal').hidden = true; showReport(game.report); });
+        row.append(label, button); root.append(row);
+      });
+    } catch (_) { $('#history-content').textContent = 'Riwayat belum dapat dimuat. Coba lagi.'; }
+  }
+  $('#history-setup').addEventListener('click', showHistory);
+  $('#history-game').addEventListener('click', showHistory);
 
   $('#mode').addEventListener('change', event => {
     const multiplayer = event.target.value === 'multiplayer';
@@ -519,6 +609,7 @@
   });
   $('#setup-cancel').addEventListener('click', () => {
     $('#setup').hidden = true;
+    if (phase === 'AWAITING_PLAYER_CHOICE') { $('#resume-choice').hidden = false; return; }
     $('#game').hidden = false;
     renderBoard();
     renderState();
@@ -540,8 +631,8 @@
     if (hintIndex < hints.length - 1) hintIndex++;
     showHint();
   });
-  $$('[data-close]').forEach(button => button.addEventListener('click', () => { document.getElementById(button.dataset.close).hidden = true; }));
-  $$('.veil').forEach(veil => veil.addEventListener('click', event => { if (event.target === veil && !['resume-choice', 'restart-confirm'].includes(veil.id)) veil.hidden = true; }));
+  $$('[data-close]').forEach(button => button.addEventListener('click', () => { document.getElementById(button.dataset.close).hidden = true; if (state && phase === 'ACTIVE') renderState(); }));
+  $$('.veil').forEach(veil => veil.addEventListener('click', event => { if (event.target === veil && !['resume-choice', 'restart-confirm'].includes(veil.id)) { veil.hidden = true; if (state && phase === 'ACTIVE') renderState(); } }));
 
   function activateGame() {
     phase = 'ACTIVE';
@@ -550,7 +641,7 @@
     renderBoard();
     renderState();
     setStatus('Petualangan siap dilanjutkan.');
-    if (state.pending) {
+    if (state.last_feedback) { presentFeedback(state.last_feedback); } else if (state.pending) {
       const questionId = state.pending.ids[state.pending.index];
       if (questionId) openChallenge(questionId);
     }
@@ -572,6 +663,7 @@
     $('#resume-choice').hidden = true;
     activateGame();
   });
+  $('#resume-configure').addEventListener('click', () => { $('#resume-choice').hidden = true; $('#setup').hidden = false; $('#setup-cancel').hidden = false; });
   $('#restart-choice').addEventListener('click', () => {
     $('#resume-choice').hidden = true;
     $('#restart-error').textContent = '';
@@ -589,18 +681,44 @@
     catch (error) { $('#restart-error').textContent = error.message; }
     finally { event.currentTarget.disabled = false; }
   });
-  if (state && state.status === 'active' && Array.isArray(state.players) && state.players.length) {
+  let previousFocus = null;
+  const modalObserver = new MutationObserver(() => {
+    const open = $$('.veil').find(item => !item.hidden);
+    if (open) {
+      if (!previousFocus) previousFocus = document.activeElement;
+      if (!open.contains(document.activeElement)) $('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled])', open)?.focus();
+    } else if (previousFocus) { if (previousFocus.isConnected && !previousFocus.closest('[hidden]')) previousFocus.focus(); previousFocus = null; }
+  });
+  $$('.veil').forEach(item => modalObserver.observe(item, {attributes:true,attributeFilter:['hidden']}));
+  document.addEventListener('keydown', event => {
+    const open = $$('.veil').find(item => !item.hidden); if (!open) return;
+    if (event.key === 'Escape') { event.preventDefault(); const close = $('[data-close]', open); if (close) close.click(); return; }
+    if (event.key !== 'Tab') return;
+    const controls = $$('button:not([disabled]):not([hidden]),a[href],input:not([disabled]),select:not([disabled])',open).filter(item=>!item.closest('[hidden]'));
+    if (!controls.length) { event.preventDefault(); return; }
+    const first=controls[0], last=controls[controls.length-1];
+    if (event.shiftKey && (document.activeElement===first || !open.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && (document.activeElement===last || !open.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+  });
+
+  const hasSavedProgress = game => Boolean(game.pending || game.last_feedback || Number(game.moves) > 0 || (game.history || []).length || game.players.some(player => Number(player.position) > 1 || Number(player.stats?.answered) > 0));
+  if (state && state.status === 'active' && Array.isArray(state.players) && state.players.length && hasSavedProgress(state)) {
     phase = 'AWAITING_PLAYER_CHOICE';
     const labels = { a: 'Organ & jalur udara', b: 'Kualitas udara', c: 'Kebiasaan sehat' };
-    $('#resume-summary').innerHTML = `<b>Jumlah pemain: ${state.players.length}</b>` + state.players.map(player => {
+    const multiplayer = state.mode === 'multiplayer';
+    $('#resume-summary').innerHTML = `<div class="resume-mode">${multiplayer ? `Bermain berdua · ${state.players.length} pemain <span>Giliran ${safe(me().name)}</span>` : 'Bermain sendiri'}</div>` + state.players.map(player => {
       const zone = zoneFor(player.position);
-      return `<div class="resume-player"><b>${safe(player.name)}</b><br>Petak ${player.position} dari 40 · Zona ${zone.toUpperCase()} - ${labels[zone]}<br>Benar ${player.stats.correct} · Salah ${player.stats.wrong}<br>Progres papan: ${Math.round((player.position - 1) / 39 * 100)}%</div>`;
+      const progress = Math.round((player.position - 1) / 39 * 100);
+      return `<div class="resume-player"><div class="resume-player-head"><b>${safe(player.name)}</b><strong>Petak ${player.position} <span>/ 40</span></strong></div><div class="resume-player-detail">Zona ${zone.toUpperCase()} · ${labels[zone]} <span>Benar ${player.stats.correct} · Salah ${player.stats.wrong}</span></div><div class="resume-progress" role="progressbar" aria-label="Progres papan ${safe(player.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div><div class="resume-progress-label">Progres papan <b>${progress}%</b></div></div>`;
     }).join('');
     $('#resume-choice').hidden = false;
     $('#resume-game').focus();
+  } else if (state?.status === 'active' && Array.isArray(state.players) && state.players.length) {
+    activateGame();
+  } else if (state?.status === 'completed' && state.last_feedback) {
+    activateGame();
   } else {
-    state = null;
-    newGame().catch(error => { $('#setup').hidden = false; alert(error.message); });
+    state = null; gameId = null; $('#setup').hidden = false;
   }
   if ('ResizeObserver' in window) new ResizeObserver(() => renderTrackOverlay()).observe($('#board'));
   else window.addEventListener('resize', renderTrackOverlay);

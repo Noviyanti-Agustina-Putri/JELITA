@@ -40,6 +40,8 @@ Route::middleware('role:siswa')->prefix('/mini-game/breath-ladder')->name('mini-
     Route::get('/', [BreathLadderController::class, 'show'])->name('show');
     Route::post('/start', [BreathLadderController::class, 'start'])->middleware('throttle:10,1')->name('start');
     Route::post('/action', [BreathLadderController::class, 'action'])->middleware('throttle:120,1')->name('action');
+    Route::get('/state/{gameId}', [BreathLadderController::class, 'state'])->name('state');
+    Route::get('/history', [BreathLadderController::class, 'history'])->name('history');
 });
 
 Route::get('/materi', function () {

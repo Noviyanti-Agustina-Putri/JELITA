@@ -39,7 +39,7 @@ final class BreathLadderHints
             'C29' => ['Perhatikan kata yang menjelaskan ukuran ruang tampung.'],
             'C30' => ['Asap dan debu menambah paparan; kebiasaan yang menghindarinya lebih mendukung.', 'Nilai setiap kebiasaan satu per satu sebelum mengelompokkan.'],
             'C31' => ['Pikirkan kebiasaan menjaga rumah agar tidak lembap dan berdebu.'],
-            'C32' => ['Pikirkan kegiatan olahraga yang dilakukan di kolam atau perairan.'],
+            'C32' => ['Saat berenang, tubuh bergerak dan kita mengatur napas. Apa yang ikut terlatih?'],
             'C33' => ['Gerak tubuh teratur bermanfaat bagi sistem yang membawa udara.'],
             'C34' => ['Bandingkan orang yang masih tumbuh dengan orang dewasa dan perhatikan kondisi kesehatannya.'],
             'C35' => ['Tindakan pertama adalah menjauhkan teman dari sumber paparan.'],
