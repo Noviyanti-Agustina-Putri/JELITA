@@ -34,6 +34,7 @@ Route::put('/akun/pengaturan/siswa', [AccountController::class, 'updateSiswa'])-
 Route::view('/mini-game', 'mini-game-hub')->middleware('role:siswa')->name('mini-game');
 Route::view('/mini-game/petualangan-kelotok', 'petualangan-kelotok')->middleware('role:siswa')->name('mini-game.kelotok');
 Route::view('/mini-game/respiratory-run', 'respiratory-run')->middleware('role:siswa')->name('mini-game.respiratory-run');
+Route::view('/mini-game/memory-flip-card', 'memory-flip-card')->middleware('role:siswa')->name('mini-game.memory-flip-card');
 Route::get('/mini-game/breath-hunter', [BreathHunterController::class, 'show'])->middleware('role:siswa')->name('mini-game.breath-hunter');
 Route::post('/mini-game/breath-hunter/progress', [BreathHunterController::class, 'submitEvidence'])->middleware(['role:siswa', 'throttle:60,1'])->name('mini-game.breath-hunter.progress');
 Route::middleware('role:siswa')->prefix('/mini-game/breath-ladder')->name('mini-game.breath-ladder.')->group(function () {

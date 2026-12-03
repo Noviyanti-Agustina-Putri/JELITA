@@ -23,7 +23,7 @@ class FinalAssessmentFlowTest extends TestCase
     {
         $student = $this->makeStudent();
         $session = ['auth_role' => 'siswa', 'auth_siswa_id' => $student->siswa_id, 'active_siswa_id' => $student->siswa_id];
-        $this->withSession($session)->get('/evaluasi-akhir')->assertOk()->assertSee('Soal 1 dari 15')->assertSee('Soal 15');
+        $this->withSession($session)->get('/evaluasi-akhir')->assertOk()->assertSee('Soal 1 dari 15')->assertSee('SOAL 15');
         $this->withSession($session)->post('/evaluasi-akhir', ['answers' => FinalAssessment::answerKey()])->assertRedirect('/evaluasi-akhir?hasil=1');
         $this->assertDatabaseHas('evaluasi_akhir_attempts', ['siswa_id' => $student->siswa_id, 'attempt_number' => 1, 'total_points' => 15, 'final_score' => 100, 'passed' => 1]);
         $this->withSession($session)->get('/evaluasi-akhir?hasil=1')->assertOk()->assertSee('Tuntas — kerja bagus!')->assertSee('15')->assertSee('100');

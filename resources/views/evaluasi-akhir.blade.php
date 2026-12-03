@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/evaluasi-akhir.css') }}">
 </head>
 <body>
-<header class="top"><a href="{{ route('dashboard.siswa') }}" class="brand"><img src="{{ asset('img/jelita-logo.png') }}" alt="JELITA"><span>Ruang Belajar JELITA</span></a><a class="student" href="{{ route('dashboard.siswa') }}">Kembali ke dashboard</a></header>
+<header class="top"><a href="{{ route('dashboard.siswa') }}" class="brand"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA"><span>Ruang Belajar JELITA</span></a><a class="student" href="{{ route('dashboard.siswa') }}">Kembali ke dashboard</a></header>
 <main class="wrap">
     <a class="back back-button" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">Kembali ke materi</a>
     @if ($hasil)

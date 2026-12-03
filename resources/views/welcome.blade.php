@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo-display.png') }}">
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="JELITA - media pembelajaran interaktif sistem pernapasan untuk siswa IPAS Kelas VI SD.">
     <title>JELITA — Jelajahi Tubuh Kita</title>
@@ -19,7 +19,7 @@
     @if (auth()->user()?->role === 'guru')
     <header class="teacher-header">
         <div class="teacher-header-inner">
-            <a class="teacher-brand" href="{{ route('home') }}" aria-label="JELITA, beranda"><img src="{{ asset('img/jelita-brand.webp') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
+            <a class="teacher-brand" href="{{ route('home') }}" aria-label="JELITA, beranda"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
             <nav class="teacher-nav" aria-label="Navigasi utama">
                 <a class="teacher-nav-active" href="#beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
                 <a href="#tentang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11m8 9V4m8 16v-6"/></svg>Perihal</a>
@@ -38,7 +38,7 @@
                 <p class="teacher-description">Selamat datang di JELITA. Buka dashboard guru untuk mengelola kelas dan memantau perkembangan belajar siswa.</p>
                 <div class="teacher-dashboard-action"><a href="{{ route('dashboard.guru') }}" class="teacher-dashboard-button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Dashboard Guru</span><svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
             </div>
-            <div class="teacher-hero-art"><img src="{{ asset('img/jelita-brand.webp') }}" alt="Ilustrasi JELITA dengan anak mengenal sistem pernapasan, bekantan, dan lingkungan lahan basah" fetchpriority="high"></div>
+            <div class="teacher-hero-art"><img src="{{ asset('img/jelita-brand-2026.png') }}?v={{ filemtime(public_path('img/jelita-brand-2026.png')) }}" alt="Logo JELITA — Jelajahi Tubuh Kita" fetchpriority="high"></div>
         </section>
         <section class="teacher-features" aria-label="Fitur pembelajaran JELITA">
             <article class="teacher-feature"><div class="feature-icon feature-book"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 10c7-3 13-1 17 3v27c-4-4-10-6-17-3V10Zm34 0c-7-3-13-1-17 3v27c4-4 10-6 17-3V10Z"/><path d="M12 17c3-1 6 0 8 2m-8 4c3-1 6 0 8 2m8-6c2-2 5-3 8-2m-8 8c2-2 5-3 8-2"/></svg></div><div><h2>Materi Interaktif</h2><p>Pelajari sistem pernapasan dengan cara yang seru.</p></div></article>
@@ -50,7 +50,7 @@
     <footer class="teacher-footer"><span></span><p><strong>JELITA</strong><span>{{ date('Y') }} | Media Pembelajaran IPAS Kelas VI SD</span></p><span></span></footer>
     @else
     <header class="container topbar">
-        <a class="brand" href="/" aria-label="JELITA beranda"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
+        <a class="brand" href="/" aria-label="JELITA beranda"><img class="brand-logo" src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
         <nav class="navlinks" aria-label="Navigasi utama"><a class="active" href="#beranda">Beranda</a>@if (auth()->user()?->role !== 'guru')<a href="{{ route('materi.index') }}">Materi</a><a href="{{ route('mini-game') }}">Mini Game</a>@endif<a href="#tentang">Perihal</a></nav>
         <div class="actions">@if (auth()->user()?->role !== 'guru')<a class="btn" href="{{ route('materi.index') }}">Materi</a><a class="btn btn-fill" href="{{ route('dashboard.siswa') }}">Dashboard Siswa</a>@endif<form method="POST" action="{{ route('auth.logout') }}">@csrf<button class="btn" type="submit">Keluar</button></form></div>
     </header>
@@ -62,7 +62,7 @@
             <div class="hero-actions"><a class="start" href="{{ route('belajar') }}">MULAI BELAJAR</a><a class="learn-link" href="{{ route('mini-game') }}">MINI GAME</a></div>
             <div class="quick-facts" aria-label="Ringkasan materi"><div class="fact"><span class="fact-icon" aria-hidden="true">3</span><span><strong>3 Bagian</strong><small>Siap dijelajahi</small></span></div><div class="fact"><span class="fact-icon" aria-hidden="true">IPAS</span><span><strong>Belajar aktif</strong><small>Materi dan aktivitas</small></span></div></div>
         </section>
-        <div class="hero-art" aria-hidden="true"><img class="welcome-logo-art" src="{{ asset('img/jelita-logo.png') }}" alt=""></div>
+        <div class="hero-art" aria-hidden="true"><img class="welcome-logo-art" src="{{ asset('img/jelita-logo-display.png') }}" alt=""></div>
     </main>
     <footer class="footer"><strong>JELITA</strong>@if (auth()->user()?->role !== 'guru')<a href="{{ route('materi.index') }}">Materi</a>@endif<span>{{ date('Y') }} | Media Pembelajaran IPAS Kelas VI SD</span></footer>
     @endif

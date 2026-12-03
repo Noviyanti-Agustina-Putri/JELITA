@@ -6,34 +6,41 @@ use Tests\TestCase;
 
 class MiniGameTest extends TestCase
 {
-    public function test_homepage_and_mini_game_are_available_without_login(): void
+    public function test_homepage_is_public_and_mini_game_requires_student_role(): void
     {
-        $this->get('/')->assertOk()->assertSee(route('mini-game'))->assertSee('Mini Game');
+        $this->get('/')->assertOk()->assertSee('Pilih Peran Anda');
+        $this->get('/mini-game')->assertRedirect(route('auth.pilih'));
 
-        $this->get('/mini-game')
+        $this->withSession(['auth_role' => 'siswa', 'auth_siswa_id' => 1])->get('/mini-game')
             ->assertOk()
-            ->assertSeeText('Apa yang Terjadi pada Paru-Paruku?')
-            ->assertSeeText('Eksperimen mana yang ingin kamu coba?')
+            ->assertSeeText('Pilih Permainan')
+            ->assertSeeText('JELITA: Respiratory Run')
+            ->assertSeeText('Memory Flip Card')
             ->assertDontSeeText('NISN')
             ->assertDontSeeText('Kode siswa');
     }
 
-    public function test_main_learning_pages_are_available_without_login(): void
+    public function test_learning_pages_require_student_role(): void
     {
-        $this->get('/materi')->assertOk();
-        $this->get('/belajar')->assertOk();
-        $this->get('/belajar/a/materi')
+        $this->get('/materi')->assertRedirect(route('auth.pilih'));
+        $this->get('/belajar/a/materi')->assertRedirect(route('auth.pilih'));
+
+        $session = ['auth_role' => 'siswa', 'auth_siswa_id' => 1];
+        $this->withSession($session)->get('/materi')->assertOk();
+        $this->withSession($session)->get('/belajar')->assertOk();
+        $this->withSession($session)->get('/belajar/a/materi')
             ->assertOk()
             ->assertSee('js/belajar.js')
             ->assertSee('models/lung-anatomy-3d-model.glb');
-        $this->get('/belajar/a/kuis')->assertOk();
+        $this->withSession($session)->get('/belajar/a/kuis')->assertOk();
     }
 
     public function test_quiz_can_be_submitted_without_a_student_account(): void
     {
         $answers = array_column(\App\Support\SubtopicTwoQuiz::questions(), 'correct');
 
-        $this->postJson('/belajar/kuis/submit', ['bagian' => 'a', 'answers' => $answers])
+        $this->withSession(['auth_role' => 'siswa', 'auth_siswa_id' => 1])
+            ->postJson('/belajar/kuis/submit', ['bagian' => 'a', 'answers' => $answers])
             ->assertOk()
             ->assertJsonPath('score', 100)
             ->assertJsonPath('saved', false);
@@ -56,12 +63,11 @@ class MiniGameTest extends TestCase
         $this->assertStringContainsString('experimentSelectScreen', $javascript);
         $this->assertFileExists(public_path('models/lung-anatomy-3d-model.glb'));
 
-        $this->get('/mini-game')
+        $this->withSession(['auth_role' => 'siswa', 'auth_siswa_id' => 1])->get('/mini-game')
             ->assertOk()
-            ->assertSeeText('Eksperimen mana yang ingin kamu coba?')
-            ->assertSee('css/belajar.css')
-            ->assertSee('models/lung-anatomy-3d-model.glb')
-            ->assertDontSee('mg-organ-map" id="organMap');
+            ->assertSeeText('Pilih Permainan')
+            ->assertSeeText('Memory Flip Card')
+            ->assertSee('img/respiratory-run-thumbnail.webp');
 
         $this->assertStringContainsString("['-.18 .84 .155'", $javascript);
         $this->assertStringContainsString('airflow-route-anchor', $javascript);

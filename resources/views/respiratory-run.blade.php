@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#F5FAFF">
     <meta name="description" content="Jelajahi perjalanan udara, kualitas udara, dan kebiasaan sehat dalam game 3D JELITA.">
-    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo-display.png') }}">
     <link rel="stylesheet" href="{{ asset('css/respiratory-run.css') }}">
     <title>Respiratory Run | JELITA</title>
 </head>
 <body data-asset-root="{{ asset('assets/respiratory-run') }}">
     <header class="rr-header">
-        <a class="rr-brand" href="{{ route('mini-game') }}"><img src="{{ asset('img/jelita-logo.png') }}" alt="JELITA"><span><b>JELITA</b><small>RESPIRATORY RUN</small></span></a>
+        <a class="rr-brand" href="{{ route('mini-game') }}"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA"><span><b>JELITA</b><small>RESPIRATORY RUN</small></span></a>
         <div class="rr-head-actions"><span class="rr-header-chapter" id="headerChapter">PETA LAHAN BASAH</span><button type="button" id="muteButton" class="rr-icon-button" aria-label="Matikan suara" title="Suara">♫</button><button type="button" id="pauseButton" class="rr-icon-button" aria-label="Jeda permainan" disabled>Ⅱ</button><a class="rr-exit" href="{{ route('mini-game') }}">Keluar</a></div>
     </header>
 

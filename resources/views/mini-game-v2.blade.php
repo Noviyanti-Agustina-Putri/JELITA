@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#F5FAFF">
     <meta name="description" content="Jadilah Body Explorer dan selesaikan tiga misi tentang udara dan kesehatan paru-paru.">
-    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo-display.png') }}">
     <link rel="stylesheet" href="{{ asset('css/belajar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/mini-game-v2.css') }}">
     <link rel="stylesheet" href="{{ asset('css/mini-game-v2-extra.css') }}">
@@ -16,7 +16,7 @@
 </head>
 <body data-model-url="{{ asset('models/lung-anatomy-3d-model.glb') }}" data-alveolus-model-url="{{ asset('models/alveolus.glb') }}" data-bronchioles-model-url="{{ asset('models/bronkiolus.glb') }}" data-diaphragm-model-url="{{ asset('models/diafragma.glb') }}">
     <header class="mg-header">
-        <a class="mg-logo" href="{{ route('home') }}" aria-label="Kembali ke beranda JELITA"><img src="{{ asset('img/jelita-logo.png') }}" alt="JELITA"></a>
+        <a class="mg-logo" href="{{ route('home') }}" aria-label="Kembali ke beranda JELITA"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA"></a>
         <div class="mg-header-title"><strong>Mini Game</strong><span>Apa yang Terjadi pada Paru-Paruku?</span></div>
         <div class="mg-header-actions">
             <span class="mg-account">XP Mini Game · <b><span id="totalXp">0</span> XP</b></span>

@@ -3,7 +3,7 @@ rr<!DOCTYPE html>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo-display.png') }}">
     <meta name="theme-color" content="#F5FAFF">
     <meta name="description" content="Materi IPAS Kelas VI SD tentang sistem pernapasan manusia.">
     <title>Daftar Materi - JELITA</title>
@@ -14,7 +14,7 @@ rr<!DOCTYPE html>
 </head>
 <body>
     <header class="materi-header">
-        <a class="brand" href="{{ route('home') }}" aria-label="JELITA beranda"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA - Jelajahi Tubuh Kita"></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="JELITA beranda"><img class="brand-logo" src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA - Jelajahi Tubuh Kita"></a>
         <nav aria-label="Navigasi utama"><a href="{{ route('home') }}">Beranda</a><a class="active" href="{{ route('materi.index') }}">Materi</a><a href="{{ route('dashboard.siswa') }}">Dashboard Siswa</a></nav>
         <a class="header-cta" href="{{ route('belajar') }}">Mulai belajar</a>
     </header>

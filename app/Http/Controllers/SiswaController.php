@@ -144,7 +144,6 @@ class SiswaController extends Controller
         $sections = [
             'kelas' => ['title' => 'Kelas Saya', 'description' => 'Kelola kelas dan data siswa.'],
             'siswa' => ['title' => 'Data Siswa', 'description' => 'Kelola data siswa dan kelasnya.'],
-            'materi' => ['title' => 'Materi', 'description' => 'Pilih media pembelajaran untuk digunakan di kelas.'],
             'kuis' => ['title' => 'Kuis & Evaluasi', 'description' => 'Pantau kuis dan evaluasi belajar siswa.'],
             'aktivitas' => ['title' => 'Aktivitas Siswa', 'description' => 'Aktivitas dan hasil belajar terbaru.'],
             'perhatian' => ['title' => 'Perlu Perhatian', 'description' => 'Hal yang dapat ditindaklanjuti oleh guru.'],
@@ -154,9 +153,6 @@ class SiswaController extends Controller
         abort_unless(isset($sections[$bagian]), 404);
 
         $data = ['bagian' => $bagian, 'section' => $sections[$bagian]];
-        if ($bagian === 'materi') {
-            $data['learningSections'] = LearningSections::all();
-        }
         if ($bagian === 'pengaturan') {
             $data['kelasList'] = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
         }

@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F5FAFF">
-<meta name="description" content="Pilih permainan belajar tentang udara dan sistem pernapasan di JELITA."><link rel="icon" href="{{ asset('img/jelita-logo.png') }}">
+<meta name="description" content="Pilih permainan belajar tentang udara dan sistem pernapasan di JELITA."><link rel="icon" href="{{ asset('img/jelita-logo-display.png') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/mini-game-hub.css') }}"><title>Mini Game | JELITA</title>
 </head>
 <body>
 <header class="hub-header">
-    <a class="hub-brand" href="{{ route('home') }}" aria-label="JELITA, beranda"><img src="{{ asset('img/jelita-logo.png') }}" alt="JELITA, Jelajahi Tubuh Kita"></a>
+    <a class="hub-brand" href="{{ route('home') }}" aria-label="JELITA, beranda"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA, Jelajahi Tubuh Kita"></a>
     <nav class="hub-nav" aria-label="Navigasi utama">
         <a href="{{ route('home') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></a>
         <a class="active" href="{{ route('mini-game') }}" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 2.8l1 3.1a2.2 2.2 0 0 1-3.5 2.4l-2.1-1.6H7.8l-2.1 1.6a2.2 2.2 0 0 1-3.5-2.4l1-3.1A4 4 0 0 1 7 8Z"/><path d="M7 10v4m-2-2h4m8-1h.01M18 13h.01"/></svg><span>MINI GAME</span></a>
@@ -41,6 +41,10 @@
         <a class="game-card game-ladder" href="{{ route('mini-game.breath-ladder.show') }}">
             <div class="game-art art-ladder" aria-hidden="true"><span class="board-path path-one"></span><span class="board-path path-two"></span><img class="board-ladder" src="{{ asset('assets/breath-ladder/ladder.svg') }}" alt=""><img class="board-dice" src="{{ asset('assets/breath-ladder/dice-6.svg') }}" alt=""><img class="board-pawn pawn-blue" src="{{ asset('assets/breath-ladder/pawn-oxy.svg') }}" alt=""><img class="board-pawn pawn-pink" src="{{ asset('assets/breath-ladder/pawn-explorer.svg') }}" alt=""><span class="board-heart">♡</span></div>
             <div class="card-copy"><div class="card-heading"><span class="card-number">04</span><span class="game-type">Papan edukasi · solo / 2 pemain</span></div><h2>Breath &amp; Ladder Adventure</h2><p>Lempar dadu, jelajahi 40 petak, dan uji pengetahuan tentang pernapasan serta udara bersih.</p><span class="play-button"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5 14 9 2 16.5z"/></svg>Mulai Bermain</span></div>
+        </a>
+        <a class="game-card game-memory" href="{{ route('mini-game.memory-flip-card') }}">
+            <div class="game-art art-memory" aria-hidden="true"><img src="{{ asset('img/pernapasan.jpg') }}" alt=""><span class="memory-thumb-card thumb-one">?</span><span class="memory-thumb-card thumb-two">?</span><span class="memory-thumb-card thumb-three">?</span></div>
+            <div class="card-copy"><div class="card-heading"><span class="card-number">05</span><span class="game-type">Edukasi · Puzzle</span></div><h2>Memory Flip Card</h2><p>Latih daya ingatmu dengan mencocokkan gambar organ sistem pernapasan!</p><span class="play-button"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5 14 9 2 16.5z"/></svg>Mulai Bermain</span></div>
         </a>
     </section>
 </main>

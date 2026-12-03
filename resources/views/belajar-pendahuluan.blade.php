@@ -12,7 +12,7 @@
 </head>
 <body>
     <header class="intro-topbar">
-        <a class="intro-brand" href="{{ route('home') }}"><img src="{{ asset('img/jelita-logo.png') }}" alt="JELITA - Jelajahi Tubuh Kita"></a>
+        <a class="intro-brand" href="{{ route('home') }}"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA - Jelajahi Tubuh Kita"></a>
         <nav aria-label="Navigasi utama"><a href="{{ route('home') }}">Beranda</a><span aria-hidden="true">›</span><strong>Bab 2: Tarik dan Embuskan</strong></nav>
         <a class="intro-back" href="{{ route('materi.index') }}">Daftar materi</a>
     </header>

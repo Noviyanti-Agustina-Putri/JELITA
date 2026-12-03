@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo-display.png') }}">
     <meta name="theme-color" content="#F5FAFF">
     <title>{{ $section['title'] }} — JELITA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,31 +11,29 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/dashboard-guru.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-guru-pages.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard-guru-sections-redesign.css') }}?v={{ filemtime(public_path('css/dashboard-guru-sections-redesign.css')) }}">
 </head>
 <body>
 <div class="dashboard-shell">
     <aside class="sidebar">
-        <a class="sidebar-back-button" href="{{ route('dashboard.guru') }}">Kembali ke Dashboard</a>
-        <a class="brand" href="{{ url('/') }}" aria-label="JELITA — Jelajahi Tubuh Kita"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
-        <div class="school-card"><span class="school-icon">⌂</span><span><strong>Dashboard Guru</strong><small>SDN Berangas Timur 2</small></span><span class="chevron">⌄</span></div>
+        <a class="brand" href="{{ url('/') }}" aria-label="JELITA — Jelajahi Tubuh Kita"><img class="brand-logo" src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
+        <div class="school-card"><span class="school-icon">♙</span><span><strong>Dashboard Guru</strong><small>Media Pembelajaran JELITA</small></span></div>
         <nav aria-label="Navigasi utama">
             <p class="nav-label">MENU UTAMA</p>
             <a class="nav-item" href="{{ route('dashboard.guru') }}"><span class="nav-icon">▦</span>Dashboard</a>
             <a class="nav-item {{ $bagian === 'kelas' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'kelas') }}"><span class="nav-icon">♧</span>Kelas Saya</a>
             <a class="nav-item {{ $bagian === 'siswa' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'siswa') }}"><span class="nav-icon">♙</span>Data Siswa</a>
-            <a class="nav-item {{ $bagian === 'materi' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'materi') }}"><span class="nav-icon">▤</span>Materi</a>
             <a class="nav-item {{ $bagian === 'kuis' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'kuis') }}"><span class="nav-icon">✎</span>Kuis & Evaluasi</a>
             <p class="nav-label nav-spaced">PREFERENSI</p>
             <a class="nav-item {{ $bagian === 'pengaturan' ? 'active' : '' }}" href="{{ route('dashboard.guru.bagian', 'pengaturan') }}"><span class="nav-icon">⚙</span>Pengaturan</a>
             <a class="nav-item" href="{{ route('account.settings') }}"><span class="nav-icon">◎</span>Akun Saya</a>
             <a class="nav-item" href="{{ url('/') }}"><span class="nav-icon">⌂</span>Kembali ke Beranda</a>
         </nav>
-        <div class="sidebar-help"><span class="help-art">☁</span><strong>Media siap digunakan</strong><p>Materi JELITA tersedia untuk mendampingi kegiatan belajar.</p><a href="{{ route('belajar') }}">Buka media belajar</a></div>
         <div class="sidebar-user"><div class="avatar avatar-small">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</div><span><strong>{{ auth()->user()->name }}</strong><small>Guru JELITA</small></span></div>
     </aside>
     <main class="main-content">
-        <header class="topbar"><div class="breadcrumb"><a href="{{ route('dashboard.guru') }}">Dashboard</a><b>/</b><strong>{{ $section['title'] }}</strong></div><a class="back-home" href="{{ url('/') }}">Beranda</a><div class="top-actions"><div class="avatar avatar-top">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</div><div class="top-user"><span><strong>{{ auth()->user()->name }}</strong><small>Guru</small></span></div><form method="POST" action="{{ route('auth.logout') }}">@csrf<button class="back-home" type="submit">Keluar</button></form></div></header>
-        <div class="content-wrap">
+        <header class="topbar"><div class="breadcrumb"><a href="{{ route('dashboard.guru') }}">Dashboard</a><b>/</b><strong>{{ $section['title'] }}</strong></div><a class="back-home" href="{{ route('home') }}">Beranda</a><a class="section-top-user" href="{{ route('account.settings') }}" aria-label="Pengaturan akun {{ auth()->user()->name }}"><span class="avatar avatar-top">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr(auth()->user()->name, 0, 1)) }}</span><span><strong>{{ auth()->user()->name }}</strong><small>Guru</small></span><span class="chevron">⌄</span></a><form class="section-logout" method="POST" action="{{ route('auth.logout') }}">@csrf<button type="submit">Keluar</button></form></header>
+        <div class="content-wrap section-page section-page-{{ $bagian }}">
             <section class="welcome-row section-welcome"><div>@if (!in_array($bagian, ['siswa', 'kuis'], true))<div class="eyebrow"><span class="eyebrow-dot"></span>Dashboard Guru JELITA</div>@endif<h1>{{ $section['title'] }}</h1>@if (!in_array($bagian, ['siswa', 'kuis', 'pengaturan'], true))<p>{{ $section['description'] }}</p>@endif</div></section>
 
             @if ($bagian === 'kelas')
@@ -76,12 +74,6 @@
                         </form>
                     </section></div>
                 @endif
-            @elseif ($bagian === 'materi')
-                <section class="section-card-list">
-                    @foreach ($learningSections as $key => $learningSection)
-                    <article class="panel resource-card"><span class="stat-icon icon-{{ $loop->even ? 'blue' : 'teal' }}">{{ strtoupper($key) }}</span><div><h2>{{ $learningSection['title'] }}</h2><p>{{ $learningSection['description'] }}</p></div><a class="primary-button" href="{{ route('belajar', ['bagian' => $key]) }}">Buka Bagian {{ strtoupper($key) }}</a></article>
-                    @endforeach
-                </section>
             @elseif ($bagian === 'kuis')
                 <section class="panel detail-list quiz-results-list"><div class="panel-heading"><div><h2>Ringkasan Evaluasi Akhir Bab 2</h2><p>Nilai percobaan terbaru setiap siswa per kelas.</p></div></div>
                     @forelse ($assessmentSummaries as $summary)
@@ -90,11 +82,11 @@
                 </section>
                 <section class="panel siswa-management"><div class="panel-heading"><div><h2>Status Evaluasi Siswa</h2><p>Status dan hasil terbaru seluruh siswa yang terdaftar.</p></div></div>
                     @if ($assessmentStudents->isEmpty())<div class="empty-state"><strong>Belum ada data siswa</strong></div>
-                    @else<div class="table-scroll"><table class="siswa-table"><thead><tr><th>Nama / NISN</th><th>Kelas</th><th>Status</th><th>Nilai terbaru</th><th>Percobaan</th><th>Tanggal pengumpulan</th></tr></thead><tbody>@foreach ($assessmentStudents as $studentResult)<tr><td><strong>{{ $studentResult->nama_siswa }}</strong><small class="leaderboard-nisn">NISN {{ $studentResult->nisn }}</small></td><td>{{ $studentResult->nama_kelas ?? 'Tanpa kelas' }}</td><td>{{ $studentResult->attempt_number ? ($studentResult->passed ? 'Tuntas' : 'Belum Tuntas') : 'Belum Mengerjakan' }}</td><td>{{ $studentResult->final_score !== null ? $studentResult->final_score.'/100' : '—' }}</td><td>{{ $studentResult->attempt_number ?? '—' }}</td><td>{{ $studentResult->submitted_at ? \Illuminate\Support\Carbon::parse($studentResult->submitted_at)->format('d/m/Y H:i') : '—' }}</td></tr>@endforeach</tbody></table></div>@endif
+                    @else<div class="table-scroll"><table class="siswa-table"><thead><tr><th>Nama / NISN</th><th>Kelas</th><th>Status</th><th>Nilai terbaru</th><th>Percobaan</th><th>Tanggal pengumpulan</th></tr></thead><tbody>@foreach ($assessmentStudents as $studentResult)<tr><td><strong>{{ $studentResult->nama_siswa }}</strong><small class="leaderboard-nisn">NISN {{ $studentResult->nisn }}</small></td><td>{{ $studentResult->nama_kelas ?? 'Tanpa kelas' }}</td><td><span class="{{ !$studentResult->attempt_number ? 'status-neutral' : ($studentResult->passed ? 'status-passed' : 'status-not-passed') }}">{{ $studentResult->attempt_number ? ($studentResult->passed ? 'Tuntas' : 'Belum Tuntas') : 'Belum Mengerjakan' }}</span></td><td>{{ $studentResult->final_score !== null ? $studentResult->final_score.'/100' : '—' }}</td><td>{{ $studentResult->attempt_number ?? '—' }}</td><td>{{ $studentResult->submitted_at ? \Illuminate\Support\Carbon::parse($studentResult->submitted_at)->format('d/m/Y H:i') : '—' }}</td></tr>@endforeach</tbody></table></div>@endif
                 </section>
                 <section class="panel siswa-management"><div class="panel-heading"><div><h2>Peserta Evaluasi Akhir Bab 2</h2><p>NISN, percobaan, nilai, status KKM, dan waktu pengumpulan.</p></div></div>
                     @if ($assessmentAttempts->isEmpty())<div class="empty-state"><strong>Belum ada hasil evaluasi akhir</strong></div>
-                    @else<div class="table-scroll"><table class="siswa-table"><thead><tr><th>Nama / NISN</th><th>Kelas</th><th>Percobaan</th><th>Poin</th><th>Nilai akhir</th><th>Status KKM</th><th>Waktu pengumpulan</th></tr></thead><tbody>@foreach ($assessmentAttempts as $attempt)<tr><td><strong>{{ $attempt->nama_siswa }}</strong><small class="leaderboard-nisn">NISN {{ $attempt->nisn }}</small></td><td>{{ $attempt->nama_kelas ?? 'Tanpa kelas' }}</td><td>{{ $attempt->attempt_number }}</td><td>{{ $attempt->total_points }}/15</td><td><strong>{{ $attempt->final_score }}/100</strong></td><td>{{ $attempt->passed ? 'Tuntas' : 'Belum Tuntas' }}</td><td>{{ \Illuminate\Support\Carbon::parse($attempt->submitted_at)->format('d/m/Y H:i') }}</td></tr>@endforeach</tbody></table></div>@endif
+                    @else<div class="table-scroll"><table class="siswa-table"><thead><tr><th>Nama / NISN</th><th>Kelas</th><th>Percobaan</th><th>Poin</th><th>Nilai akhir</th><th>Status KKM</th><th>Waktu pengumpulan</th></tr></thead><tbody>@foreach ($assessmentAttempts as $attempt)<tr><td><strong>{{ $attempt->nama_siswa }}</strong><small class="leaderboard-nisn">NISN {{ $attempt->nisn }}</small></td><td>{{ $attempt->nama_kelas ?? 'Tanpa kelas' }}</td><td>{{ $attempt->attempt_number }}</td><td>{{ $attempt->total_points }}/15</td><td><strong>{{ $attempt->final_score }}/100</strong></td><td><span class="{{ $attempt->passed ? 'status-passed' : 'status-not-passed' }}">{{ $attempt->passed ? 'Tuntas' : 'Belum Tuntas' }}</span></td><td>{{ \Illuminate\Support\Carbon::parse($attempt->submitted_at)->format('d/m/Y H:i') }}</td></tr>@endforeach</tbody></table></div>@endif
                 </section>
                 <section class="panel detail-list quiz-results-list"><div class="panel-heading"><div><h2>Hasil Kuis Terbaru</h2></div></div>
                     @forelse ($quizAttempts as $attempt)
@@ -113,7 +105,7 @@
                 <section class="panel detail-list"><div class="panel-heading"><div><h2>Yang perlu ditindaklanjuti</h2><p>Pengingat untuk membantu memantau kelas</p></div><span class="todo-count">2</span></div>
                     <div class="todo-item"><span class="todo-icon todo-pink">✎</span><span><strong>Siswa belum aktif minggu ini</strong><small>3 siswa belum membuka media belajar</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'kelas') }}">Lihat kelas</a></div>
                     <div class="todo-item"><span class="todo-icon todo-yellow">◷</span><span><strong>Pantau progres kelas</strong><small>Progres rata-rata kelas saat ini 78%</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'kelas') }}">Lihat progres</a></div>
-                    <div class="todo-item"><span class="todo-icon todo-blue">▤</span><span><strong>Media pembelajaran tersedia</strong><small>Sistem Pernapasan · 3 bagian IPAS Kelas VI SD siap dipelajari</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'materi') }}">Buka materi</a></div>
+                    <div class="todo-item"><span class="todo-icon todo-blue">▤</span><span><strong>Media pembelajaran tersedia</strong><small>Sistem Pernapasan · 3 bagian IPAS Kelas VI SD siap dipelajari</small></span></div>
                 </section>
             @else
                 <div class="settings-grid">

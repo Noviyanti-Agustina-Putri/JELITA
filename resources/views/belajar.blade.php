@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo-display.png') }}">
     <meta name="theme-color" content="#F5FAFF">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Belajar Sistem Pernapasan - JELITA</title>
@@ -18,7 +18,7 @@
     <div class="learning-app">
         <div class="drawer-scrim" id="drawerScrim"></div>
         <aside class="sidebar" id="learningSidebar" aria-label="Navigasi pembelajaran">
-            <a class="brand" href="{{ url('/') }}" aria-label="JELITA - Jelajahi Tubuh Kita"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA - Jelajahi Tubuh Kita"></a>
+            <a class="brand" href="{{ url('/') }}" aria-label="JELITA - Jelajahi Tubuh Kita"><img class="brand-logo" src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA - Jelajahi Tubuh Kita"></a>
             <nav class="course-nav" aria-label="Daftar bagian pembelajaran">
                 <p class="nav-label">MATERI PEMBELAJARAN</p>
                 <div class="subtopic-list">

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('img/jelita-logo-display.png') }}">
     <meta name="theme-color" content="#F5FAFF">
     <title>Dashboard Siswa — JELITA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 <body>
 <div class="student-app">
     <aside class="sidebar">
-        <a class="brand" href="{{ url('/') }}" aria-label="JELITA beranda"><img class="brand-logo" src="{{ asset('img/jelita-logo.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
+        <a class="brand" href="{{ url('/') }}" aria-label="JELITA beranda"><img class="brand-logo" src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA — Jelajahi Tubuh Kita"></a>
         <section class="student-card"><span class="welcome-label">Profil siswa</span><strong>{{ $siswa->nama }}</strong><small>Siswa · {{ $siswa->kelas?->nama_kelas ?? 'Kelas belum ditentukan' }}</small></section>
         <nav aria-label="Navigasi utama">
             <p class="nav-label">MENU UTAMA</p>
