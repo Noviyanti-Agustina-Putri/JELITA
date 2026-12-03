@@ -13,7 +13,7 @@
 <body data-asset-root="{{ asset('assets/respiratory-run') }}" data-progress-owner="{{ hash_hmac('sha256', 'siswa:'.session('auth_siswa_id'), config('app.key')) }}">
     <header class="rr-header">
         <a class="rr-brand" href="{{ route('mini-game') }}"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA"><span><b>JELITA</b><small>RESPIRATORY RUN</small></span></a>
-        <div class="rr-head-actions"><span class="rr-header-chapter" id="headerChapter">PETA LAHAN BASAH</span><button type="button" id="muteButton" class="rr-icon-button" aria-label="Matikan suara" title="Suara">♫</button><button type="button" id="pauseButton" class="rr-icon-button" aria-label="Jeda permainan" disabled>Ⅱ</button><a class="rr-exit" href="{{ route('mini-game') }}">Keluar</a></div>
+        <div class="rr-head-actions"><span class="rr-header-chapter" id="headerChapter">PETA LAHAN BASAH</span><button type="button" id="musicButton" class="rr-icon-button" aria-label="Matikan musik latar" aria-pressed="true" title="Musik latar">♫</button><button type="button" id="muteButton" class="rr-icon-button" aria-label="Matikan suara" title="Suara">♫</button><button type="button" id="pauseButton" class="rr-icon-button" aria-label="Jeda permainan" disabled>Ⅱ</button><a class="rr-exit" href="{{ route('mini-game') }}">Keluar</a></div>
     </header>
 
     <main class="rr-main">
@@ -48,5 +48,6 @@
         <footer class="rr-footer"><span>JELITA · IPAS Kelas V SD</span><a href="{{ route('materi.index') }}">Buka materi pembelajaran</a><span id="runStatus" role="status">Menyiapkan aset lokal…</span></footer>
     </main>
     <script type="module" src="{{ asset('js/respiratory-run/main.js') }}?v={{ filemtime(public_path('js/respiratory-run/main.js')) }}"></script>
+<audio id="backgroundMusic" loop preload="none"><source src="{{ asset('assets/audio/respiratory-run-background.mpeg') }}" type="audio/mpeg"></audio>
 </body>
 </html>

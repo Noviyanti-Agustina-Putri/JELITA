@@ -5,6 +5,20 @@ import { FBXLoader } from './vendor/FBXLoader.js';
 const $ = id => document.getElementById(id);
 const root = (document.body.dataset.assetRoot || '').replace(/\/$/, '');
 const asset = path => `${root}/${path}`;
+const backgroundMusic = $('backgroundMusic');
+let musicEnabled = true;
+function playBackgroundMusic() {
+    if (!musicEnabled) return;
+    backgroundMusic.volume = 0.3;
+    backgroundMusic.play().catch(() => $('musicButton').setAttribute('aria-label', 'Musik latar tidak dapat diputar'));
+}
+function pauseBackgroundMusic() { backgroundMusic.pause(); }
+function syncMusicButton() {
+    const button = $('musicButton');
+    button.textContent = musicEnabled ? '♫' : '♪̸';
+    button.setAttribute('aria-pressed', String(musicEnabled));
+    button.setAttribute('aria-label', musicEnabled ? 'Matikan musik latar' : 'Nyalakan musik latar');
+}
 document.getElementById('loadingTitle').textContent = 'Menyiapkan aset game…';
 document.getElementById('loadingDetail').textContent = 'Memuat Three.js dan model lokal.';
 document.getElementById('loadProgress').style.width = '3%';
@@ -394,7 +408,7 @@ function chooseQuestion() {
 }
 let currentQuestion=null;let selectedAnswer=null;let selectedMany=[];let ordered=[];let quizDone=false;
 function openQuiz() {
-    run.running=false;run.paused=true;currentQuestion=chooseQuestion();selectedAnswer=null;selectedMany=[];ordered=[];quizDone=false;
+    run.running=false;run.paused=true;pauseBackgroundMusic();currentQuestion=chooseQuestion();selectedAnswer=null;selectedMany=[];ordered=[];quizDone=false;
     $('quizPart').textContent=currentQuestion.final?`TANTANGAN AKHIR · CHAPTER ${run.chapter+1}`:`POS KUIS ${run.checkpointIndex+1} · BAGIAN ${String.fromCharCode(65+run.chapter)}`;
     $('quizCounter').textContent=`${chapters[run.chapter].title}`;$('quizQuestion').textContent=currentQuestion.question;
     $('quizTitle').textContent=currentQuestion.final?'Tantangan akhir':'Baca dengan teliti';$('hintBox').hidden=true;$('hintBox').textContent='';$('quizFeedback').hidden=true;$('continueButton').hidden=true;$('checkAnswer').hidden=false;$('hintButton').hidden=false;$('checkAnswer').disabled=true;$('checkAnswer').textContent=currentQuestion.type==='order'?'Periksa urutan':currentQuestion.type==='multi'?'Periksa pilihan':'Periksa jawaban';
@@ -422,7 +436,7 @@ function continueAfterQuiz() {
     $('quizScreen').hidden=true;run.paused=false;
     if(run.checkpointIndex===2){if(run.chapter===2){finish(true);return;}run.chapter++;run.chapterMeter=0;run.nextSpawn=spawnSpacing;run.nextRecovery=180;run.checkpointIndex=0;configureChapter(run.chapter);showToast(`Chapter ${run.chapter+1} dimulai: ${chapters[run.chapter].subtitle}`,'good');}
     else run.checkpointIndex++;
-    run.running=true;setHud();persist();
+    run.running=true;playBackgroundMusic();setHud();persist();
 }
 function persist() {
     try{localStorage.setItem(('jelita-respiratory-run-progress:' + document.body.dataset.progressOwner),JSON.stringify({version:2,correct:run.correct,wrong:run.wrong,found:run.found,organs:run.organs,itemCount:run.itemCount,hits:run.hits,checkpoints:run.checkpoints,chapter:run.chapter,chapterMeter:run.chapterMeter,totalMeter:run.totalMeter,checkpointIndex:run.checkpointIndex,nextSpawn:run.nextSpawn,lane:run.lane,lives:run.lives,chaser:run.chaser,used:run.used.map(s=>[...s]),completed:run.completed,savedAt:Date.now()}));run.lastSave=performance.now();}catch{}
@@ -431,9 +445,10 @@ function readSaved(){try{return JSON.parse(localStorage.getItem(('jelita-respira
 function resumeSaved(){
     const s=readSaved();if(!s||s.version!==2||s.completed||s.lives<1||s.chapter>2)return resetGame();
     run.running=false;run.paused=false;run.completed=false;run.chapter=s.chapter;run.chapterMeter=s.chapterMeter||0;run.totalMeter=s.totalMeter||0;run.checkpointIndex=Math.min(2,s.checkpointIndex||0);run.nextSpawn=s.nextSpawn||spawnSpacing;run.lane=Math.max(0,Math.min(2,s.lane??1));run.lives=Math.min(3,s.lives||3);run.hits=s.hits||0;run.chaser=Math.max(0,Math.min(.9,s.chaser||.24));run.correct=s.correct||0;run.wrong=s.wrong||0;run.checkpoints=s.checkpoints||0;run.organs=s.organs||0;run.itemCount=s.itemCount||0;run.found=Array.isArray(s.found)?s.found:[];run.used=Array.isArray(s.used)?s.used.map(items=>new Set(items)): [new Set(),new Set(),new Set()];
-    $('startScreen').hidden=true;$('characterScreen').hidden=true;$('instructionsScreen').hidden=true;$('resultScreen').hidden=true;$('gameHud').hidden=false;$('pauseButton').disabled=false;player.visible=true;if(playerModel){playerModel.visible=true;playerModel.rotation.set(0,Math.PI,0);}run.nextRecovery=run.chapterMeter+180;player.position.set(laneX[run.lane],0,0);player.rotation.set(0,0,0);player.scale.set(1,1,1);configureChapter(run.chapter);run.running=true;run.lastTime=performance.now();setHud();
+    $('startScreen').hidden=true;$('characterScreen').hidden=true;$('instructionsScreen').hidden=true;$('resultScreen').hidden=true;$('gameHud').hidden=false;$('pauseButton').disabled=false;player.visible=true;if(playerModel){playerModel.visible=true;playerModel.rotation.set(0,Math.PI,0);}run.nextRecovery=run.chapterMeter+180;player.position.set(laneX[run.lane],0,0);player.rotation.set(0,0,0);player.scale.set(1,1,1);configureChapter(run.chapter);run.running=true;run.lastTime=performance.now();setHud();playBackgroundMusic();
 }
 function showResult(victory) {
+    pauseBackgroundMusic();
     run.running=false;run.paused=true;run.completed=victory;$('quizScreen').hidden=true;$('pauseScreen').hidden=true;$('gameHud').hidden=true;
     $('resultScreen').hidden=false;$('resultIcon').textContent=victory?'🌟':'🦎';$('resultKicker').textContent=victory?'MISI SELESAI':'PERJALANAN TERHENTI';$('resultTitle').textContent=victory?'Udara bersih berhasil diselamatkan!':'Biawak mendekat!';
     $('resultCopy').textContent=victory?'Kamu sudah menjelajahi tiga chapter dan menyelesaikan tantangan menjaga pernapasan. Hebat!':'Perjalananmu berhenti kali ini. Pelajari kembali petunjuknya lalu coba lagi.';
@@ -452,9 +467,9 @@ function resetGame() {
     if(finishTimer)clearTimeout(finishTimer);finishTimer=0;run.finalSequence=null;
     localStorage.removeItem(('jelita-respiratory-run-progress:' + document.body.dataset.progressOwner));run.running=false;run.paused=false;run.completed=false;run.chapter=0;run.chapterMeter=0;run.totalMeter=0;run.checkpointIndex=0;run.nextSpawn=spawnSpacing;run.nextRecovery=180;run.lane=1;run.y=0;run.jumpVelocity=0;run.slide=0;run.lives=3;run.hits=0;run.chaser=.24;run.correct=0;run.wrong=0;run.checkpoints=0;run.organs=0;run.itemCount=0;run.found=[];run.used=[new Set(),new Set(),new Set()];$('continueSaved').hidden=true;
     for(const item of run.items)obstacles.remove(item);run.items=[];
-    $('resultScreen').hidden=true;$('startScreen').hidden=true;$('characterScreen').hidden=true;$('instructionsScreen').hidden=true;$('gameHud').hidden=false;$('pauseButton').disabled=false;player.position.set(0,0,0);player.rotation.set(0,0,0);player.scale.set(1,1,1);player.visible=true;player.userData.stumbleUntil=0;if(playerModel){playerModel.visible=selectedCharacter==='girl';playerModel.rotation.set(0,Math.PI,0);}if(boyModel)boyModel.visible=selectedCharacter==='boy';if(lizard){lizard.position.set(0,0,3.3);lizard.rotation.set(0,Math.PI,0);}configureChapter(0);run.running=true;run.lastTime=performance.now();setHud();
+    $('resultScreen').hidden=true;$('startScreen').hidden=true;$('characterScreen').hidden=true;$('instructionsScreen').hidden=true;$('gameHud').hidden=false;$('pauseButton').disabled=false;player.position.set(0,0,0);player.rotation.set(0,0,0);player.scale.set(1,1,1);player.visible=true;player.userData.stumbleUntil=0;if(playerModel){playerModel.visible=selectedCharacter==='girl';playerModel.rotation.set(0,Math.PI,0);}if(boyModel)boyModel.visible=selectedCharacter==='boy';if(lizard){lizard.position.set(0,0,3.3);lizard.rotation.set(0,Math.PI,0);}configureChapter(0);run.running=true;run.lastTime=performance.now();setHud();playBackgroundMusic();
 }
-function openPause() { if(!run.running)return;run.running=false;run.paused=true;$('pauseScreen').hidden=false;$('resumeButton').onclick=()=>{$('pauseScreen').hidden=true;run.paused=false;run.running=true;run.lastTime=performance.now();}; }
+function openPause() { if(!run.running)return;run.running=false;run.paused=true;pauseBackgroundMusic();$('pauseScreen').hidden=false;$('resumeButton').onclick=()=>{$('pauseScreen').hidden=true;run.paused=false;run.running=true;run.lastTime=performance.now();playBackgroundMusic();}; }
 function update(dt,time) {
     if(run.running){
         const speed=(8.4+Math.min(3.6,run.totalMeter*.012))*(performance.now() < (run.slowUntil||0) ? .55 : 1);run.currentSpeed=speed;run.chapterMeter+=speed*dt;run.totalMeter+=speed*dt;
@@ -487,6 +502,7 @@ makePlayer();makeTrack();makeGate();makeWorldDetails();configureChapter(0);resiz
 window.addEventListener('keydown',event=>{const key=event.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(key))event.preventDefault();if(key==='arrowleft'||key==='a')doMove('left');else if(key==='arrowright'||key==='d')doMove('right');else if(key==='arrowup'||key==='w'||key===' ')doMove('jump');else if(key==='arrowdown'||key==='s')doMove('slide');else if(key==='escape'&&run.running)openPause();});
 document.querySelectorAll('[data-move]').forEach(button=>{button.addEventListener('pointerdown',event=>{event.preventDefault();doMove(button.dataset.move);});});
 let touchStart=null;canvas.addEventListener('touchstart',event=>{const p=event.changedTouches[0];touchStart={x:p.clientX,y:p.clientY};},{passive:true});canvas.addEventListener('touchend',event=>{if(!touchStart)return;const p=event.changedTouches[0],dx=p.clientX-touchStart.x,dy=p.clientY-touchStart.y;if(Math.max(Math.abs(dx),Math.abs(dy))>28)doMove(Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'jump':'slide'));touchStart=null;},{passive:true});
-$('startButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('characterScreen').hidden=false;});$('characterBackButton').addEventListener('click',()=>{$('characterScreen').hidden=true;$('startScreen').hidden=false;if(playerModel)playerModel.visible=false;if(boyModel)boyModel.visible=false;});$('characterStartButton').addEventListener('click',resetGame);$('howButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('instructionsScreen').hidden=false;});$('instructionsBack').addEventListener('click',()=>{$('instructionsScreen').hidden=true;$('startScreen').hidden=false;});$('learningButton').addEventListener('click',()=>{$('resultLearning').scrollIntoView({behavior:'smooth',block:'center'});});$('pauseButton').addEventListener('click',openPause);$('muteButton').addEventListener('click',()=>{run.muted=!run.muted;$('muteButton').textContent=run.muted?'♫̸':'♫';$('muteButton').setAttribute('aria-label',run.muted?'Nyalakan suara':'Matikan suara');});
-window.addEventListener('pagehide',persist);
+$('startButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('characterScreen').hidden=false;});$('characterBackButton').addEventListener('click',()=>{$('characterScreen').hidden=true;$('startScreen').hidden=false;if(playerModel)playerModel.visible=false;if(boyModel)boyModel.visible=false;});$('characterStartButton').addEventListener('click',resetGame);$('howButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('instructionsScreen').hidden=false;});$('instructionsBack').addEventListener('click',()=>{$('instructionsScreen').hidden=true;$('startScreen').hidden=false;});$('learningButton').addEventListener('click',()=>{$('resultLearning').scrollIntoView({behavior:'smooth',block:'center'});});$('pauseButton').addEventListener('click',openPause);$('musicButton').addEventListener('click',()=>{musicEnabled=!musicEnabled;syncMusicButton();if(musicEnabled&&run.running)playBackgroundMusic();else pauseBackgroundMusic();});$('muteButton').addEventListener('click',()=>{run.muted=!run.muted;$('muteButton').textContent=run.muted?'♫̸':'♫';$('muteButton').setAttribute('aria-label',run.muted?'Nyalakan suara':'Matikan suara');});
+syncMusicButton();
+window.addEventListener('pagehide',()=>{persist();pauseBackgroundMusic();});
 requestAnimationFrame(animate);prepareAssets();
