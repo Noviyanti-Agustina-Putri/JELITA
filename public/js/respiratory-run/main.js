@@ -1,5 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
+import { FBXLoader } from './vendor/FBXLoader.js';
 
 const $ = id => document.getElementById(id);
 const root = (document.body.dataset.assetRoot || '').replace(/\/$/, '');
@@ -86,6 +87,14 @@ scene.add(new THREE.HemisphereLight(0xdff5ff, 0x61795c, 2.0));
 const sun = new THREE.DirectionalLight(0xfff5dd, 3.1); sun.position.set(-5, 12, 5); scene.add(sun);
 const fill = new THREE.DirectionalLight(0xc9edff, 1.0); fill.position.set(7, 7, -12); scene.add(fill);
 const loader = new GLTFLoader();
+const fbxLoader = new FBXLoader();
+fbxLoader.manager.setURLModifier(url => {
+    const path=url.toLowerCase();
+    if(path.includes('nrm-metalness'))return asset('characters/textures/neutral-normal.png');
+    if(path.includes('roughness-metalness'))return asset('characters/textures/neutral-roughness.png');
+    if(path.includes('metalness-metalness'))return asset('characters/textures/neutral-metalness.png');
+    return url;
+});
 const materials = {};
 const run = { ready: false, running: false, paused: false, completed: false, chapter: 0, chapterMeter: 0, totalMeter: 0, checkpointIndex: 0, nextSpawn: 38, nextRecovery: 180, lane: 1, y: 0, jumpVelocity: 0, slide: 0, lives: 3, hits: 0, chaser: .24, correct: 0, wrong: 0, checkpoints: 0, organs: 0, itemCount: 0, found: [], used: [new Set(), new Set(), new Set()], items: [], lastTime: 0, lastToast: 0, lastSave: 0, finalSequence: [], muted: true };
 const player = new THREE.Group(); scene.add(player); player.position.set(0, 0, 0);
@@ -99,6 +108,12 @@ const trackSegments = [];
 let lizard = null;
 let playerModel = null;
 let lizardMixer = null;
+let boyModel = null;
+let boyMixer = null;
+let boyRigBones = [];
+let boyBaseY = 0;
+let selectedCharacter = 'girl';
+let finishTimer = 0;
 let gate = null;
 const laneX = [-2.25, 0, 2.25];
 // Three learning stops per chapter leave long, uninterrupted running segments.
@@ -210,6 +225,12 @@ async function loadGLTF(path, label, progressStart = 0, progressEnd = 100) {
         updateLoading(progressStart+fraction*(progressEnd-progressStart),`${label} · ${Math.round(fraction*100)}%`);
     }, reject));
 }
+async function loadFBX(path, label, progressStart = 0, progressEnd = 100) {
+    return new Promise((resolve, reject) => fbxLoader.load(asset(path), result => resolve(result), event => {
+        const fraction=event.total?event.loaded/event.total:0;
+        updateLoading(progressStart+fraction*(progressEnd-progressStart),`${label} · ${Math.round(fraction*100)}%`);
+    }, reject));
+}
 function updateLoading(value, detail) {
     $('loadProgress').style.width = `${Math.max(0, Math.min(100, value))}%`;
     $('loadPercent').textContent = `${Math.round(value)}%`; if (detail) $('loadingDetail').textContent = detail;
@@ -218,11 +239,11 @@ async function prepareAssets() {
     try {
         $('loadingTitle').textContent = 'Memuat aset lokal…';
         const lizardData = await loadGLTF('animals/monitor-lizard.glb', 'Memuat biawak', 3, 24);
-        lizard = lizardData.scene; normalizeModel(lizard, 1.2); lizard.position.set(0, 0, 3.3); lizard.rotation.y = Math.PI; scene.add(lizard);
+        lizard = lizardData.scene; normalizeModel(lizard, 5.5); lizard.position.set(0, 0, 3.3); lizard.rotation.y = Math.PI; scene.add(lizard);
         lizardMixer = lizardData.animations?.length ? new THREE.AnimationMixer(lizard) : null;
         if (lizardMixer) lizardData.animations.forEach(clip => lizardMixer.clipAction(clip).play());
         updateLoading(24, 'Biawak siap. Memuat karakter pilihan…');
-        const characterData = await loadGLTF('characters/girl.glb', 'Memuat karakter perempuan', 24, 28);
+        const characterData = await loadGLTF('characters/girl.glb', 'Memuat karakter perempuan', 18, 28);
         playerModel = characterData.scene;
         playerModel.updateMatrixWorld(true);
         const bounds = new THREE.Box3().setFromObject(playerModel);
@@ -235,15 +256,29 @@ async function prepareAssets() {
         playerModel.traverse(node => { if (node.isMesh) { node.castShadow = true; node.receiveShadow = true; } });
         player.add(playerModel);
         playerModel.visible = false;
-        document.getElementById('boyCharacterCard').disabled = true;
-        document.getElementById('boyUnavailable').textContent = 'Model .blend tersedia, tetapi Blender belum terpasang untuk mengekspor GLB.';
-        document.getElementById('girlCharacterCard').addEventListener('click', () => {
-            document.querySelectorAll('.rr-character-option').forEach(card => card.classList.remove('is-selected'));
-            document.getElementById('girlCharacterCard').classList.add('is-selected');
-            document.getElementById('girlCharacterSelected').hidden = false;
-            document.getElementById('characterStartButton').disabled = false;
-            playerModel.visible = true;
-        });
+        boyModel = await loadFBX('characters/boy-character.fbx', 'Memuat karakter laki-laki', 28, 32);
+        boyModel.updateMatrixWorld(true);
+        const boyBounds = new THREE.Box3().setFromObject(boyModel);
+        const boySize = boyBounds.getSize(new THREE.Vector3());
+        const boyCenter = boyBounds.getCenter(new THREE.Vector3());
+        const boyScale = 1.95 / Math.max(boySize.y, .001);
+        boyModel.scale.setScalar(boyScale);
+        boyModel.position.set(-boyCenter.x * boyScale, -boyBounds.min.y * boyScale, -boyCenter.z * boyScale);
+        boyBaseY = boyModel.position.y;
+        boyModel.rotation.y = Math.PI;
+        boyModel.traverse(node => { if (node.isMesh) { node.castShadow = true; node.receiveShadow = true; } });
+        boyMixer = boyModel.animations?.length ? new THREE.AnimationMixer(boyModel) : null;
+        if (boyMixer) boyModel.animations.forEach(clip => boyMixer.clipAction(clip).play());
+        boyModel.traverse(node => { if (node.isBone && /(arm|leg|thigh|calf|forearm)/i.test(node.name)) boyRigBones.push({bone:node,base:node.rotation.x,phase:boyRigBones.length%2?Math.PI:0}); });
+        player.add(boyModel); boyModel.visible = false;
+        const selectCharacter = gender => {
+            selectedCharacter = gender;
+            document.querySelectorAll('.rr-character-option').forEach(card => card.classList.toggle('is-selected', card.id === `${gender}CharacterCard`));
+            $('boyUnavailable').hidden = gender !== 'boy'; $('girlCharacterSelected').hidden = gender !== 'girl';
+            $('characterStartButton').disabled = false; playerModel.visible = gender === 'girl'; boyModel.visible = gender === 'boy';
+        };
+        $('boyCharacterCard').addEventListener('click', () => selectCharacter('boy'));
+        $('girlCharacterCard').addEventListener('click', () => selectCharacter('girl'));
         updateLoading(28, 'Karakter siap. Menyiapkan lingkungan…');
         const nature = [
             ['environment/glTF/CommonTree_1.gltf','Pohon hutan',15,[7.4,5.5],2.9,11],
@@ -254,8 +289,8 @@ async function prepareAssets() {
             ['environment/glTF/Grass_Common_Short.gltf','Rumput',20,[5.4,6.2],.58,66]
         ];
         for (let i = 0; i < nature.length; i++) {
-            const [path,label,count,range,height,seed] = nature[i]; const start=28+i/nature.length*68; const end=28+(i+1)/nature.length*68; const data = await loadGLTF(path,`Memuat ${label.toLowerCase()}`,start,end);
-            addInstancedTemplate(data.scene,count,range,seed,height); updateLoading(28 + (i + 1) / nature.length * 68,`${label} siap (${i+1}/${nature.length})`);
+            const [path,label,count,range,height,seed] = nature[i]; const start=32+i/nature.length*64; const end=32+(i+1)/nature.length*64; const data = await loadGLTF(path,`Memuat ${label.toLowerCase()}`,start,end);
+            addInstancedTemplate(data.scene,count,range,seed,height); updateLoading(32 + (i + 1) / nature.length * 64,`${label} siap (${i+1}/${nature.length})`);
         }
         $('loadingTitle').textContent = 'Petualangan siap!'; updateLoading(100,'Semua model lokal berhasil dimuat.');
         run.ready = true; $('loadingScreen').hidden = true; $('startScreen').hidden = false; $('startButton').focus(); $('runStatus').textContent = 'Aset 3D lokal siap';
@@ -302,6 +337,7 @@ function makeObstacleMesh(type) {
     if(type==='log') { const m=new THREE.Mesh(new THREE.CylinderGeometry(.3,.36,2.2,7),new THREE.MeshStandardMaterial({color:0x8b5d3b,roughness:1}));m.rotation.z=Math.PI/2;m.position.y=.38;g.add(m); }
     if(type==='smoke') { for(let i=0;i<5;i++){const p=new THREE.Mesh(new THREE.IcosahedronGeometry(.34+(i%2)*.14,1),new THREE.MeshStandardMaterial({color:i%2?0x9e9f9f:0xbababa,transparent:true,opacity:.68,roughness:1}));p.position.set(Math.sin(i*2)*.36,.25+i*.4,0);g.add(p);} }
     if(type==='hanging') { box(g,[1.35,.34,.55],0xffffff,[0,1.28,0],new THREE.MeshStandardMaterial({color:0x9b643d,roughness:1})); for(const x of [-.48,.48])box(g,[.1,.85,.1],0xffffff,[x,1.79,0],new THREE.MeshStandardMaterial({color:0x725d49,roughness:1})); }
+    if(type==='roll') { const branch=new THREE.Mesh(new THREE.CylinderGeometry(.14,.19,2.5,8),new THREE.MeshStandardMaterial({color:0x795536,roughness:1}));branch.rotation.z=Math.PI/2;branch.position.y=1.2;g.add(branch);for(const x of [-.82,.82]){const twig=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,.52,7),branch.material);twig.position.set(x,.79,0);twig.rotation.z=x<0?.45:-.45;g.add(twig);} }
     if(type==='stone') { const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.62,0),new THREE.MeshStandardMaterial({color:0x8d9a8a,roughness:1}));m.position.y=.42;m.scale.set(1.1,.75,1.05);m.castShadow=true;g.add(m); }
     if(type==='waste') { for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.38,.48,.42),new THREE.MeshStandardMaterial({color:[0xe5ae5a,0x7bb5a8,0xf0d87c,0xb1bdc0][i],roughness:.8}));m.position.set((i%2)*.3-.15,.25+Math.floor(i/2)*.18,(i%2)*.18);m.rotation.y=i*.47;g.add(m);} }
     g.userData.type=type; return g;
@@ -310,7 +346,7 @@ function spawnItem() {
     if(run.chapterMeter<run.nextSpawn)return;
     const pattern=Math.floor(run.nextSpawn/spawnSpacing);
     run.nextSpawn += spawnSpacing;
-    const obstacleType=run.chapter===0?['log','stone','hanging','log'][pattern%4]:run.chapter===1?['smoke','waste','stone','smoke'][pattern%4]:['hanging','waste','log','stone'][pattern%4];
+    const obstacleType=run.chapter===0?['log','stone','hanging','roll'][pattern%4]:run.chapter===1?['smoke','waste','stone','roll'][pattern%4]:['hanging','waste','log','roll'][pattern%4];
     const lane=(pattern*7+2)%3;
     const obstacle=makeObstacleMesh(obstacleType);obstacle.position.set(laneX[lane],0,-66);obstacle.userData.lane=lane;obstacle.userData.kind='obstacle';obstacles.add(obstacle);run.items.push(obstacle);
     const collectLane=(lane+1+(pattern%2))%3;const pool=run.chapter===0?[['Organ hidung','organ','Hidung'],['Organ trakea','organ','Trakea'],['Organ bronkus','organ','Bronkus'],['Organ alveolus','organ','Alveolus']]:run.chapter===1?[['Udara bersih','air','Udara bersih'],['Penjaga hijau','air','Pohon'],['Oksigen','air','Oksigen']]:[['Kebiasaan sehat','habit','Aktif bergerak'],['Lingkungan bebas asap','habit','Bebas asap'],['Air untuk tubuh','habit','Minum air']];
@@ -332,13 +368,13 @@ function setHud() {
 }
 function hitObstacle(item) {
     if(item.userData.hit)return;item.userData.hit=true;
-    if(item.userData.type==='log'&&run.y>.65||item.userData.type==='hanging'&&run.slide>0){item.visible=false;run.chaser=Math.max(0,run.chaser-.07);showToast('Hebat, kamu berhasil menghindar!','good');return;}
-    run.hits++;run.lives=Math.max(0,run.lives-1);run.chaser=Math.min(1,run.chaser+.34);player.userData.stumbleUntil=performance.now()+520;canvas.classList.remove('rr-hit-flash');void canvas.offsetWidth;canvas.classList.add('rr-hit-flash');playTone(false);
+    if(item.userData.type==='log'&&run.y>.65||['hanging','roll'].includes(item.userData.type)&&run.slide>0){item.visible=false;run.chaser=Math.max(0,run.chaser-.07);showToast('Hebat, kamu berhasil menghindar!','good');return;}
+    run.hits++;run.lives=Math.max(0,run.lives-1);run.chaser=Math.min(1,run.chaser+.34);run.slowUntil=performance.now()+1200;player.userData.stumbleUntil=performance.now()+520;canvas.classList.remove('rr-hit-flash');void canvas.offsetWidth;canvas.classList.add('rr-hit-flash');playTone(false);
     showToast(run.hits===1?'Kamu tersandung! Biawak mendekat—hindari rintangan berikutnya.':item.userData.type==='smoke'?'Biawak menangkapmu! Jauhi asap dan cari udara lebih bersih.':'Biawak menangkapmu setelah kamu tersandung lagi.','bad');
     if(run.hits>=2&&run.chaser>=.82)finish(false);
 }
 function handleItem(item, dt) {
-    item.position.z+=dt*(8.2+Math.min(4,run.totalMeter*.01));
+    item.position.z+=dt*(run.currentSpeed||8.2);
     if(item.userData.kind==='collect')item.rotation.y+=dt*1.6;
     if(!item.userData.hit&&item.userData.lane===run.lane&&item.position.z>-.05&&item.position.z<1.45){
         if(item.userData.kind==='collect'){item.userData.hit=true;item.visible=false;const found=item.userData.item;run.found.push(found.name);run.itemCount++;if(found.type==='organ')run.organs++;run.chaser=Math.max(0,run.chaser-.025);showToast(`${found.name} ditemukan · ${found.type==='organ'?'Bagian jalur udara':found.type==='air'?'Udara yang lebih bersih':'Kebiasaan baik'}`,'good');playTone(true);persist();}
@@ -397,7 +433,7 @@ function resumeSaved(){
     run.running=false;run.paused=false;run.completed=false;run.chapter=s.chapter;run.chapterMeter=s.chapterMeter||0;run.totalMeter=s.totalMeter||0;run.checkpointIndex=Math.min(2,s.checkpointIndex||0);run.nextSpawn=s.nextSpawn||spawnSpacing;run.lane=Math.max(0,Math.min(2,s.lane??1));run.lives=Math.min(3,s.lives||3);run.hits=s.hits||0;run.chaser=Math.max(0,Math.min(.9,s.chaser||.24));run.correct=s.correct||0;run.wrong=s.wrong||0;run.checkpoints=s.checkpoints||0;run.organs=s.organs||0;run.itemCount=s.itemCount||0;run.found=Array.isArray(s.found)?s.found:[];run.used=Array.isArray(s.used)?s.used.map(items=>new Set(items)): [new Set(),new Set(),new Set()];
     $('startScreen').hidden=true;$('characterScreen').hidden=true;$('instructionsScreen').hidden=true;$('resultScreen').hidden=true;$('gameHud').hidden=false;$('pauseButton').disabled=false;player.visible=true;if(playerModel){playerModel.visible=true;playerModel.rotation.set(0,Math.PI,0);}run.nextRecovery=run.chapterMeter+180;player.position.set(laneX[run.lane],0,0);player.rotation.set(0,0,0);player.scale.set(1,1,1);configureChapter(run.chapter);run.running=true;run.lastTime=performance.now();setHud();
 }
-function finish(victory) {
+function showResult(victory) {
     run.running=false;run.paused=true;run.completed=victory;$('quizScreen').hidden=true;$('pauseScreen').hidden=true;$('gameHud').hidden=true;
     $('resultScreen').hidden=false;$('resultIcon').textContent=victory?'🌟':'🦎';$('resultKicker').textContent=victory?'MISI SELESAI':'PERJALANAN TERHENTI';$('resultTitle').textContent=victory?'Udara bersih berhasil diselamatkan!':'Biawak mendekat!';
     $('resultCopy').textContent=victory?'Kamu sudah menjelajahi tiga chapter dan menyelesaikan tantangan menjaga pernapasan. Hebat!':'Perjalananmu berhenti kali ini. Pelajari kembali petunjuknya lalu coba lagi.';
@@ -405,15 +441,23 @@ function finish(victory) {
     const learn=$('resultLearning');learn.innerHTML=`<b>Yang sudah kamu pelajari</b><p>${run.found.length?`Kamu menemukan: ${[...new Set(run.found)].join(', ')}.`:'Kumpulkan simbol edukatif pada perjalanan berikutnya.'}</p><p>Jawaban benar ${run.correct} dari ${run.correct+run.wrong} tantangan.</p>`;
     $('restartButton').onclick=()=>{resetGame();};persist();
 }
+function finish(victory) {
+    if(victory){showResult(true);return;}
+    run.running=false;run.paused=true;run.completed=false;$('quizScreen').hidden=true;$('pauseScreen').hidden=true;$('gameHud').hidden=true;
+    run.finalSequence={started:performance.now(),originZ:lizard?.position.z??3.3};
+    if(finishTimer)clearTimeout(finishTimer);
+    finishTimer=setTimeout(()=>{run.finalSequence=null;showResult(false);},1250);
+}
 function resetGame() {
+    if(finishTimer)clearTimeout(finishTimer);finishTimer=0;run.finalSequence=null;
     localStorage.removeItem('jelita-respiratory-run-progress');run.running=false;run.paused=false;run.completed=false;run.chapter=0;run.chapterMeter=0;run.totalMeter=0;run.checkpointIndex=0;run.nextSpawn=spawnSpacing;run.nextRecovery=180;run.lane=1;run.y=0;run.jumpVelocity=0;run.slide=0;run.lives=3;run.hits=0;run.chaser=.24;run.correct=0;run.wrong=0;run.checkpoints=0;run.organs=0;run.itemCount=0;run.found=[];run.used=[new Set(),new Set(),new Set()];$('continueSaved').hidden=true;
     for(const item of run.items)obstacles.remove(item);run.items=[];
-    $('resultScreen').hidden=true;$('startScreen').hidden=true;$('characterScreen').hidden=true;$('instructionsScreen').hidden=true;$('gameHud').hidden=false;$('pauseButton').disabled=false;player.position.set(0,0,0);player.rotation.set(0,0,0);player.scale.set(1,1,1);player.visible=true;player.userData.stumbleUntil=0;if(playerModel){playerModel.visible=true;playerModel.rotation.set(0,Math.PI,0);}if(lizard){lizard.position.set(0,0,3.3);lizard.rotation.set(0,Math.PI,0);}configureChapter(0);run.running=true;run.lastTime=performance.now();setHud();
+    $('resultScreen').hidden=true;$('startScreen').hidden=true;$('characterScreen').hidden=true;$('instructionsScreen').hidden=true;$('gameHud').hidden=false;$('pauseButton').disabled=false;player.position.set(0,0,0);player.rotation.set(0,0,0);player.scale.set(1,1,1);player.visible=true;player.userData.stumbleUntil=0;if(playerModel){playerModel.visible=selectedCharacter==='girl';playerModel.rotation.set(0,Math.PI,0);}if(boyModel)boyModel.visible=selectedCharacter==='boy';if(lizard){lizard.position.set(0,0,3.3);lizard.rotation.set(0,Math.PI,0);}configureChapter(0);run.running=true;run.lastTime=performance.now();setHud();
 }
 function openPause() { if(!run.running)return;run.running=false;run.paused=true;$('pauseScreen').hidden=false;$('resumeButton').onclick=()=>{$('pauseScreen').hidden=true;run.paused=false;run.running=true;run.lastTime=performance.now();}; }
 function update(dt,time) {
     if(run.running){
-        const speed=8.4+Math.min(3.6,run.totalMeter*.012);run.chapterMeter+=speed*dt;run.totalMeter+=speed*dt;
+        const speed=(8.4+Math.min(3.6,run.totalMeter*.012))*(performance.now() < (run.slowUntil||0) ? .55 : 1);run.currentSpeed=speed;run.chapterMeter+=speed*dt;run.totalMeter+=speed*dt;
         for(const seg of trackSegments){seg.position.z+=speed*dt;if(seg.position.z>7)seg.position.z-=trackSegments.length*9.1;}
         for(const record of trackDetails){for(let i=0;i<record.data.length;i++){const p=record.data[i];p.z+=speed*dt;if(p.z>7)p.z-=118.3;record.inst.setMatrixAt(i,new THREE.Matrix4().makeTranslation(p.x,p.y,p.z));}record.inst.instanceMatrix.needsUpdate=true;}
         for(const record of worldDecorInstances[run.chapter]){for(let i=0;i<record.data.length;i++){const p=record.data[i];p.z+=speed*dt;if(p.z>14)p.z-=166;record.inst.setMatrixAt(i,new THREE.Matrix4().compose(new THREE.Vector3(p.x,p.y,p.z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,p.r||0,0)),new THREE.Vector3(p.sx||1,p.sy||1,p.sz||1)));}record.inst.instanceMatrix.needsUpdate=true;}
@@ -422,17 +466,19 @@ function update(dt,time) {
         for(let i=run.items.length-1;i>=0;i--){const it=run.items[i];handleItem(it,dt);if(it.position.z>13){obstacles.remove(it);run.items.splice(i,1);}}
         if(run.jumpVelocity!==0||run.y>0){run.y=Math.max(0,run.y+run.jumpVelocity*dt);run.jumpVelocity-=18*dt;if(run.y===0)run.jumpVelocity=0;}
         if(run.slide>0)run.slide=Math.max(0,run.slide-dt);
-        player.position.x+=(laneX[run.lane]-player.position.x)*Math.min(1,dt*13);player.position.y=run.y+(run.slide>0?-.24:Math.abs(Math.sin(time*.014))*.035);player.scale.y=run.slide>0?.72:1;
-        const stumbled=performance.now()<(player.userData.stumbleUntil||0);player.rotation.z+=( (stumbled?-.25:0)-player.rotation.z)*Math.min(1,dt*9);
-        if(playerModel){playerModel.rotation.z=Math.sin(time*.012)*.025+(stumbled ? .16 : 0);playerModel.rotation.x=run.slide>0?-.32:0;}
+        player.position.x+=(laneX[run.lane]-player.position.x)*Math.min(1,dt*13);player.position.y=run.y+(run.slide>0?-.28:Math.abs(Math.sin(time*.014))*.035);player.scale.y=run.slide>0?.58:1;
+        const stumbled=performance.now()<(player.userData.stumbleUntil||0);if(run.slide>0){player.rotation.z=((.78-run.slide)/.78)*Math.PI*2;}else player.rotation.z+=( (stumbled?-.25:0)-player.rotation.z)*Math.min(1,dt*9);
+        if(playerModel){playerModel.rotation.z=run.slide>0?Math.sin(time*.03)*.42:Math.sin(time*.012)*.025+(stumbled ? .16 : 0);playerModel.rotation.x=run.slide>0?-.32:0;}
+        if(boyModel){boyModel.position.y=boyBaseY+(run.slide>0?0:Math.abs(Math.sin(time*.018))*.035);boyModel.rotation.z=run.slide>0?Math.sin(time*.03)*.42:Math.sin(time*.012)*.025+(stumbled ? .16 : 0);boyModel.rotation.x=run.slide>0?-.32:0;if(boyMixer)boyMixer.update(dt);else boyRigBones.forEach(({bone,base,phase})=>{bone.rotation.x=base+Math.sin(time*.018+phase)*.42;});}
         if(run.chapterMeter>=run.nextRecovery){run.chaser=Math.max(.12,run.chaser-.045);run.nextRecovery+=180;}
         if(lizard){lizard.position.x+=(player.position.x*.78-lizard.position.x)*Math.min(1,dt*2.2);lizard.position.y=.025+Math.abs(Math.sin(time*.013))*.07;lizard.position.z=4.9-run.chaser*4.8;lizard.rotation.z=Math.sin(time*.008)*.035;if(lizardMixer)lizardMixer.update(dt);}
         camera.position.x+=(player.position.x*.28-camera.position.x)*Math.min(1,dt*1.2);camera.lookAt(player.position.x*.16,1.05,-13);
         if(run.chapterMeter>=checkpointsAt[run.checkpointIndex])openQuiz();
         if(time-run.lastToast>2200)$('gameToast').className='rr-toast';setHud();if(time-run.lastSave>5000)persist();
     }
+    if(run.finalSequence&&lizard){const t=Math.min(1,(time-run.finalSequence.started)/1250);lizard.position.z=THREE.MathUtils.lerp(run.finalSequence.originZ,.55,Math.min(1,t*1.15));lizard.position.y=.03+Math.sin(t*Math.PI)*.48;lizard.rotation.x=t>.58?-(t-.58)*1.2:0;lizard.rotation.z=Math.sin(time*.012)*.035;if(lizardMixer)lizardMixer.update(dt);}
     for(const decor of waterDecorations){if(decor.geometry?.type==='CircleGeometry')decor.rotation.z=Math.sin(time*.001+(decor.userData.phase||0))*.08;else decor.rotation.z=Math.sin(time*.001+(decor.userData.phase||0))*.025;}
-    if(lizard&&!run.running&&run.paused)lizard.position.y=.025+Math.sin(time*.003)*.018;
+    if(lizard&&!run.running&&run.paused&&!run.finalSequence)lizard.position.y=.025+Math.sin(time*.003)*.018;
     renderer.render(scene,camera);
 }
 function animate(time) { requestAnimationFrame(animate);const dt=run.lastTime?Math.min(.05,(time-run.lastTime)/1000):0;run.lastTime=time;update(dt,time); }
@@ -441,6 +487,6 @@ makePlayer();makeTrack();makeGate();makeWorldDetails();configureChapter(0);resiz
 window.addEventListener('keydown',event=>{const key=event.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(key))event.preventDefault();if(key==='arrowleft'||key==='a')doMove('left');else if(key==='arrowright'||key==='d')doMove('right');else if(key==='arrowup'||key==='w'||key===' ')doMove('jump');else if(key==='arrowdown'||key==='s')doMove('slide');else if(key==='escape'&&run.running)openPause();});
 document.querySelectorAll('[data-move]').forEach(button=>{button.addEventListener('pointerdown',event=>{event.preventDefault();doMove(button.dataset.move);});});
 let touchStart=null;canvas.addEventListener('touchstart',event=>{const p=event.changedTouches[0];touchStart={x:p.clientX,y:p.clientY};},{passive:true});canvas.addEventListener('touchend',event=>{if(!touchStart)return;const p=event.changedTouches[0],dx=p.clientX-touchStart.x,dy=p.clientY-touchStart.y;if(Math.max(Math.abs(dx),Math.abs(dy))>28)doMove(Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'jump':'slide'));touchStart=null;},{passive:true});
-$('startButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('characterScreen').hidden=false;});$('characterBackButton').addEventListener('click',()=>{$('characterScreen').hidden=true;$('startScreen').hidden=false;playerModel.visible=false;});$('characterStartButton').addEventListener('click',resetGame);$('howButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('instructionsScreen').hidden=false;});$('instructionsBack').addEventListener('click',()=>{$('instructionsScreen').hidden=true;$('startScreen').hidden=false;});$('learningButton').addEventListener('click',()=>{$('resultLearning').scrollIntoView({behavior:'smooth',block:'center'});});$('pauseButton').addEventListener('click',openPause);$('muteButton').addEventListener('click',()=>{run.muted=!run.muted;$('muteButton').textContent=run.muted?'♫̸':'♫';$('muteButton').setAttribute('aria-label',run.muted?'Nyalakan suara':'Matikan suara');});
+$('startButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('characterScreen').hidden=false;});$('characterBackButton').addEventListener('click',()=>{$('characterScreen').hidden=true;$('startScreen').hidden=false;if(playerModel)playerModel.visible=false;if(boyModel)boyModel.visible=false;});$('characterStartButton').addEventListener('click',resetGame);$('howButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('instructionsScreen').hidden=false;});$('instructionsBack').addEventListener('click',()=>{$('instructionsScreen').hidden=true;$('startScreen').hidden=false;});$('learningButton').addEventListener('click',()=>{$('resultLearning').scrollIntoView({behavior:'smooth',block:'center'});});$('pauseButton').addEventListener('click',openPause);$('muteButton').addEventListener('click',()=>{run.muted=!run.muted;$('muteButton').textContent=run.muted?'♫̸':'♫';$('muteButton').setAttribute('aria-label',run.muted?'Nyalakan suara':'Matikan suara');});
 window.addEventListener('pagehide',persist);
 requestAnimationFrame(animate);prepareAssets();
