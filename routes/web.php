@@ -31,8 +31,8 @@ Route::get('/akun/pengaturan', [AccountController::class, 'edit'])->name('accoun
 Route::put('/akun/pengaturan/guru', [AccountController::class, 'updateGuru'])->middleware('role:guru')->name('account.guru.update');
 Route::put('/akun/pengaturan/siswa', [AccountController::class, 'updateSiswa'])->middleware('role:siswa')->name('account.siswa.update');
 
-Route::view('/mini-game', 'mini-game-hub')->name('mini-game');
-Route::view('/mini-game/petualangan-kelotok', 'petualangan-kelotok')->name('mini-game.kelotok');
+Route::view('/mini-game', 'mini-game-hub')->middleware('role:siswa')->name('mini-game');
+Route::view('/mini-game/petualangan-kelotok', 'petualangan-kelotok')->middleware('role:siswa')->name('mini-game.kelotok');
 Route::view('/mini-game/respiratory-run', 'respiratory-run')->middleware('role:siswa')->name('mini-game.respiratory-run');
 Route::get('/mini-game/breath-hunter', [BreathHunterController::class, 'show'])->middleware('role:siswa')->name('mini-game.breath-hunter');
 Route::post('/mini-game/breath-hunter/progress', [BreathHunterController::class, 'submitEvidence'])->middleware(['role:siswa', 'throttle:60,1'])->name('mini-game.breath-hunter.progress');
@@ -46,7 +46,7 @@ Route::middleware('role:siswa')->prefix('/mini-game/breath-ladder')->name('mini-
 
 Route::get('/materi', function () {
     return view('materi');
-})->name('materi.index');
+})->middleware('role:siswa')->name('materi.index');
 
 Route::middleware('role:guru')->group(function () {
 Route::get('/dashboard/guru', [SiswaController::class, 'dashboardGuru'])->name('dashboard.guru');
@@ -67,12 +67,12 @@ Route::middleware('role:siswa')->group(function () {
 });
 
 Route::get('/belajar/{bagian?}/{aktivitas?}', [BelajarController::class, 'show'])
-    ->where(['bagian' => 'a|b|c', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar');
+    ->where(['bagian' => 'a|b|c', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->middleware('role:siswa')->name('belajar');
 Route::get('/belajar/{legacySubtopik}', [BelajarController::class, 'show'])
-    ->where('legacySubtopik', '[1-5]')->name('belajar.legacy');
+    ->where('legacySubtopik', '[1-5]')->middleware('role:siswa')->name('belajar.legacy');
 Route::get('/belajar/{legacySubtopik}/{aktivitas}', [BelajarController::class, 'show'])
-    ->where(['legacySubtopik' => '[1-5]', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->name('belajar.legacy.activity');
-Route::post('/belajar/xp', [BelajarController::class, 'awardXp'])->name('belajar.xp');
-Route::post('/belajar/kuis', [BelajarController::class, 'submitQuiz'])->name('belajar.kuis.legacy');
-Route::post('/belajar/kuis/submit', [BelajarController::class, 'submitSectionQuiz'])->name('belajar.kuis');
+    ->where(['legacySubtopik' => '[1-5]', 'aktivitas' => 'materi|eksplorasi|rangkuman|kuis|evaluasi'])->middleware('role:siswa')->name('belajar.legacy.activity');
+Route::post('/belajar/xp', [BelajarController::class, 'awardXp'])->middleware('role:siswa')->name('belajar.xp');
+Route::post('/belajar/kuis', [BelajarController::class, 'submitQuiz'])->middleware('role:siswa')->name('belajar.kuis.legacy');
+Route::post('/belajar/kuis/submit', [BelajarController::class, 'submitSectionQuiz'])->middleware('role:siswa')->name('belajar.kuis');
 });
