@@ -1,0 +1,24 @@
+.music-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid #b9d9f2;
+    border-radius: 12px;
+    background: #edf6fd;
+    color: #3f81bd;
+    font: 800 13px/1.2 Nunito, "Segoe UI", sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .16s ease, transform .16s ease;
+}
+
+.music-toggle:hover { background: #dceefa; transform: translateY(-1px); }
+.music-toggle:focus-visible { outline: 3px solid #6fa8dc66; outline-offset: 2px; }
+
+@media (max-width: 600px) {
+    .bar { flex-wrap: wrap; height: auto; min-height: 70px; padding-block: 10px; }
+    .bar .music-toggle { margin-left: auto; }
+    .bar .home { margin-left: 0; }
+}

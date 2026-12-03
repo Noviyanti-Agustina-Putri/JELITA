@@ -13,6 +13,8 @@
     const game = $('gameScreen');
     const grid = $('cardGrid');
     const feedback = $('gameFeedback');
+    const backgroundMusic = $('backgroundMusic');
+    const musicToggle = $('musicToggle');
     let level = 'easy';
     let deck = [];
     let selected = [];
@@ -24,6 +26,26 @@
     let mismatchTimer = null;
     let locked = false;
     let attempts = 0;
+    let musicEnabled = true;
+
+    function syncMusicButton() {
+        musicToggle.textContent = musicEnabled ? '♫ Musik: aktif' : '♫ Musik: mati';
+        musicToggle.setAttribute('aria-pressed', String(musicEnabled));
+        musicToggle.setAttribute('aria-label', musicEnabled ? 'Matikan musik latar' : 'Nyalakan musik latar');
+    }
+
+    function playBackgroundMusic() {
+        if (!musicEnabled) return;
+        backgroundMusic.volume = 0.32;
+        backgroundMusic.play().catch(() => {
+            feedback.textContent = 'Musik belum dapat diputar. Tekan tombol musik untuk mencoba lagi.';
+        });
+    }
+
+    function stopBackgroundMusic() {
+        backgroundMusic.pause();
+        backgroundMusic.currentTime = 0;
+    }
 
     function formatTime(seconds) {
         return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
@@ -53,6 +75,7 @@
     function showResult() {
         window.clearInterval(timer);
         timer = null;
+        stopBackgroundMusic();
         $('finalScore').textContent = score.toLocaleString('id-ID');
         $('finalMoves').textContent = moves;
         $('finalTime').textContent = formatTime(elapsed);
@@ -168,6 +191,7 @@
         renderStats();
         intro.hidden = true;
         game.hidden = false;
+        playBackgroundMusic();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -184,6 +208,14 @@
     $('startGame').addEventListener('click', startGame);
     $('restartGame').addEventListener('click', startGame);
     $('playAgain').addEventListener('click', startGame);
+    musicToggle.addEventListener('click', () => {
+        musicEnabled = !musicEnabled;
+        syncMusicButton();
+        if (musicEnabled) playBackgroundMusic();
+        else stopBackgroundMusic();
+    });
+    window.addEventListener('pagehide', stopBackgroundMusic);
+    syncMusicButton();
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && !$('resultOverlay').hidden) $('resultOverlay').hidden = true;
     });

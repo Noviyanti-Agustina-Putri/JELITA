@@ -54,7 +54,7 @@ $memoryOrgans = [
     </section>
 
     <section class="game-screen" id="gameScreen" hidden aria-labelledby="gameTitle">
-        <div class="game-topline"><a href="{{ route('mini-game') }}" class="text-back jelita-back-button">Kembali</a><button class="restart-button" id="restartGame" type="button">↻ Mulai Ulang</button></div>
+        <div class="game-topline"><a href="{{ route('mini-game') }}" class="text-back jelita-back-button">Kembali</a><div class="game-controls"><button class="music-button" id="musicToggle" type="button" aria-pressed="true" aria-label="Matikan musik latar">♫ Musik: aktif</button><button class="restart-button" id="restartGame" type="button">↻ Mulai Ulang</button></div></div>
         <div class="game-title-row"><div><span class="memory-kicker"><span></span> MODE SOLO · <b id="currentLevelName">MUDAH</b></span><h1 id="gameTitle">Memory Flip Card</h1></div><p>Ingat letak organ dan temukan semua pasangannya.</p></div>
         <div class="memory-stats" aria-live="polite">
             <div class="stat-chip"><span>Skor</span><strong id="scoreValue">0</strong></div>
@@ -75,5 +75,15 @@ $memoryOrgans = [
         <div class="result-actions"><button class="memory-primary" id="playAgain" type="button">Main Lagi</button><a class="memory-secondary jelita-back-button" href="{{ route('mini-game') }}">Kembali</a></div>
     </section>
 </div>
+<style>
+.game-controls{display:flex;align-items:center;gap:9px}
+.music-button{padding:9px 15px;border:1px solid #cfe2f1;border-radius:12px;background:#fff;color:#387eb2;font:inherit;font-weight:900;cursor:pointer}
+.music-button:hover{background:#eff8ff}
+.music-button[aria-pressed="false"]{color:#71869a;background:#f7fafc}
+@media(max-width:420px){.game-controls{gap:6px}.music-button,.restart-button{padding:8px 10px;font-size:12px}}
+</style>
+<audio id="backgroundMusic" loop preload="none">
+    <source src="{{ asset('assets/audio/memory-flip-card-background.mpeg') }}" type="audio/mpeg">
+</audio>
 </body>
 </html>

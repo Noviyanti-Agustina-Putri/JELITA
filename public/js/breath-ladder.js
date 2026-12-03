@@ -22,6 +22,8 @@
   let botTimer = null;
   let botBusy = false;
   let muted = false;
+  let musicEnabled = true;
+  const backgroundMusic = $('#backgroundMusic');
   let audioContext = null;
   let hintIndex = 0;
   const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
@@ -49,6 +51,26 @@
       oscillator.start();
       oscillator.stop(audioContext.currentTime + duration);
     } catch (_) { /* Audio is optional; gameplay stays available. */ }
+  }
+
+  function playBackgroundMusic() {
+    if (!musicEnabled) return;
+    backgroundMusic.volume = 0.32;
+    backgroundMusic.play().catch(() => {
+      $('#music-toggle').setAttribute('aria-label', 'Musik latar tidak dapat diputar');
+    });
+  }
+
+  function updateMusicToggle() {
+    const button = $('#music-toggle');
+    button.textContent = musicEnabled ? 'Musik: aktif' : 'Musik: mati';
+    button.setAttribute('aria-pressed', String(musicEnabled));
+    button.setAttribute('aria-label', musicEnabled ? 'Matikan musik latar' : 'Nyalakan musik latar');
+    if (musicEnabled) playBackgroundMusic();
+    else {
+      backgroundMusic.pause();
+      backgroundMusic.currentTime = 0;
+    }
   }
 
   async function request(url, payload) {
@@ -672,6 +694,7 @@
     const partner = $('#partner').value.trim();
     if (mode === 'multiplayer' && !partner) { $('#partner').focus(); return; }
     if (gameId && !window.confirm('Progres permainan aktif akan dihapus. Mulai dengan pengaturan ini?')) return;
+    playBackgroundMusic();
     $('#start').disabled = true;
     try {
       const response = await request(app.dataset.startUrl, { mode, partner_name: partner || null, characters: [character, character2], replace_game_id: gameId || null });
@@ -699,15 +722,20 @@
     renderBoard();
     renderState();
   });
-  $('#roll').addEventListener('click', roll);
+  $('#roll').addEventListener('click', () => { playBackgroundMusic(); roll(); });
   $('#book').addEventListener('click', showBook);
   $('#report-button').addEventListener('click', () => showReport(null));
   $('#help').addEventListener('click', () => { $('#help-modal').hidden = false; });
   $('#mute').addEventListener('click', () => {
     muted = !muted;
-    $('#mute').textContent = muted ? 'Suara: mati' : 'Suara: aktif';
+    $('#mute').textContent = muted ? 'Efek suara: mati' : 'Efek suara: aktif';
     $('#mute').setAttribute('aria-pressed', String(muted));
+    $('#mute').setAttribute('aria-label', muted ? 'Nyalakan efek suara' : 'Matikan efek suara');
     if (!muted) playTone(520, .08);
+  });
+  $('#music-toggle').addEventListener('click', () => {
+    musicEnabled = !musicEnabled;
+    updateMusicToggle();
   });
   $('#hint-toggle').addEventListener('click', () => $('#hint-panel').hidden ? showHint() : hideHint());
   $('#hint-back').addEventListener('click', hideHint);
@@ -746,6 +774,7 @@
   }
   $('#resume-game').addEventListener('click', () => {
     $('#resume-choice').hidden = true;
+    playBackgroundMusic();
     activateGame();
   });
   $('#resume-configure').addEventListener('click', () => { $('#resume-choice').hidden = true; $('#setup').hidden = false; $('#setup-cancel').hidden = false; });
@@ -762,7 +791,7 @@
   });
   $('#restart-confirm-button').addEventListener('click', async event => {
     event.currentTarget.disabled = true;
-    try { await newGame(gameId); }
+    try { playBackgroundMusic(); await newGame(gameId); }
     catch (error) { $('#restart-error').textContent = error.message; }
     finally { event.currentTarget.disabled = false; }
   });
