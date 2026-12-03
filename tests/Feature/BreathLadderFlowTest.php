@@ -49,6 +49,25 @@ class BreathLadderFlowTest extends TestCase
         $this->assertDatabaseCount('xp_siswa', 0);
     }
 
+    public function test_restarting_requires_the_active_game_id_and_preserves_completed_history(): void
+    {
+        $student = $this->student(); $this->login($student);
+        $old = $this->start();
+        $this->postJson('/mini-game/breath-ladder/start', ['mode' => 'solo', 'characters' => ['oxy', 'explorer']])->assertStatus(409);
+        $this->assertDatabaseHas('breath_ladder_games', ['game_id' => $old['game_id'], 'status' => 'active']);
+        $finishedId = DB::table('breath_ladder_games')->insertGetId([
+            'siswa_id' => $student->siswa_id, 'mode' => 'solo', 'status' => 'completed',
+            'state' => json_encode($old['state']), 'report' => '{}', 'created_at' => now(), 'updated_at' => now(),
+        ], 'game_id');
+        $new = $this->start('solo', ['replace_game_id' => $old['game_id']]);
+        $this->assertSame(1, $new['state']['players'][0]['position']);
+        $this->assertSame(0, $new['state']['players'][0]['stats']['answered']);
+        $this->assertNull($new['state']['pending']);
+        $this->assertDatabaseMissing('breath_ladder_games', ['game_id' => $old['game_id']]);
+        $this->assertDatabaseHas('breath_ladder_games', ['game_id' => $finishedId, 'status' => 'completed']);
+        $this->assertDatabaseCount('xp_siswa', 0);
+    }
+
     public function test_roll_and_answer_update_progress_on_server(): void
     {
         $this->login($this->student()); $game = $this->start();

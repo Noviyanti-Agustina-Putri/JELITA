@@ -43,6 +43,7 @@ final class BreathLadderController extends Controller
         $validated = $request->validate([
             'mode' => ['required', 'in:solo,multiplayer'],
             'partner_name' => ['nullable', 'string', 'min:1', 'max:32'],
+            'replace_game_id' => ['nullable', 'integer', 'min:1'],
             'characters' => ['required', 'array', 'size:2'],
             'characters.*' => ['required', 'in:oxy,explorer'],
         ]);
@@ -74,11 +75,23 @@ final class BreathLadderController extends Controller
             'winner' => null, 'final_attempts' => 0, 'completed_challenges' => [],
             'history' => [], 'started_at' => now()->toIso8601String(), 'completed_at' => null,
         ];
+        return DB::transaction(function () use ($student, $validated, $state): JsonResponse {
+        DB::table('siswa')->where('siswa_id', $student->siswa_id)->lockForUpdate()->first();
+        $active = DB::table('breath_ladder_games')->where('siswa_id', $student->siswa_id)->where('status', 'active');
+        $existing = (clone $active)->latest('game_id')->first();
+        if ($existing && (int) ($validated['replace_game_id'] ?? 0) !== (int) $existing->game_id) {
+            return response()->json(['message' => 'Permainan aktif sudah ada. Muat ulang halaman untuk memilih.'], 409);
+        }
+        if (!$existing && !empty($validated['replace_game_id'])) {
+            return response()->json(['message' => 'Permainan aktif sudah berubah. Muat ulang halaman.'], 409);
+        }
+        if ($existing) $active->delete();
         $id = DB::table('breath_ladder_games')->insertGetId([
             'siswa_id' => $student->siswa_id, 'mode' => $state['mode'], 'status' => 'active',
             'state' => json_encode($state), 'report' => null, 'created_at' => now(), 'updated_at' => now(),
         ], 'game_id');
         return response()->json(['game_id' => $id, 'state' => $state]);
+        }, 3);
     }
 
     public function action(Request $request): JsonResponse

@@ -9,6 +9,7 @@
   const snakes = { 12: 7, 19: 13, 26: 20, 34: 29, 39: 31 };
   let state = cfg.state;
   let gameId = cfg.gameId;
+  let phase = 'INITIALIZING';
   let character = 'oxy';
   let character2 = 'explorer';
   let currentQuestionId = null;
@@ -162,7 +163,7 @@
     const player = me();
     const turn = state.mode === 'multiplayer' ? `Giliran ${player.name}` : `Petualangan ${player.name}`;
     $('#turn-label').textContent = `${turn} - petak ${player.position}`;
-    $('#roll').disabled = Boolean(state.pending) || state.status !== 'active' || rolling;
+    $('#roll').disabled = phase !== 'ACTIVE' || Boolean(state.pending) || state.status !== 'active' || rolling;
     $('#player-stats').innerHTML = state.players.map((person, index) => {
       const zones = ['a', 'b', 'c'].map(zone => {
         const values = person.stats.by_zone[zone];
@@ -247,7 +248,7 @@
   }
 
   async function roll() {
-    if (!gameId || !state || state.pending || rolling) return;
+    if (phase !== 'ACTIVE' || !gameId || !state || state.pending || rolling) return;
     rolling = true;
     const playerIndex = state.current_player;
     movingPlayerIndex = playerIndex;
@@ -495,11 +496,13 @@
     const mode = $('#mode').value;
     const partner = $('#partner').value.trim();
     if (mode === 'multiplayer' && !partner) { $('#partner').focus(); return; }
+    if (gameId && !window.confirm('Progres permainan aktif akan dihapus. Mulai dengan pengaturan ini?')) return;
     $('#start').disabled = true;
     try {
-      const response = await request(app.dataset.startUrl, { mode, partner_name: partner || null, characters: [character, character2] });
+      const response = await request(app.dataset.startUrl, { mode, partner_name: partner || null, characters: [character, character2], replace_game_id: gameId || null });
       state = response.state;
       gameId = response.game_id;
+      phase = 'ACTIVE';
       $('#setup').hidden = true;
       $('#game').hidden = false;
       renderBoard();
@@ -507,6 +510,18 @@
       setStatus('Petualangan dimulai! Lempar dadu untuk bergerak.');
     } catch (error) { alert(error.message); }
     finally { $('#start').disabled = false; }
+  });
+  $('#configure').addEventListener('click', () => {
+    if (rolling || state.pending) return;
+    $('#game').hidden = true;
+    $('#setup').hidden = false;
+    $('#setup-cancel').hidden = false;
+  });
+  $('#setup-cancel').addEventListener('click', () => {
+    $('#setup').hidden = true;
+    $('#game').hidden = false;
+    renderBoard();
+    renderState();
   });
   $('#roll').addEventListener('click', roll);
   $('#book').addEventListener('click', showBook);
@@ -526,18 +541,66 @@
     showHint();
   });
   $$('[data-close]').forEach(button => button.addEventListener('click', () => { document.getElementById(button.dataset.close).hidden = true; }));
-  $$('.veil').forEach(veil => veil.addEventListener('click', event => { if (event.target === veil) veil.hidden = true; }));
+  $$('.veil').forEach(veil => veil.addEventListener('click', event => { if (event.target === veil && !['resume-choice', 'restart-confirm'].includes(veil.id)) veil.hidden = true; }));
 
-  if (state) {
+  function activateGame() {
+    phase = 'ACTIVE';
     $('#setup').hidden = true;
     $('#game').hidden = false;
     renderBoard();
     renderState();
-    setStatus('Permainan tersimpan ditemukan. Lanjutkan giliranmu.');
+    setStatus('Petualangan siap dilanjutkan.');
     if (state.pending) {
       const questionId = state.pending.ids[state.pending.index];
-      if (questionId) setTimeout(() => openChallenge(questionId), 150);
+      if (questionId) openChallenge(questionId);
     }
+  }
+  async function newGame(replaceId = null) {
+    const players = state?.players || [];
+    const response = await request(app.dataset.startUrl, {
+      mode: state?.mode || 'solo',
+      partner_name: players[1]?.name || null,
+      characters: [players[0]?.character || 'oxy', players[1]?.character || 'explorer'],
+      replace_game_id: replaceId,
+    });
+    state = response.state;
+    gameId = response.game_id;
+    $('#restart-confirm').hidden = true;
+    activateGame();
+  }
+  $('#resume-game').addEventListener('click', () => {
+    $('#resume-choice').hidden = true;
+    activateGame();
+  });
+  $('#restart-choice').addEventListener('click', () => {
+    $('#resume-choice').hidden = true;
+    $('#restart-error').textContent = '';
+    $('#restart-confirm').hidden = false;
+    $('#restart-cancel').focus();
+  });
+  $('#restart-cancel').addEventListener('click', () => {
+    $('#restart-confirm').hidden = true;
+    $('#resume-choice').hidden = false;
+    $('#restart-choice').focus();
+  });
+  $('#restart-confirm-button').addEventListener('click', async event => {
+    event.currentTarget.disabled = true;
+    try { await newGame(gameId); }
+    catch (error) { $('#restart-error').textContent = error.message; }
+    finally { event.currentTarget.disabled = false; }
+  });
+  if (state && state.status === 'active' && Array.isArray(state.players) && state.players.length) {
+    phase = 'AWAITING_PLAYER_CHOICE';
+    const labels = { a: 'Organ & jalur udara', b: 'Kualitas udara', c: 'Kebiasaan sehat' };
+    $('#resume-summary').innerHTML = `<b>Jumlah pemain: ${state.players.length}</b>` + state.players.map(player => {
+      const zone = zoneFor(player.position);
+      return `<div class="resume-player"><b>${safe(player.name)}</b><br>Petak ${player.position} dari 40 · Zona ${zone.toUpperCase()} - ${labels[zone]}<br>Benar ${player.stats.correct} · Salah ${player.stats.wrong}<br>Progres papan: ${Math.round((player.position - 1) / 39 * 100)}%</div>`;
+    }).join('');
+    $('#resume-choice').hidden = false;
+    $('#resume-game').focus();
+  } else {
+    state = null;
+    newGame().catch(error => { $('#setup').hidden = false; alert(error.message); });
   }
   if ('ResizeObserver' in window) new ResizeObserver(() => renderTrackOverlay()).observe($('#board'));
   else window.addEventListener('resize', renderTrackOverlay);
