@@ -46,6 +46,10 @@
             <div class="game-art art-memory" aria-hidden="true"><img src="{{ asset('img/pernapasan.jpg') }}" alt=""><span class="memory-thumb-card thumb-one">?</span><span class="memory-thumb-card thumb-two">?</span><span class="memory-thumb-card thumb-three">?</span></div>
             <div class="card-copy"><div class="card-heading"><span class="card-number">05</span><span class="game-type">Edukasi · Puzzle</span></div><h2>Memory Flip Card</h2><p>Latih daya ingatmu dengan mencocokkan gambar organ sistem pernapasan!</p><span class="play-button"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1.5 14 9 2 16.5z"/></svg>Mulai Bermain</span></div>
         </a>
+        <a class="game-card game-organ" href="{{ route('mini-game.tebak-organ.show') }}">
+            <div class="game-art art-organ" aria-hidden="true"><img src="{{ asset('img/pernapasan.png') }}" alt=""></div>
+            <div class="card-copy"><div class="card-heading"><span class="card-number">05</span><span class="game-type">Tebak kata · 9 organ</span></div><h2>Tebak Organ: Lengkapi Huruf</h2><p>Amati gambar, lengkapi huruf, dan kenali organ pernapasan.</p><span class="play-button">Mulai Bermain</span></div>
+        </a>
     </section>
 </main>
 <footer class="hub-footer"><span>JELITA · Jelajahi Tubuh Kita</span><span>Media Pembelajaran IPAS Kelas VI SD</span></footer>

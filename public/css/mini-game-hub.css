@@ -4,3 +4,4 @@
 .game-memory{--card-accent:#fff0c9;--number-bg:#f5ca54;--number-fg:#fff;--badge-bg:#fff4d7;--badge-fg:#946b12}.art-memory{display:grid;place-items:center;background:linear-gradient(135deg,#e5f5fc,#fdf0f5)}.art-memory>img{width:100%;height:100%;object-fit:contain;opacity:.82}.memory-thumb-card{position:absolute;display:grid;width:42px;height:56px;place-items:center;border:3px solid white;border-radius:10px;background:#f5c94d;color:#fff;font-size:23px;font-weight:900;box-shadow:0 4px 9px #173c6230}.thumb-one{left:15%;top:17%;transform:rotate(-13deg)}.thumb-two{right:16%;top:13%;background:#78cae1;transform:rotate(12deg)}.thumb-three{right:20%;bottom:13%;background:#ef87a8;transform:rotate(-7deg)}
 
 \r\n
+.art-organ{display:grid;place-items:center;background:linear-gradient(145deg,#dff5f2,#edf7ff)}.art-organ img{height:90%;max-width:90%;object-fit:contain;filter:drop-shadow(0 8px 12px #518a8a33)}

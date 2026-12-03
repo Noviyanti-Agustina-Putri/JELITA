@@ -8,6 +8,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\FinalAssessmentController;
 use App\Http\Controllers\BreathHunterController;
 use App\Http\Controllers\BreathLadderController;
+use App\Http\Controllers\TebakOrganController;
 
 Route::get('/', [AuthController::class, 'choose'])->name('landing.login');
 Route::middleware('auth.or.student')->group(function () {
@@ -45,6 +46,12 @@ Route::middleware('role:siswa')->prefix('/mini-game/breath-ladder')->name('mini-
     Route::get('/history', [BreathLadderController::class, 'history'])->name('history');
 });
 
+Route::middleware('role:siswa')->prefix('/mini-game/tebak-organ')->name('mini-game.tebak-organ.')->group(function () {
+    Route::get('/', [TebakOrganController::class, 'show'])->name('show');
+    Route::get('/state', [TebakOrganController::class, 'state'])->name('state');
+    Route::post('/start', [TebakOrganController::class, 'start'])->name('start');
+    Route::post('/action', [TebakOrganController::class, 'action'])->name('action');
+});
 Route::get('/materi', function () {
     return view('materi');
 })->middleware('role:siswa')->name('materi.index');
