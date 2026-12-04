@@ -13,5 +13,5 @@
     <button class="submit-button teacher-submit" type="submit">Masuk</button>
 </form>
 <aside class="account-note"><strong>Belum memiliki akun Guru?</strong><br>Akun Guru dibuat oleh pengelola JELITA. Hubungi pengelola untuk memperoleh akses.</aside>
-<p class="auth-switch role-switch">Apakah kamu seorang Siswa? <a href="{{ route('auth.siswa') }}">Masuk sebagai Siswa</a></p>
+<p class="auth-switch role-switch">Apakah kamu seorang Guru? <a href="{{ route('auth.guru') }}">Masuk sebagai Guru</a></p>
 @endsection
