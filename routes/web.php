@@ -6,7 +6,7 @@ use App\Http\Controllers\BelajarController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\FinalAssessmentController;
-use App\Http\Controllers\BreathHunterController;
+use App\Http\Controllers\PuzzleParuController;
 use App\Http\Controllers\BreathLadderController;
 use App\Http\Controllers\TebakOrganController;
 use App\Http\Controllers\StudentGameProgressController;
@@ -38,8 +38,9 @@ Route::get('/mini-game/petualangan-kelotok', fn (\Illuminate\Http\Request $reque
 Route::get('/mini-game/respiratory-run', fn (\Illuminate\Http\Request $request) => app(StudentGameProgressController::class)->show($request, 'respiratory-run'))->middleware('role:siswa')->name('mini-game.respiratory-run');
 Route::post('/mini-game/progres/{game}', [StudentGameProgressController::class, 'save'])->middleware(['role:siswa', 'throttle:120,1'])->name('mini-game.progress.save');
 Route::view('/mini-game/memory-flip-card', 'memory-flip-card')->middleware('role:siswa')->name('mini-game.memory-flip-card');
-Route::get('/mini-game/breath-hunter', [BreathHunterController::class, 'show'])->middleware('role:siswa')->name('mini-game.breath-hunter');
-Route::post('/mini-game/breath-hunter/progress', [BreathHunterController::class, 'submitEvidence'])->middleware(['role:siswa', 'throttle:60,1'])->name('mini-game.breath-hunter.progress');
+Route::get('/mini-game/puzzle-paru-paru', [PuzzleParuController::class, 'show'])->middleware('role:siswa')->name('mini-game.puzzle-paru');
+Route::post('/mini-game/puzzle-paru-paru/progress', [PuzzleParuController::class, 'completeLevel'])->middleware(['role:siswa', 'throttle:60,1'])->name('mini-game.puzzle-paru.progress');
+Route::redirect('/mini-game/breath-hunter', '/mini-game/puzzle-paru-paru', 301)->name('mini-game.breath-hunter');
 Route::middleware('role:siswa')->prefix('/mini-game/breath-ladder')->name('mini-game.breath-ladder.')->group(function () {
     Route::get('/', [BreathLadderController::class, 'show'])->name('show');
     Route::post('/start', [BreathLadderController::class, 'start'])->middleware('throttle:10,1')->name('start');

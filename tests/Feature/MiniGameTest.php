@@ -25,6 +25,7 @@ class MiniGameTest extends TestCase
             ->assertOk()
             ->assertSeeText('Pilih Permainan')
             ->assertSeeText('BUKAH!')
+            ->assertSeeText('Puzzle Paru-Paru')
             ->assertSeeText('Memory Flip Card')
             ->assertDontSeeText('NISN')
             ->assertDontSeeText('Kode siswa');

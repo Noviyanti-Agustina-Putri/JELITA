@@ -5,3 +5,4 @@
 
 \r\n
 .art-organ{display:grid;place-items:center;background:linear-gradient(145deg,#dff5f2,#edf7ff)}.art-organ img{height:90%;max-width:90%;object-fit:contain;filter:drop-shadow(0 8px 12px #518a8a33)}
+.game-puzzle{--card-accent:#fce4ec;--number-bg:#f4a6b8;--number-fg:#fff;--badge-bg:#fce4ec;--badge-fg:#b43c68}.art-puzzle{display:grid;place-items:center;padding:12px;background:linear-gradient(145deg,#f5faff,#e8f8f5 60%,#fce4ec)}.art-puzzle .puzzle-thumb-img{width:92%;height:92%;object-fit:contain;border-radius:14px;background:#fffbf4;padding:6px;box-shadow:0 6px 14px #2a567e1c}.puzzle-piece-badge{position:absolute;width:28px;height:28px;border:2.5px solid #fff;border-radius:8px;box-shadow:0 4px 10px #213b5d24}.puzzle-piece-badge.piece-one{top:12px;left:12px;background:#8dd3c7;transform:rotate(-8deg)}.puzzle-piece-badge.piece-two{right:12px;bottom:12px;background:#f9d77e;transform:rotate(10deg)}
