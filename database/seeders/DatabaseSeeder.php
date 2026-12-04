@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Kelas;
-use App\Models\Siswa;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -16,7 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $kelas6A = Kelas::firstOrCreate(
+        Kelas::firstOrCreate(
             ['nama_kelas' => '6A'],
             ['kode_masuk' => 'JELITA-6A'],
         );
@@ -26,16 +25,6 @@ class DatabaseSeeder extends Seeder
             ['kode_masuk' => 'JELITA-6B'],
         );
 
-        Siswa::firstOrCreate(
-            ['nama' => 'Dika'],
-            [
-                'nisn' => '0000000000',
-                'kelas_id' => $kelas6A->kelas_id,
-                'kode_masuk' => 'DIKA6A',
-            ],
-        );
-
-        $this->call(DemoAccountsSeeder::class);
         $this->call(LearningQuizSeeder::class);
 
     }

@@ -24,10 +24,8 @@ import { BreathHunterWorld } from './breath-hunter-3d.js?v=20261204-3';
       ['sport','Lapangan olahraga','','Aktivitas fisik teratur baik bagi kesehatan tubuh. Pilih tempat berolahraga dengan udara dan kondisi yang aman.','Sebelum olahraga di luar, apa yang perlu diperhatikan?',['Kondisi udara dan keamanan tempat','Berlari di jalan kendaraan','Berolahraga dekat asap'],'a','Pilih tempat aman dan hindari berolahraga dekat sumber asap.']
     ]}
   ];
-  const key='jelita.breathHunter.v1';
-  let cached;try{cached=JSON.parse(localStorage.getItem(key))||null}catch{}
   const initial=window.breathHunterInitial;
-  let state=initial&&Array.isArray(initial.missions)?initial:(cached&&Array.isArray(cached.missions)?cached:{missions:[[],[],[]],completed:[],score:0,xp:0,level:0});
+  let state=initial&&Array.isArray(initial.missions)?initial:{missions:[[],[],[]],completed:[],score:0,xp:0,level:0};
   state.completed=Array.isArray(state.completed)?state.completed.map((value,index)=>typeof value==='boolean'?(value?index:-1):value).filter(value=>value>=0):[];
   state.level=Math.min(2,Math.max(0,Number(state.level)||0));
   let player={x:480,y:300},keys={},near=null,last=0,paused=false,modalLock=false,toastUntil=0,musicEnabled=true,facing=24;
@@ -39,7 +37,7 @@ import { BreathHunterWorld } from './breath-hunter-3d.js?v=20261204-3';
   let accountTotalXp=Number(document.body.dataset.totalXp||0);
   const positions=[[[260,180],[670,160],[450,430],[580,430],[260,420]],[[300,300],[600,300],[700,390],[250,440],[490,300]],[[350,270],[600,270],[760,430],[260,430],[490,450]]];
   function blocked(x,y){let boxes=state.level===0?[[80,100,170,105],[690,100,170,105],[80,458,170,105],[690,458,170,105]]:state.level===1?[[45,65,170,145],[745,60,165,150],[45,405,170,145],[745,405,165,145]]:[[65,60,245,180],[650,60,245,180]];return boxes.some(([bx,by,bw,bh])=>x+9>bx&&x-9<bx+bw&&y+8>by&&y-13<by+bh);}
-  function save(){localStorage.setItem(key,JSON.stringify(state));}
+  function save(){} // Progress is saved by submitEvidence on the server.
   function preloadAssets(){try{gameWorld=new BreathHunterWorld(canvas);previewWorld=new BreathHunterWorld($('preview-world'));gameWorld.build(state.level);previewWorld.build(0);drawPreview();requestAnimationFrame(previewFrame);$('asset-status').textContent='Dunia 3D siap dijelajahi.';$('start').textContent='Mulai petualangan';$('start').disabled=false;}catch(error){$('asset-status').textContent='Dunia 3D belum dapat dimuat. Pastikan browser mendukung WebGL.';$('start').textContent='Aset belum tersedia';$('start').disabled=true;console.error(error);}}
   function begin(){if($('start').disabled)return;playBackgroundMusic();$('intro').hidden=true;$('game').hidden=false;loadLevel();requestAnimationFrame(frame);if(state.completed.length===3)showFinal();}
   function loadLevel(){const d=data[state.level];player={x:480,y:300};$('mission-kicker').textContent=`MISI ${state.level+1} DARI 3`;$('mission-title').textContent=d.name;$('place-name').textContent=d.place;$('objective-title').textContent=d.objective;$('score').textContent=state.score;$('xp-total').textContent=accountTotalXp;renderObjectives();}

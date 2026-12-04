@@ -25,7 +25,7 @@
                 <a href="#tentang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11m8 9V4m8 16v-6"/></svg>Perihal</a>
             </nav>
             <div class="teacher-header-actions">
-                <a class="teacher-profile" href="{{ route('account.settings') }}" aria-label="Pengaturan akun Guru"><img src="{{ asset('img/auth/teacher-avatar.webp') }}" alt=""><span>Guru</span><svg class="profile-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></a>
+                <a class="teacher-profile" href="{{ route('account.settings') }}" aria-label="Pengaturan akun Guru"><img src="{{ asset('img/auth/teacher-avatar.webp') }}" alt=""><span>{{ auth()->user()->name }}</span><svg class="profile-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></a>
                 <form method="POST" action="{{ route('auth.logout') }}">@csrf<button class="teacher-logout" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>Keluar</button></form>
             </div>
         </div>

@@ -110,7 +110,7 @@ class BreathHunterController extends Controller
     private function student(Request $request): Siswa
     {
         abort_unless($request->session()->has('auth_siswa_id'), 403);
-        return Siswa::whereKey($request->session()->get('active_siswa_id'))->firstOrFail();
+        return Siswa::whereKey($request->session()->get('auth_siswa_id'))->firstOrFail();
     }
 
     private function formatProgress(?object $row): array

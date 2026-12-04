@@ -98,15 +98,19 @@
                 </section>
             @elseif ($bagian === 'aktivitas')
                 <section class="panel detail-list"><div class="panel-heading"><div><h2>Aktivitas terbaru</h2><p>Ringkasan hasil belajar siswa</p></div><span class="soft-pill">Terbaru</span></div>
-                    <div class="activity-row"><div class="activity-avatar avatar-lavender">NA</div><div class="activity-copy"><p><strong>Nadia Aulia</strong> menyelesaikan <b>Kuis Sistem Pernapasan</b></p><small>Kelas 4A <span>·</span> 10 menit lalu</small></div><span class="score score-good">92</span></div>
-                    <div class="activity-row"><div class="activity-avatar avatar-peach">RP</div><div class="activity-copy"><p><strong>Rizky Pratama</strong> menyelesaikan <b>Evaluasi Bab 2</b></p><small>Kelas 4B <span>·</span> 35 menit lalu</small></div><span class="score score-good">88</span></div>
-                    <div class="activity-row"><div class="activity-avatar avatar-mint">DP</div><div class="activity-copy"><p><strong>Dina Putri</strong> menyelesaikan <b>Materi Organ Pernapasan</b></p><small>Kelas 4A <span>·</span> 1 jam lalu</small></div><span class="score score-good">100</span></div>
+                    @forelse ($recentActivities as $activity)
+                        <div class="activity-row"><div class="activity-avatar avatar-lavender">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($activity->nama, 0, 1)) }}</div><div class="activity-copy"><p><strong>{{ $activity->nama }}</strong> menyelesaikan <b>{{ $activity->judul }}</b></p><small>{{ $activity->nama_kelas ?? 'Tanpa kelas' }} · {{ $activity->selesai_pada ? \Illuminate\Support\Carbon::parse($activity->selesai_pada)->diffForHumans() : 'Waktu tidak tersedia' }}</small></div><span class="score">{{ $activity->nilai }}</span></div>
+                    @empty
+                        <div class="empty-state"><strong>Belum ada aktivitas kuis</strong><p>Hasil akan muncul setelah siswa mengerjakan kuis.</p></div>
+                    @endforelse
                 </section>
             @elseif ($bagian === 'perhatian')
-                <section class="panel detail-list"><div class="panel-heading"><div><h2>Yang perlu ditindaklanjuti</h2><p>Pengingat untuk membantu memantau kelas</p></div><span class="todo-count">2</span></div>
-                    <div class="todo-item"><span class="todo-icon todo-pink">✎</span><span><strong>Siswa belum aktif minggu ini</strong><small>3 siswa belum membuka media belajar</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'kelas') }}">Lihat kelas</a></div>
-                    <div class="todo-item"><span class="todo-icon todo-yellow">◷</span><span><strong>Pantau progres kelas</strong><small>Progres rata-rata kelas saat ini 78%</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'kelas') }}">Lihat progres</a></div>
-                    <div class="todo-item"><span class="todo-icon todo-blue">▤</span><span><strong>Media pembelajaran tersedia</strong><small>Sistem Pernapasan · 3 bagian IPAS Kelas VI SD siap dipelajari</small></span></div>
+                <section class="panel detail-list"><div class="panel-heading"><div><h2>Yang perlu ditindaklanjuti</h2><p>Ringkasan berdasarkan data evaluasi siswa</p></div></div>
+                    @if ($studentCount === 0)
+                        <div class="empty-state"><strong>Belum ada data siswa</strong></div>
+                    @else
+                        <div class="todo-item"><span class="todo-icon todo-pink">✎</span><span><strong>Evaluasi akhir</strong><small>{{ $withoutAssessment }} dari {{ $studentCount }} siswa belum mengirim evaluasi.</small></span><a class="text-link" href="{{ route('dashboard.guru.bagian', 'kuis') }}">Lihat evaluasi</a></div>
+                    @endif
                 </section>
             @else
                 <div class="settings-grid">

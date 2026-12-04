@@ -153,6 +153,21 @@ class SiswaController extends Controller
         abort_unless(isset($sections[$bagian]), 404);
 
         $data = ['bagian' => $bagian, 'section' => $sections[$bagian]];
+        if ($bagian === 'aktivitas') {
+            $data['recentActivities'] = DB::table('percobaan_kuis as p')
+                ->join('siswa as s', 's.siswa_id', '=', 'p.siswa_id')
+                ->leftJoin('kelas as k', 'k.kelas_id', '=', 's.kelas_id')
+                ->join('kuis as q', 'q.kuis_id', '=', 'p.kuis_id')
+                ->select('s.nama', 'k.nama_kelas', 'q.judul', 'p.nilai', 'p.selesai_pada')
+                ->orderByDesc('p.selesai_pada')->limit(20)->get();
+        }
+        if ($bagian === 'perhatian') {
+            $data['studentCount'] = Siswa::count();
+            $data['withoutAssessment'] = Siswa::whereNotExists(function ($query) {
+                $query->selectRaw('1')->from('evaluasi_akhir_attempts')
+                    ->whereColumn('evaluasi_akhir_attempts.siswa_id', 'siswa.siswa_id');
+            })->count();
+        }
         if ($bagian === 'pengaturan') {
             $data['kelasList'] = Kelas::withCount('siswa')->orderBy('nama_kelas')->get();
         }

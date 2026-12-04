@@ -34,9 +34,8 @@ class BelajarController extends Controller
             : $bagian;
         abort_unless(isset($sections[$sectionKey]), 404);
 
-        $studentId = session('active_siswa_id');
-        $student = $studentId ? Siswa::find($studentId) : null;
-        $student ??= new Siswa(['nama' => 'Pengunjung']);
+        $studentId = session('auth_siswa_id');
+        $student = Siswa::findOrFail($studentId);
         if ($student->exists) {
             session(['active_siswa_id' => $student->siswa_id]);
         }
@@ -80,7 +79,7 @@ class BelajarController extends Controller
             'aktivitas.in' => 'Aktivitas tidak valid.',
         ]);
 
-        $studentId = session('active_siswa_id');
+        $studentId = session('auth_siswa_id');
         $student = $studentId ? Siswa::whereKey($studentId)->first() : null;
         if (!$student) {
             return response()->json([
@@ -183,7 +182,7 @@ class BelajarController extends Controller
         } catch (\InvalidArgumentException $exception) {
             return response()->json(['message' => $exception->getMessage()], 422);
         }
-        $studentId = session('active_siswa_id');
+        $studentId = session('auth_siswa_id');
         $student = $studentId ? Siswa::whereKey($studentId)->first() : null;
         $saved = false;
         if ($student) {
@@ -273,7 +272,7 @@ class BelajarController extends Controller
         $quizQuestions = SubtopicTwoQuiz::questions();
         $correctCount = $result['correct_count'];
         $score = $result['score'];
-        $studentId = session('active_siswa_id');
+        $studentId = session('auth_siswa_id');
         $student = $studentId ? Siswa::whereKey($studentId)->first() : null;
         $saved = false;
 

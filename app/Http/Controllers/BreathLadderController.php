@@ -320,6 +320,6 @@ final class BreathLadderController extends Controller
     private function student(Request $request): Siswa
     {
         abort_unless($request->session()->has('auth_siswa_id'), Response::HTTP_FORBIDDEN);
-        return Siswa::whereKey($request->session()->get('active_siswa_id'))->firstOrFail();
+        return Siswa::whereKey($request->session()->get('auth_siswa_id'))->firstOrFail();
     }
 }
