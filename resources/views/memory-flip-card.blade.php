@@ -55,7 +55,7 @@ $memoryOrgans = [
     </section>
 
     <section class="game-screen" id="gameScreen" hidden aria-labelledby="gameTitle">
-        <div class="game-topline"><a href="{{ route('mini-game') }}" class="text-back jelita-back-button">Kembali</a><div class="game-controls"><button class="music-button" id="musicToggle" type="button" aria-pressed="true" aria-label="Matikan musik latar">♫ Musik: aktif</button><button class="restart-button" id="restartGame" type="button">↻ Mulai Ulang</button></div></div>
+        <div class="game-topline"><div class="game-controls"><button class="music-button" id="musicToggle" type="button" aria-pressed="true" aria-label="Matikan musik latar">♫ Musik: aktif</button><button class="restart-button" id="restartGame" type="button">↻ Mulai Ulang</button></div></div>
         <div class="game-title-row"><div><span class="memory-kicker"><span></span> MODE SOLO · <b id="currentLevelName">MUDAH</b></span><h1 id="gameTitle">Memory Flip Card</h1></div><p>Ingat letak organ dan temukan semua pasangannya.</p></div>
         <div class="memory-stats" aria-live="polite">
             <div class="stat-chip"><span>Skor</span><strong id="scoreValue">0</strong></div>
