@@ -27,7 +27,7 @@ $memoryOrgans = [
     <link rel="stylesheet" href="{{ asset('css/memory-flip-card.css') }}?v={{ filemtime(public_path('css/memory-flip-card.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
     <script src="{{ asset('js/memory-flip-card.js') }}?v={{ filemtime(public_path('js/memory-flip-card.js')) }}" defer></script>
-    <title>Memory Flip Card | JELITA</title>
+    <title>Kartu Memori | JELITA</title>
 <link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body>
@@ -56,7 +56,7 @@ $memoryOrgans = [
 
     <section class="game-screen" id="gameScreen" hidden aria-labelledby="gameTitle">
         <div class="game-topline"><div class="game-controls"><button class="music-button" id="musicToggle" type="button" aria-pressed="true" aria-label="Matikan musik latar">♫ Musik: aktif</button><button class="restart-button" id="restartGame" type="button">↻ Mulai Ulang</button></div></div>
-        <div class="game-title-row"><div><span class="memory-kicker"><span></span> MODE SOLO · <b id="currentLevelName">MUDAH</b></span><h1 id="gameTitle">Memory Flip Card</h1></div><p>Ingat letak organ dan temukan semua pasangannya.</p></div>
+        <div class="game-title-row"><div><span class="memory-kicker"><span></span> MODE SOLO · <b id="currentLevelName">MUDAH</b></span><h1 id="gameTitle">Kartu Memori</h1></div><p>Ingat letak organ dan temukan semua pasangannya.</p></div>
         <div class="memory-stats" aria-live="polite">
             <div class="stat-chip"><span>Skor</span><strong id="scoreValue">0</strong></div>
             <div class="stat-chip"><span>Waktu</span><strong id="timerValue">00:00</strong></div>

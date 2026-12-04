@@ -7,4 +7,9 @@
 :root{--blue:#6FA8DC;--blue-dark:#6FA8DC;--blue-pale:#F5FAFF;--page:#F5FAFF;--pink:#F4A6B8;--blush:#FCE4EC;--teal:#8DD3C7;--yellow:#F9D77E}
 body{background-color:#F5FAFF}
 
-.back-home{display:inline-flex;align-items:center;margin-left:auto;color:#6FA8DC;font-size:11px;font-weight:900;white-space:nowrap}.topbar .top-user{margin-left:0}@media(max-width:760px){.back-home{font-size:10px}}
+.back-home{display:inline-flex;align-items:center;margin-left:auto;color:#6FA8DC;font-size:11px;font-weight:900;white-space:nowrap}.topbar .top-user{margin-left:auto}@media(max-width:760px){.back-home{font-size:10px}}
+.student-logout{margin:0;flex:none}
+.student-logout button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid #b8d5ef;border-radius:12px;background:#fff;color:#246aa7;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
+.student-logout button:hover{background:#f1f7fd}
+.student-logout button:focus-visible{outline:3px solid #246aa7;outline-offset:3px}
+@media(max-width:420px){.student-logout button{min-height:40px;padding:0 12px;font-size:12px}}

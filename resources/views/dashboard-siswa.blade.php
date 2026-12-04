@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/dashboard-siswa.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard-siswa.css') }}?v={{ filemtime(public_path('css/dashboard-siswa.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-siswa-pages.css') }}">
     <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
@@ -27,11 +27,10 @@
             <a class="nav-item" href="{{ route('account.settings') }}"><span class="nav-icon">⚙</span>Pengaturan Akun</a>
             <a class="nav-item" href="#informasi"><span class="nav-icon">ⓘ</span>Informasi</a>
         </nav>
-        <div class="sidebar-bottom"><form method="POST" action="{{ route('auth.logout') }}">@csrf<button class="logout" type="submit">Keluar</button></form></div>
     </aside>
 
     <main class="main-content">
-        <header class="topbar"><div><span class="crumb-muted">Halaman</span><span class="crumb-separator">/</span><strong>Dashboard</strong></div><button class="menu-button" aria-label="Menu">☰</button><a class="back-home jelita-back-button" href="{{ url('/') }}">Kembali</a><div class="top-user"><span class="avatar">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($siswa->nama, 0, 1)) }}</span><span><strong>{{ $siswa->nama }}</strong><small>Siswa</small></span><span class="chevron">⌄</span></div><form method="POST" action="{{ route('auth.logout') }}">@csrf<button class="back-home" type="submit">Keluar</button></form></header>
+        <header class="topbar"><div><span class="crumb-muted">Halaman</span><span class="crumb-separator">/</span><strong>Dashboard</strong></div><button class="menu-button" aria-label="Menu">☰</button><div class="top-user"><span class="avatar">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($siswa->nama, 0, 1)) }}</span><span><strong>{{ $siswa->nama }}</strong><small>Siswa</small></span><span class="chevron">⌄</span></div><form class="student-logout" method="POST" action="{{ route('auth.logout') }}">@csrf<button type="submit">Keluar</button></form></header>
         <div class="content-wrap">
             <section class="page-heading"><div><h1>Hai, {{ $siswa->nama }}!</h1></div><a class="primary-button" href="{{ route('belajar') }}"><span>▶</span> Lanjutkan belajar</a></section>
             @if (session('assessment_notice'))<div role="status" style="padding:14px 18px;background:#fff4d6;border-radius:14px;color:#263B5E">{{ session('assessment_notice') }}</div>@endif

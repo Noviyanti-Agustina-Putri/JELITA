@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/respiratory-run.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/respiratory-run.css') }}?v={{ filemtime(public_path('css/respiratory-run.css')) }}">
     <title>BUKAH! | JELITA</title>
     <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/bukah-home.css') }}?v={{ filemtime(public_path('css/bukah-home.css')) }}">
@@ -179,7 +179,7 @@
 
             <section class="rr-overlay" id="pauseScreen" hidden><div class="rr-card rr-small-card"><span class="rr-eyebrow">WAKTU ISTIRAHAT</span><h2>Permainan dijeda</h2><p>Tarik napas sebentar. Perjalananmu menunggu.</p><button type="button" class="rr-primary" id="resumeButton">Lanjutkan</button></div></section>
 
-            <section class="rr-overlay" id="resultScreen" hidden><div class="rr-card rr-result-card"><span class="rr-result-icon" id="resultIcon">🌟</span><span class="rr-eyebrow" id="resultKicker">PETUALANGAN SELESAI</span><h2 id="resultTitle">Hebat!</h2><p id="resultCopy"></p><div class="rr-result-stats rr-result-stats-wide"><span><b id="resultDistance">0 m</b>Jarak</span><span><b id="resultOrgans">0</b>Organ</span><span><b id="resultObjects">0</b>Objek</span><span><b id="resultCorrect">0</b>Jawaban benar</span><span><b id="resultWrong">0</b>Jawaban salah</span><span><b id="resultChapter">1</b>Chapter</span></div><div class="rr-result-learn" id="resultLearning"></div><button type="button" class="rr-primary" id="restartButton">Main lagi</button><button type="button" class="rr-text-button rr-result-exit" id="learningButton">Lihat hasil belajar</button><a class="rr-text-button rr-result-exit jelita-back-button" href="{{ route('mini-game') }}">Kembali</a></div></section>
+            <section class="rr-overlay" id="resultScreen" hidden><div class="rr-card rr-result-card"><span class="rr-result-icon" id="resultIcon">🌟</span><span class="rr-eyebrow" id="resultKicker">PETUALANGAN SELESAI</span><h2 id="resultTitle">Hebat!</h2><p id="resultCopy"></p><div class="rr-result-stats rr-result-stats-wide"><span><b id="resultDistance">0 m</b>Jarak</span><span><b id="resultOrgans">0</b>Organ</span><span><b id="resultObjects">0</b>Objek</span><span><b id="resultCorrect">0</b>Jawaban benar</span><span><b id="resultWrong">0</b>Jawaban salah</span><span><b id="resultChapter">1</b>Chapter</span></div><div class="rr-result-learn" id="resultLearning"></div><div class="rr-result-actions"><button type="button" class="rr-primary" id="restartButton">Main lagi</button><a class="rr-result-leave" href="{{ route('mini-game') }}">Keluar</a></div><button type="button" class="rr-text-button rr-result-exit" id="learningButton">Lihat hasil belajar</button></div></section>
         </section>
         <footer class="rr-footer"><span>JELITA · IPAS Kelas V SD</span><a href="{{ route('materi.index') }}">Buka materi pembelajaran</a><span id="runStatus" role="status">Menyiapkan aset lokal…</span></footer>
     </main>
