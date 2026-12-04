@@ -14,6 +14,7 @@
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/mini-game-v2.js') }}" defer></script>
     <title>Apa yang Terjadi pada Paru-Paruku? | JELITA</title>
+<link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body data-model-url="{{ asset('models/lung-anatomy-3d-model.glb') }}" data-alveolus-model-url="{{ asset('models/alveolus.glb') }}" data-bronchioles-model-url="{{ asset('models/bronkiolus.glb') }}" data-diaphragm-model-url="{{ asset('models/diafragma.glb') }}">
     <header class="mg-header">

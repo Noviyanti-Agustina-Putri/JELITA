@@ -43,6 +43,7 @@ class SiswaController extends Controller
                         ->get(['nilai']);
                     $siswa->jumlahPercobaanKuis = $attempts->count();
                     $siswa->nilaiKuisTerakhir = $attempts->first()?->nilai;
+                    $siswa->gameProgress = DB::table('student_game_progress')->where('siswa_id', $siswa->siswa_id)->get()->keyBy('game')->map(fn ($row) => json_decode($row->state, true) ?: []);
                     return $siswa;
                 });
         }
@@ -76,6 +77,8 @@ class SiswaController extends Controller
         $summary = [
             'class' => $selectedKelas?->nama_kelas ?? 'Semua kelas',
             'exported_at' => now()->format('d/m/Y H:i'),
+            'total' => $rows->count(),
+            'not_started' => $rows->count() - $completed->count(),
             'completed' => $completed->count(),
             'passed' => $completed->filter(fn ($row) => (bool) $row->passed)->count(),
             'not_passed' => $completed->filter(fn ($row) => !(bool) $row->passed)->count(),
@@ -95,11 +98,40 @@ class SiswaController extends Controller
                 $row->submitted_at ? \Illuminate\Support\Carbon::parse($row->submitted_at)->format('d/m/Y H:i') : '—',
             ];
         }
-        $bytes = AssessmentSpreadsheet::make($summary, $records);
+        $assessmentHistory = [['No.', 'NISN', 'Nama Siswa', 'Kelas', 'Percobaan', 'Jawaban Benar', 'Nilai', 'Status', 'Tanggal Pengumpulan']];
+        $quizHistory = [['No.', 'NISN', 'Nama Siswa', 'Kelas', 'Kuis', 'Percobaan', 'Nilai', 'Status', 'Tanggal Pengumpulan']];
+        if ($selectedKelas) {
+            $assessments = DB::table('evaluasi_akhir_attempts as e')->join('siswa as s', 's.siswa_id', '=', 'e.siswa_id')->join('kelas as k', 'k.kelas_id', '=', 's.kelas_id')
+                ->where('s.kelas_id', $selectedKelas->kelas_id)->orderBy('s.nama')->orderBy('e.attempt_number')->get(['s.nisn', 's.nama', 'k.nama_kelas', 'e.attempt_number', 'e.total_points', 'e.final_score', 'e.passed', 'e.submitted_at']);
+            foreach ($assessments as $index => $attempt) {
+                $assessmentHistory[] = [$index + 1, (string) $attempt->nisn, $attempt->nama, $attempt->nama_kelas, (int) $attempt->attempt_number, (int) $attempt->total_points, (int) $attempt->final_score, $attempt->passed ? 'Tuntas' : 'Belum tuntas', $attempt->submitted_at ? \Illuminate\Support\Carbon::parse($attempt->submitted_at)->format('d/m/Y H:i') : '—'];
+            }
+            $quizzes = DB::table('percobaan_kuis as p')->join('siswa as s', 's.siswa_id', '=', 'p.siswa_id')->join('kelas as k', 'k.kelas_id', '=', 's.kelas_id')->join('kuis as q', 'q.kuis_id', '=', 'p.kuis_id')
+                ->where('s.kelas_id', $selectedKelas->kelas_id)->orderBy('s.nama')->orderBy('p.selesai_pada')->orderBy('p.percobaan_id')->get(['s.siswa_id', 's.nisn', 's.nama', 'k.nama_kelas', 'q.kuis_id', 'q.judul', 'q.nilai_passing', 'p.nilai', 'p.selesai_pada']);
+            $attemptCounts = [];
+            foreach ($quizzes as $index => $attempt) {
+                $key = $attempt->siswa_id.':'.$attempt->kuis_id;
+                $attemptCounts[$key] = ($attemptCounts[$key] ?? 0) + 1;
+                $quizHistory[] = [$index + 1, (string) $attempt->nisn, $attempt->nama, $attempt->nama_kelas, $attempt->judul, $attemptCounts[$key], (int) $attempt->nilai, $attempt->nilai >= $attempt->nilai_passing ? 'Tuntas' : 'Belum tuntas', $attempt->selesai_pada ? \Illuminate\Support\Carbon::parse($attempt->selesai_pada)->format('d/m/Y H:i') : '—'];
+            }
+        }
+        $bytes = AssessmentSpreadsheet::make($summary, $records, $assessmentHistory, $quizHistory);
         $classPart = $selectedKelas ? '-'.\Illuminate\Support\Str::slug($selectedKelas->nama_kelas) : '';
         return response()->streamDownload(static function () use ($bytes): void { echo $bytes; }, 'rekap-nilai-evaluasi'.$classPart.'-'.now()->format('Ymd-His').'.xlsx', [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         ]);
+    }
+
+    public function exportStudents(Request $request)
+    {
+        $search = trim((string) $request->query('q', ''));
+        $students = Siswa::with('kelas')->when($search !== '', fn ($query) => $query->where(fn ($query) => $query->where('nama', 'like', "%{$search}%")->orWhere('nisn', 'like', "%{$search}%")))->orderBy('nama')->get();
+        $records = [['No.', 'NISN', 'Nama Siswa', 'Kelas', 'Kode Kelas']];
+        foreach ($students as $index => $student) {
+            $records[] = [$index + 1, (string) $student->nisn, $student->nama, $student->kelas?->nama_kelas ?? '—', $student->kelas?->kode_masuk ?? '—'];
+        }
+        $bytes = AssessmentSpreadsheet::makeStudentDirectory($records);
+        return response()->streamDownload(static function () use ($bytes): void { echo $bytes; }, 'data-siswa-'.now()->format('Ymd-His').'.xlsx', ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']);
     }
 
     private function assessmentRows(?int $kelasId): \Illuminate\Support\Collection
@@ -256,13 +288,18 @@ class SiswaController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        Siswa::create($this->validatedData($request));
-        return redirect()->route('dashboard.guru.bagian', 'siswa')->with('success', 'Data siswa berhasil ditambahkan.');
+        $data = $this->validatedData($request);
+        $data['kode_masuk'] = Kelas::findOrFail($data['kelas_id'])->kode_masuk;
+        $data['password'] = \Illuminate\Support\Str::random(48);
+        Siswa::create($data);
+        return redirect()->route('dashboard.guru.bagian', 'siswa')->with('success', 'Data siswa berhasil ditambahkan. Siswa dapat masuk menggunakan NISN dan kode kelas.');
     }
 
     public function update(Request $request, Siswa $siswa): RedirectResponse
     {
-        $siswa->update($this->validatedData($request, $siswa));
+        $data = $this->validatedData($request, $siswa);
+        $data['kode_masuk'] = Kelas::findOrFail($data['kelas_id'])->kode_masuk;
+        $siswa->update($data);
         return redirect()->route('dashboard.guru.bagian', 'siswa')->with('success', 'Data siswa berhasil diperbarui.');
     }
 
@@ -278,12 +315,10 @@ class SiswaController extends Controller
             'nisn' => ['required', 'string', 'digits:10', Rule::unique('siswa', 'nisn')->ignore($siswa?->siswa_id, 'siswa_id')],
             'nama' => ['required', 'string', 'max:100'],
             'kelas_id' => ['required', 'integer', 'exists:kelas,kelas_id'],
-            'kode_masuk' => ['required', 'string', 'max:20'],
         ], [
             'nisn.required' => 'NISN wajib diisi.', 'nisn.digits' => 'NISN harus terdiri dari 10 angka.', 'nisn.unique' => 'NISN tersebut sudah terdaftar.',
             'nama.required' => 'Nama siswa wajib diisi.', 'nama.max' => 'Nama siswa maksimal 100 karakter.',
             'kelas_id.required' => 'Silakan pilih kelas.', 'kelas_id.exists' => 'Kelas yang dipilih tidak ditemukan.',
-            'kode_masuk.required' => 'Kode masuk wajib diisi.', 'kode_masuk.max' => 'Kode masuk maksimal 20 karakter.',
         ]);
     }
 

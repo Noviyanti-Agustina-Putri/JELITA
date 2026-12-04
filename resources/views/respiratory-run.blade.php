@@ -13,6 +13,7 @@
     <title>BUKAH! | JELITA</title>
     <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/bukah-home.css') }}?v={{ filemtime(public_path('css/bukah-home.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body class="bukah-page" data-asset-root="{{ asset('assets/respiratory-run') }}" data-progress-owner="{{ hash_hmac('sha256', 'siswa:'.session('auth_siswa_id'), config('app.key')) }}">
     <header class="rr-header">
@@ -182,6 +183,8 @@
         </section>
         <footer class="rr-footer"><span>JELITA · IPAS Kelas V SD</span><a href="{{ route('materi.index') }}">Buka materi pembelajaran</a><span id="runStatus" role="status">Menyiapkan aset lokal…</span></footer>
     </main>
+    <script>window.studentGameSyncConfig = {{ \Illuminate\Support\Js::from(['state' => $gameProgress, 'key' => 'jelita-respiratory-run-progress:'.hash_hmac('sha256', 'siswa:'.session('auth_siswa_id'), config('app.key')), 'url' => route('mini-game.progress.save', $gameKey), 'csrf' => csrf_token()]) }};</script>
+    <script src="{{ asset('js/student-game-sync.js') }}?v={{ filemtime(public_path('js/student-game-sync.js')) }}"></script>
     <script type="module" src="{{ asset('js/respiratory-run/main.js') }}?v={{ filemtime(public_path('js/respiratory-run/main.js')) }}"></script>
 <audio id="backgroundMusic" loop preload="none"><source src="{{ asset('assets/audio/respiratory-run-background.mpeg') }}" type="audio/mpeg"></audio>
 </body>

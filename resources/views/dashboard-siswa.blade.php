@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard-siswa.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-siswa-pages.css') }}">
     <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body>
 <div class="student-app">
@@ -37,6 +38,9 @@
             <section class="panel" style="margin:20px 0;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
                 <div><h2 style="margin:0 0 6px;color:#263B5E">Evaluasi Akhir — Bab 2</h2><p style="margin:0;color:#718096">{{ $assessmentLatest ? 'Percobaan terakhir: '.$assessmentLatest->final_score.'/100 · '.($assessmentLatest->passed ? 'Tuntas' : 'Belum Tuntas') : ($assessmentReady ? 'Semua bagian sudah dipelajari. Evaluasi siap dikerjakan.' : 'Kamu dapat langsung mengerjakan evaluasi atau melanjutkan materi terlebih dahulu.') }}</p></div>
                 <a class="primary-button" href="{{ route('evaluasi-akhir', $assessmentLatest ? ['hasil' => 1] : []) }}">{{ $assessmentLatest ? 'Lihat nilai / coba lagi' : 'Mulai evaluasi' }}</a>
+                @if ($assessmentReady && $assessmentLatest?->passed)
+                <form method="POST" action="{{ route('belajar.restart') }}" onsubmit="return confirm('Mulai belajar dari awal? Progres dan XP materi akan diatur ulang. Riwayat nilai dan XP permainan tetap tersimpan.');">@csrf<button type="submit" class="primary-button">Mulai belajar dari awal</button></form>
+                @endif
             </section>
 
             <section class="dashboard-grid">
@@ -51,7 +55,7 @@
                 </div>
                 @if (!$selectedKelas)<div class="student-leaderboard-empty"><strong>Leaderboard belum tersedia</strong></div>
                 @elseif ($leaderboard->isEmpty())<div class="student-leaderboard-empty"><strong>Belum ada siswa di kelas {{ $selectedKelas->nama_kelas }}</strong></div>
-                @else <div class="table-wrap"><table class="student-rank-table"><thead><tr><th>Peringkat</th><th>Nama Siswa</th><th>Level</th><th>Total XP</th></tr></thead><tbody>@foreach ($leaderboard as $peserta)<tr><td><span class="student-rank rank-{{ $loop->iteration <= 3 ? $loop->iteration : 'other' }}">{{ $loop->iteration }}</span></td><td><strong>{{ $peserta->nama }}</strong></td><td>Level {{ $peserta->level ?? 1 }}</td><td><strong class="student-xp">{{ number_format($peserta->total_xp ?? 0, 0, ',', '.') }} XP</strong></td></tr>@endforeach</tbody></table></div>@endif
+                @else <div class="table-wrap"><table class="student-rank-table"><thead><tr><th>Peringkat</th><th>Nama Siswa</th><th>Level</th><th>Lencana</th><th>Total XP</th></tr></thead><tbody>@foreach ($leaderboard as $peserta)<tr><td><span class="student-rank rank-{{ $loop->iteration <= 3 ? $loop->iteration : 'other' }}">{{ $loop->iteration }}</span></td><td><strong>{{ $peserta->nama }}</strong></td><td>Level {{ $peserta->level ?? 1 }}</td><td><span class="student-badge">{{ \App\Support\StudentBadge::forXp((int) ($peserta->total_xp ?? 0)) }}</span></td><td><strong class="student-xp">{{ number_format($peserta->total_xp ?? 0, 0, ',', '.') }} XP</strong></td></tr>@endforeach</tbody></table></div>@endif
             </section>
             <footer class="page-footer"><span>© 2025 JELITA</span></footer>
         </div>

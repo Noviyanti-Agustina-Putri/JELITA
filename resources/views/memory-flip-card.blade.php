@@ -28,6 +28,7 @@ $memoryOrgans = [
     <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
     <script src="{{ asset('js/memory-flip-card.js') }}?v={{ filemtime(public_path('js/memory-flip-card.js')) }}" defer></script>
     <title>Memory Flip Card | JELITA</title>
+<link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body>
 <header class="memory-header">

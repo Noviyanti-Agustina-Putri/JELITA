@@ -100,8 +100,11 @@ class AuthController extends Controller
         ]);
 
         $siswa = Siswa::with('kelas')->where('nisn', $validated['nisn'])->first();
-        if (! $siswa || ! $siswa->password || ! $siswa->kelas || ! hash_equals($siswa->kelas->kode_masuk, trim($validated['kode_masuk']))) {
+        if (! $siswa || ! $siswa->kelas || ! hash_equals($siswa->kelas->kode_masuk, trim($validated['kode_masuk']))) {
             return back()->withErrors(['nisn' => 'NISN atau kode kelas tidak sesuai.'])->onlyInput('nisn');
+        }
+        if (! $siswa->password) {
+            Siswa::whereKey($siswa->siswa_id)->whereNull('password')->update(['password' => Hash::make(Str::random(48))]);
         }
         Auth::logout();
         $request->session()->regenerate();

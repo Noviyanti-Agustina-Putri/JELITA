@@ -3,9 +3,19 @@
 namespace Tests\Feature;
 
 use Tests\TestCase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 
 class MiniGameTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $class = DB::table('kelas')->insertGetId(['nama_kelas' => '6A', 'kode_masuk' => 'KELAS6A'], 'kelas_id');
+        DB::table('siswa')->insert(['siswa_id' => 1, 'nisn' => '1234567890', 'nama' => 'Siswa Uji', 'kelas_id' => $class, 'kode_masuk' => 'KELAS6A']);
+    }
     public function test_homepage_is_public_and_mini_game_requires_student_role(): void
     {
         $this->get('/')->assertOk()->assertSee('Pilih Peran Anda');
@@ -74,7 +84,7 @@ class MiniGameTest extends TestCase
         $this->assertStringContainsString('anatomy-organ-hotspot', $javascript);
 
         $this->assertFalse(app('router')->getRoutes()->hasNamedRoute('mini-game.login'));
-        $this->assertFalse(app('router')->getRoutes()->hasNamedRoute('mini-game.progress.save'));
+        $this->assertTrue(app('router')->getRoutes()->hasNamedRoute('mini-game.progress.save'));
     }
 
     public function test_bukah_homepage_renders_wetland_redesign_and_preserves_controls(): void

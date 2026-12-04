@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/evaluasi-akhir.css') }}">
     <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body>
 <header class="top"><a href="{{ route('dashboard.siswa') }}" class="brand"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA"><span>Ruang Belajar JELITA</span></a><a class="student jelita-back-button" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">Kembali</a></header>
@@ -19,7 +20,8 @@
             <span class="eyebrow">HASIL EVALUASI · BAB 2</span>
             <h1>{{ $hasil->passed ? 'Tuntas — kerja bagus!' : 'Terus berlatih, ya!' }}</h1>
             <p>Nilai evaluasimu langsung terlihat di bawah ini.</p>
-            <div class="score-grid"><div><small>Jawaban benar</small><strong>{{ $hasil->total_points }} <i>/ 15</i></strong></div><div><small>Nilai</small><strong>{{ $hasil->final_score }} <i>/ 100</i></strong></div><div><small>KKM</small><strong>75</strong></div><div><small>Status</small><strong class="{{ $hasil->passed ? 'passed' : 'retry' }}">{{ $hasil->passed ? 'Tuntas' : 'Belum tuntas' }}</strong></div></div>
+            <div class="score-grid"><div><small>Jawaban benar</small><strong>{{ $hasil->total_points }} <i>/ 15</i></strong></div><div><small>Nilai</small><strong>{{ $hasil->final_score }} <i>/ 100</i></strong></div><div><small>Status</small><strong class="{{ $hasil->passed ? 'passed' : 'retry' }}">{{ $hasil->passed ? 'Tuntas' : 'Ayo coba lagi' }}</strong></div></div>
+            @unless ($hasil->passed)<p>Pelajari kembali materinya, lalu coba kerjakan lagi, ya.</p>@endunless
             <p class="meta">Percobaan ke-{{ $hasil->attempt_number }} · {{ \Illuminate\Support\Carbon::parse($hasil->submitted_at)->translatedFormat('d F Y, H:i') }}</p>
         </section>
         <section class="card"><h2>Pembahasan jawaban</h2><div class="review-grid">

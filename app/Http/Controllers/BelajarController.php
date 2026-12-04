@@ -124,6 +124,7 @@ class BelajarController extends Controller
             ]);
         }
         $totalXp = DB::transaction(function () use ($student, $validated, $section, $points, &$awarded) {
+            Siswa::whereKey($student->siswa_id)->lockForUpdate()->firstOrFail();
             $inserted = DB::table('xp_aktivitas')->insertOrIgnore([
                 'siswa_id' => $student->siswa_id,
                 // New stable section IDs are 6–8; legacy rows 1–5 remain unchanged.
@@ -158,6 +159,30 @@ class BelajarController extends Controller
             'total_xp' => $totalXp,
             'message' => $awarded ? "Keren! Kamu mendapat {$points} XP." : 'XP untuk tahap ini sudah pernah diberikan.',
         ]);
+    }
+
+    public function restartLearning(Request $request): RedirectResponse
+    {
+        $studentId = (int) $request->session()->get('auth_siswa_id');
+        $result = DB::transaction(function () use ($studentId) {
+            Siswa::whereKey($studentId)->lockForUpdate()->firstOrFail();
+            foreach (array_keys(LearningSections::all()) as $section) {
+                if (array_diff(['materi', 'eksplorasi', 'rangkuman', 'kuis'], LearningProgress::completedActivities($studentId, $section))) return 'incomplete';
+            }
+            $latest = DB::table('evaluasi_akhir_attempts')->where('siswa_id', $studentId)->orderByDesc('attempt_number')->first();
+            if (! $latest || ! $latest->passed) return 'incomplete';
+            $learningRows = DB::table('xp_aktivitas')->where('siswa_id', $studentId)->whereIn('subtopik', range(1, 8))->whereIn('aktivitas', ['materi', 'eksplorasi', 'rangkuman', 'kuis']);
+            $earned = (int) (clone $learningRows)->sum('xp_didapat');
+            $xp = DB::table('xp_siswa')->where('siswa_id', $studentId)->lockForUpdate()->first();
+            if (! $xp || (int) $xp->total_xp < $earned) return 'inconsistent';
+            $remaining = (int) $xp->total_xp - $earned;
+            $learningRows->delete();
+            DB::table('xp_siswa')->where('siswa_id', $studentId)->update(['total_xp' => $remaining, 'level' => intdiv($remaining, 100) + 1, 'updated_at' => now()]);
+            return 'ok';
+        });
+        if ($result !== 'ok') return back()->with('assessment_notice', $result === 'incomplete' ? 'Selesaikan semua materi dan evaluasi terlebih dahulu.' : 'XP belum dapat diatur ulang. Hubungi guru untuk memeriksa data.');
+        $request->session()->forget('quiz_completed_section');
+        return redirect()->route('dashboard.siswa')->with('assessment_notice', 'Progres dan XP materi diatur ulang. Nilai dan XP permainan tetap tersimpan.');
     }
 
     public function submitSectionQuiz(Request $request): JsonResponse

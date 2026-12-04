@@ -11,6 +11,7 @@
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/mini-game.js') }}" defer></script>
     <title>Apa yang Terjadi pada Paru-Paruku? | JELITA</title>
+<link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body data-lung-model="{{ asset('models/lung-anatomy-3d-model.glb') }}">
     <header class="game-header">

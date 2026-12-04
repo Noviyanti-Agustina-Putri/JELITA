@@ -25,6 +25,15 @@ class AssessmentSpreadsheetTest extends TestCase
             self::assertStringContainsString('0012345678', $zip->getFromName('xl/worksheets/sheet2.xml'));
             self::assertStringContainsString('Ayu', $zip->getFromName('xl/worksheets/sheet2.xml'));
             self::assertStringContainsString('Nilai Siswa', $zip->getFromName('xl/workbook.xml'));
+            self::assertStringContainsString('Riwayat Evaluasi', $zip->getFromName('xl/workbook.xml'));
+            self::assertStringContainsString('Riwayat Kuis', $zip->getFromName('xl/workbook.xml'));
+            self::assertStringContainsString('width="38"', $zip->getFromName('xl/worksheets/sheet1.xml'));
+            self::assertStringContainsString('A1:B1', $zip->getFromName('xl/worksheets/sheet1.xml'));
+            self::assertStringContainsString('RINGKASAN EVALUASI', $zip->getFromName('xl/worksheets/sheet1.xml'));
+            self::assertStringContainsString('state="frozen"', $zip->getFromName('xl/worksheets/sheet2.xml'));
+            self::assertStringContainsString('autoFilter', $zip->getFromName('xl/worksheets/sheet2.xml'));
+            self::assertNotFalse($zip->getFromName('xl/styles.xml'));
+            self::assertNotFalse(simplexml_load_string($zip->getFromName('xl/styles.xml')));
         } finally {
             $zip->close();
             unlink($path);

@@ -5,6 +5,7 @@
 <meta name="description" content="Pilih permainan belajar tentang udara dan sistem pernapasan di JELITA."><link rel="icon" href="{{ asset('img/jelita-logo-display.png') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/mini-game-hub.css') }}"><title>Mini Game | JELITA</title>
+<link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body>
 <header class="hub-header">

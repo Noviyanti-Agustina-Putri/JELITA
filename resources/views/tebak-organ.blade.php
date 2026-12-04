@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}"><title>Tebak Organ | JeLiTa</title><link rel="stylesheet" href="{{ asset('css/tebak-organ.css') }}?v={{ filemtime(public_path('css/tebak-organ.css')) }}"><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>    <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body><header class="top"><a class="jelita-back-button" href="{{ route('mini-game') }}">Kembali</a><strong>JeLiTa <span>TEBAK ORGAN</span></strong><button id="music-toggle" class="music-toggle" type="button" aria-pressed="true" aria-label="Matikan musik latar">♫ Musik</button><span>{{ $studentName }}</span></header>
 <main id="app" data-state="{{ route('mini-game.tebak-organ.state') }}" data-start="{{ route('mini-game.tebak-organ.start') }}" data-action="{{ route('mini-game.tebak-organ.action') }}" data-saved="{{ $hasSaved ? '1' : '0' }}">

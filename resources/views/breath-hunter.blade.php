@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e9f5e9"><meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="description" content="Jelajahi rumah, jalan, dan sekolah untuk menemukan petunjuk udara bersih.">
 <link rel="stylesheet" href="{{ asset('css/breath-hunter.css') }}"><link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}"><title>Breath Hunter | JELITA</title>
+<link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body data-tile-root="{{ asset('assets/games/breath-hunter/kenney-rpg-urban/Tiles') }}/" data-asset-root="{{ asset('assets/games/breath-hunter-3d') }}" data-progress-url="{{ route('mini-game.breath-hunter.progress') }}" data-total-xp="{{ $totalXp }}">
 <header class="topbar"><a class="brand" href="{{ route('mini-game') }}"><span class="brand-mark">BH</span><span>BREATH HUNTER<small>MISTERI UDARA BERSIH</small></span></a><a class="back-link back-button jelita-back-button" href="{{ route('mini-game') }}">Kembali</a></header>

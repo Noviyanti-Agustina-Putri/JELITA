@@ -11,6 +11,7 @@
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script type="module" src="{{ asset('js/respiratory-quest/main.js') }}"></script>
     <title>Respiratory Quest | JELITA</title>
+<link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body data-asset-root="{{ rtrim(request()->getBaseUrl(), '/') }}/" data-nose-model-url="{{ asset('models/hidung.glb') }}">
 <header class="rq-topbar"><a class="rq-brand" href="{{ route('mini-game') }}"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA"><span>RESPIRATORY QUEST</span></a><div class="rq-top-actions"><span class="rq-xp">✦ <b id="xpValue">0</b> XP</span><button id="openBook" class="rq-small-btn" type="button">📖 Buku Organ</button><a class="rq-small-btn jelita-back-button" href="{{ route('mini-game') }}">Kembali</a></div></header>
