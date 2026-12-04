@@ -1,0 +1,265 @@
+erDiagram
+    kelas ||--o{ siswa : kelas_id
+    siswa ||--o| xp_siswa : siswa_id
+    siswa ||--o{ xp_aktivitas : siswa_id
+    topik ||--o{ materi : topik_id
+    siswa ||--o{ progres_siswa : siswa_id
+    materi ||--o{ progres_siswa : materi_id
+    materi ||--o{ latihan : materi_id
+    latihan ||--o{ jawaban_latihan : latihan_id
+    siswa ||--o{ jawaban_latihan : siswa_id
+    topik ||--o{ kuis : topik_id
+    kuis ||--o{ pertanyaan_kuis : kuis_id
+    pertanyaan_kuis ||--o{ opsi_kuis : pertanyaan_id
+    siswa ||--o{ percobaan_kuis : siswa_id
+    kuis ||--o{ percobaan_kuis : kuis_id
+    percobaan_kuis ||--o{ jawaban_kuis : percobaan_id
+    pertanyaan_kuis ||--o{ jawaban_kuis : pertanyaan_id
+    opsi_kuis ||--o{ jawaban_kuis : opsi_id
+    siswa ||--o{ evaluasi_akhir_attempts : siswa_id
+    siswa ||--o| breath_hunter_progress : siswa_id
+    siswa ||--o{ breath_ladder_games : siswa_id
+    siswa ||--o| tebak_organ_games : siswa_id
+    siswa ||--o{ student_game_progress : siswa_id
+    breath_hunter_progress {
+        bigint_20__unsigned id PK
+        bigint_20__unsigned siswa_id FK
+        longtext evidence
+        longtext completed_levels
+        tinyint_3__unsigned current_level
+        int_10__unsigned score
+        int_10__unsigned xp_earned
+        timestamp completed_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    breath_ladder_games {
+        bigint_20__unsigned game_id PK
+        bigint_20__unsigned siswa_id FK
+        enum__solo___multiplayer__ mode
+        enum__active___completed__ status
+        longtext state
+        longtext report
+        timestamp completed_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    cache {
+        varchar_255_ key PK
+        mediumtext value
+        int_11_ expiration
+    }
+    cache_locks {
+        varchar_255_ key PK
+        varchar_255_ owner
+        int_11_ expiration
+    }
+    evaluasi_akhir_attempts {
+        bigint_20__unsigned id PK
+        bigint_20__unsigned siswa_id FK
+        varchar_100_ chapter
+        smallint_5__unsigned attempt_number
+        longtext answers
+        longtext question_points
+        tinyint_3__unsigned total_points
+        tinyint_3__unsigned final_score
+        tinyint_1_ passed
+        timestamp submitted_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    failed_jobs {
+        bigint_20__unsigned id PK
+        varchar_255_ uuid
+        text connection
+        text queue
+        longtext payload
+        longtext exception
+        timestamp failed_at
+    }
+    jawaban_kuis {
+        bigint_20__unsigned jawaban_id PK
+        bigint_20__unsigned percobaan_id FK
+        bigint_20__unsigned pertanyaan_id FK
+        bigint_20__unsigned opsi_id FK
+        tinyint_1_ is_correct
+        timestamp created_at
+        timestamp updated_at
+    }
+    jawaban_latihan {
+        bigint_20__unsigned jawaban_latihan_id PK
+        bigint_20__unsigned latihan_id FK
+        bigint_20__unsigned siswa_id FK
+        varchar_50_ kode_jawaban
+        text hasil_output
+        enum__benar___salah__ status
+        int_11_ nilai
+        timestamp dikerjakan_pada
+    }
+    jobs {
+        bigint_20__unsigned id PK
+        varchar_255_ queue
+        longtext payload
+        tinyint_3__unsigned attempts
+        int_10__unsigned reserved_at
+        int_10__unsigned available_at
+        int_10__unsigned created_at
+    }
+    job_batches {
+        varchar_255_ id PK
+        varchar_255_ name
+        int_11_ total_jobs
+        int_11_ pending_jobs
+        int_11_ failed_jobs
+        longtext failed_job_ids
+        mediumtext options
+        int_11_ cancelled_at
+        int_11_ created_at
+        int_11_ finished_at
+    }
+    kelas {
+        bigint_20__unsigned kelas_id PK
+        varchar_50_ nama_kelas
+        varchar_20_ kode_masuk
+        timestamp created_at
+        timestamp updated_at
+    }
+    kuis {
+        bigint_20__unsigned kuis_id PK
+        bigint_20__unsigned topik_id FK
+        varchar_150_ judul
+        int_11_ nilai_passing
+        timestamp created_at
+        timestamp updated_at
+    }
+    latihan {
+        bigint_20__unsigned latihan_id PK
+        bigint_20__unsigned materi_id FK
+        varchar_150_ judul
+        text instruksi
+        varchar_50_ kode_mulai
+        text output_diharapkan
+        timestamp created_at
+        timestamp updated_at
+    }
+    materi {
+        bigint_20__unsigned materi_id PK
+        bigint_20__unsigned topik_id FK
+        varchar_150_ judul
+        longtext konten
+        int_11_ urutan_materi
+        enum__materi___animasi___game__ jenis_materi
+        timestamp created_at
+        timestamp updated_at
+    }
+    migrations {
+        int_10__unsigned id PK
+        varchar_255_ migration
+        int_11_ batch
+    }
+    opsi_kuis {
+        bigint_20__unsigned opsi_id PK
+        bigint_20__unsigned pertanyaan_id FK
+        text teks_opsi
+        tinyint_1_ is_correct
+        timestamp created_at
+        timestamp updated_at
+    }
+    password_reset_tokens {
+        varchar_255_ email PK
+        varchar_255_ token
+        timestamp created_at
+    }
+    percobaan_kuis {
+        bigint_20__unsigned percobaan_id PK
+        bigint_20__unsigned kuis_id FK
+        bigint_20__unsigned siswa_id FK
+        int_11_ nilai
+        timestamp dimulai_pada
+        timestamp selesai_pada
+    }
+    pertanyaan_kuis {
+        bigint_20__unsigned pertanyaan_id PK
+        bigint_20__unsigned kuis_id FK
+        text teks_pertanyaan
+        enum__pilihan_ganda___benar_salah___isian___drag_drop__ tipe_pertanyaan
+        timestamp created_at
+        timestamp updated_at
+    }
+    progres_siswa {
+        bigint_20__unsigned progres_id PK
+        bigint_20__unsigned siswa_id FK
+        bigint_20__unsigned materi_id FK
+        enum__belum___sedang___selesai__ status
+        timestamp diselesaikan_pada
+    }
+    sessions {
+        varchar_255_ id PK
+        bigint_20__unsigned user_id
+        varchar_45_ ip_address
+        text user_agent
+        longtext payload
+        int_11_ last_activity
+    }
+    siswa {
+        bigint_20__unsigned siswa_id PK
+        varchar_20_ nisn
+        varchar_100_ nama
+        bigint_20__unsigned kelas_id FK
+        varchar_20_ kode_masuk
+        timestamp created_at
+        timestamp updated_at
+        varchar_255_ password
+    }
+    student_game_progress {
+        bigint_20__unsigned id PK
+        bigint_20__unsigned siswa_id FK
+        varchar_30_ game
+        longtext state
+        timestamp created_at
+        timestamp updated_at
+    }
+    tebak_organ_games {
+        bigint_20__unsigned id PK
+        bigint_20__unsigned siswa_id FK
+        longtext state
+        timestamp created_at
+        timestamp updated_at
+    }
+    topik {
+        bigint_20__unsigned topik_id PK
+        varchar_150_ judul
+        text deskripsi
+        int_11_ urutan_topik
+        timestamp created_at
+        timestamp updated_at
+    }
+    users {
+        bigint_20__unsigned id PK
+        varchar_255_ name
+        varchar_255_ email
+        timestamp email_verified_at
+        varchar_255_ password
+        varchar_100_ remember_token
+        timestamp created_at
+        timestamp updated_at
+        varchar_255_ role
+    }
+    xp_aktivitas {
+        bigint_20__unsigned xp_aktivitas_id PK
+        bigint_20__unsigned siswa_id FK
+        tinyint_3__unsigned subtopik
+        varchar_1_ bagian
+        varchar_20_ aktivitas
+        int_10__unsigned xp_didapat
+        timestamp created_at
+        timestamp updated_at
+    }
+    xp_siswa {
+        bigint_20__unsigned xp_id PK
+        bigint_20__unsigned siswa_id FK
+        int_11_ total_xp
+        int_11_ level
+        timestamp created_at
+        timestamp updated_at
+    }

@@ -1,0 +1,4 @@
+# Akun dan autentikasi
+
+Siswa daftar nama, NISN 10 digit, kelas dan kode aktivasi; NISN unik. Guru juga dapat membuat siswa; siswa memakai NISN dan kode kelas untuk masuk. Data lama tanpa penanda aktivasi dapat diaktifkan ketika login cocok. Controller memakai session auth_role dan auth_siswa_id; active_siswa_id dipakai beberapa bagian lama. Guru memakai Auth::attempt email, password dan role guru. Logout menghapus session dan memperbarui CSRF. Middleware EnsureAuthenticatedOrStudent dan EnsureRole memisahkan akses. Guru dibuat via jelita:create-guru, password guru di-hash. Kolom password siswa adalah penanda acak yang di-hash, bukan PIN login siswa. Login/register dibatasi throttle 5/menit. Risiko: kode kelas bersama plus NISN memungkinkan penyamaran; seluruh guru dapat melihat seluruh kelas.
+**Bukti:** app/Http/Controllers/AuthController.php; app/Http/Controllers/SiswaController.php; app/Models/Siswa.php; app/Http/Middleware; app/Console/Commands/CreateGuru.php.

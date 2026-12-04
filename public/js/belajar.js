@@ -45,7 +45,7 @@
     let breathingTimer = null;
 
     async function awardXp(activity) {
-        if (earnedStages.has(activity)) return;
+        if (earnedStages.has(activity)) return true;
         earnedStages.add(activity);
         try {
             const response = await fetch(body.dataset.xpUrl, {
@@ -61,9 +61,11 @@
             const result = await response.json();
             document.getElementById('totalXp').textContent = `${Number(result.total_xp).toLocaleString('id-ID')} XP`;
             if (result.awarded) showXpToast(result.message);
+            return true;
         } catch (error) {
             earnedStages.delete(activity);
             showXpToast('XP belum tersimpan. Coba lagi setelah koneksi kembali.');
+            return false;
         }
     }
 
@@ -83,11 +85,14 @@
             if (!response.ok) throw new Error('Pengiriman jawaban kuis gagal.');
             const result = await response.json();
             state.evalScore = Number(result.correct_count);
-            state.quizPassed = result.passed === true;
-            state.quizSubmitting = false;
             state.quizSaved = result.saved === true;
+            state.quizPassed = result.passed === true && state.quizSaved;
+            if (state.quizPassed && !await awardXp('kuis')) {
+                state.quizPassed = false;
+                state.quizSaved = false;
+            }
+            state.quizSubmitting = false;
             render();
-            if (state.quizPassed) awardXp('kuis');
             if (!result.saved) showXpToast(result.message);
         } catch (error) {
             state.quizSubmitted = false;
@@ -195,7 +200,7 @@
                 </aside>
             </div>
             <p class="source-note">Keterangan anatomi diringkas untuk pembelajaran; mohon cocokkan redaksinya dengan buku IPAS Kelas VI Bab 2 sebelum digunakan sebagai materi final.</p>
-            <article class="material-reading anatomy-reading"><h3>Bagaimana udara bergerak?</h3><p>Udara masuk melalui hidung atau mulut, lalu melewati faring, laring, dan trakea. Trakea bercabang menjadi bronkus, kemudian menjadi bronkiolus yang lebih kecil di dalam paru-paru. Udara mencapai alveoli melalui banyak cabang saluran tersebut.</p><div class="breath-compare-grid"><section class="breath-info-card inhale-info"><span class="section-eyebrow">SAAT MENARIK NAPAS</span><h3>Inspirasi</h3><p>Diafragma berkontraksi, turun, dan menjadi lebih mendatar. Rongga dada membesar sehingga paru-paru mengembang dan udara bergerak masuk.</p></section><section class="breath-info-card exhale-info"><span class="section-eyebrow">SAAT MENGEMBUSKAN NAPAS</span><h3>Ekspirasi</h3><p>Diafragma relaksasi dan naik kembali. Rongga dada mengecil sehingga paru-paru mengempis dan udara bergerak keluar.</p></section></div><section class="gas-exchange-card"><span class="gas-exchange-icon" aria-hidden="true">Oâ‚‚ â†” COâ‚‚</span><div><h3>Pertukaran gas di alveoli</h3><p>Oksigen dari udara berpindah ke darah, sementara karbon dioksida berpindah dari darah ke alveoli untuk dikeluarkan.</p></div></section></article>
+            <article class="material-reading anatomy-reading"><h3>Bagaimana udara bergerak?</h3><p>Udara masuk melalui hidung atau mulut, lalu melewati faring, laring, dan trakea. Trakea bercabang menjadi bronkus, kemudian menjadi bronkiolus yang lebih kecil di dalam paru-paru. Udara mencapai alveoli melalui banyak cabang saluran tersebut.</p><div class="breath-compare-grid"><section class="breath-info-card inhale-info"><span class="section-eyebrow">SAAT MENARIK NAPAS</span><h3>Inspirasi</h3><p>Diafragma berkontraksi, turun, dan menjadi lebih mendatar. Rongga dada membesar sehingga paru-paru mengembang dan udara bergerak masuk.</p></section><section class="breath-info-card exhale-info"><span class="section-eyebrow">SAAT MENGEMBUSKAN NAPAS</span><h3>Ekspirasi</h3><p>Diafragma relaksasi dan naik kembali. Rongga dada mengecil sehingga paru-paru mengempis dan udara bergerak keluar.</p></section></div><section class="gas-exchange-card"><span class="gas-exchange-icon" aria-hidden="true">O&#8322; &harr; CO&#8322;</span><div><h3>Pertukaran gas di alveoli</h3><p>Oksigen dari udara berpindah ke darah, sementara karbon dioksida berpindah dari darah ke alveoli untuk dikeluarkan.</p></div></section></article>
 
         </div>`;
         const model = document.getElementById('anatomyModel');
@@ -539,7 +544,25 @@
             { question: 'Kebiasaan apa yang membantu menjaga lingkungan rumah bagi pernapasan?', options: ['Menjaga kebersihan dan sanitasi rumah', 'Membiarkan rumah lembap dan berdebu', 'Membakar sampah di dalam rumah'], correct: 'Menjaga kebersihan dan sanitasi rumah' },
         ],
     };
-    const questions = sectionQuestions[sectionKey];
+    function prepareQuestions() {
+        const targetPositions = sectionQuestions[sectionKey].map((question, index) => index % question.options.length);
+        for (let i = targetPositions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [targetPositions[i], targetPositions[j]] = [targetPositions[j], targetPositions[i]];
+        }
+        return sectionQuestions[sectionKey].map((question, index) => {
+            const options = [...question.options];
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+            const correctIndex = options.indexOf(question.correct);
+            const target = targetPositions[index];
+            [options[correctIndex], options[target]] = [options[target], options[correctIndex]];
+            return { ...question, options };
+        });
+    }
+    let questions = prepareQuestions();
 
     function renderQuiz() {
         eyebrow.textContent = 'KUIS';
@@ -549,17 +572,24 @@
             const wrongAnswers = questions.length - state.evalScore;
             const score = Math.round((state.evalScore / questions.length) * 100);
             const passed = state.quizPassed;
+            const continueLabel = sectionKey === 'c' ? 'Lanjut Kerjakan Evaluasi' : 'Lanjut Belajar';
+            const continueMessage = sectionKey === 'c' ? 'Semua materi selesai. Yuk, kerjakan Evaluasi Akhir.' : 'Kamu bisa melanjutkan ke materi berikutnya.';
             content.innerHTML = state.quizSubmitting
                 ? '<div class="result-panel"><h3>Memeriksa jawaban…</h3></div>'
                 : `<div class="result-panel"><span class="result-mark" aria-hidden="true">${passed ? '✓' : '!'}</span><h3>${passed ? 'Kuis tuntas' : (!state.quizSaved ? 'Nilai belum tersimpan' : 'Ayo coba lagi')}</h3><p>Nilai <strong>${score}</strong></p><p>Jawaban benar: <strong>${state.evalScore}</strong> · Jawaban salah: <strong>${wrongAnswers}</strong></p></div>`;
             navigationHint.textContent = state.quizSubmitting ? 'Nilai sedang diperiksa.' : (passed ? 'Nilai memenuhi batas kelulusan.' : (!state.quizSaved ? 'Nilai belum tersimpan. Kamu tetap bisa mencoba kuis lagi.' : 'Pelajari kembali materi, lalu coba lagi, ya.'));
             nextButton.disabled = state.quizSubmitting;
-            nextButton.innerHTML = state.quizSubmitting ? 'Memeriksa…' : (passed ? 'Lanjut Belajar' : 'Coba Lagi');
+            nextButton.innerHTML = state.quizSubmitting ? 'Memeriksa…' : (passed ? continueLabel : 'Coba Lagi');
             if (state.quizSubmitting) return;
-            document.body.insertAdjacentHTML('beforeend', `<div class="quiz-completion-overlay"><section class="quiz-completion-dialog" role="dialog" aria-modal="true" aria-labelledby="quizCompletionTitle"><div class="completion-check" aria-hidden="true"><span>${passed ? '✓' : '!'}</span></div><h2 id="quizCompletionTitle">${passed ? 'Kuis Tuntas' : (!state.quizSaved ? 'Nilai Belum Tersimpan' : 'Ulangi Kuis')}</h2><div class="completion-score"><p>Nilai <strong>${score}</strong></p><p>Jawaban benar: <strong>${state.evalScore}</strong> · Salah: <strong>${wrongAnswers}</strong></p><div class="completion-message ${passed ? 'is-success' : 'is-encouragement'}">${passed ? 'Kamu bisa melanjutkan ke materi berikutnya.' : (!state.quizSaved ? 'Nilai belum tersimpan. Kamu tetap bisa mencoba kuis lagi.' : 'Pelajari kembali materi, lalu coba lagi, ya.')}</div></div><button class="completion-continue" id="completionContinue" type="button">${passed ? 'Lanjut Belajar' : 'Coba Lagi'}</button></section></div>`);
+            document.body.insertAdjacentHTML('beforeend', `<div class="quiz-completion-overlay"><section class="quiz-completion-dialog" role="dialog" aria-modal="true" aria-labelledby="quizCompletionTitle"><div class="completion-check" aria-hidden="true"><span>${passed ? '✓' : '!'}</span></div><h2 id="quizCompletionTitle">${passed ? 'Kuis Tuntas' : (!state.quizSaved ? 'Nilai Belum Tersimpan' : 'Ulangi Kuis')}</h2><div class="completion-score"><p>Nilai <strong>${score}</strong></p><p>Jawaban benar: <strong>${state.evalScore}</strong> · Salah: <strong>${wrongAnswers}</strong></p><div class="completion-message ${passed ? 'is-success' : 'is-encouragement'}">${passed ? continueMessage : (!state.quizSaved ? 'Nilai belum tersimpan. Kamu tetap bisa mencoba kuis lagi.' : 'Pelajari kembali materi, lalu coba lagi, ya.')}</div></div><button class="completion-continue" id="completionContinue" type="button">${passed ? continueLabel : 'Coba Lagi'}</button></section></div>`);
             document.getElementById('completionContinue').addEventListener('click', () => {
                 document.querySelector('.quiz-completion-overlay')?.remove();
+                if (passed) {
+                    window.location.assign(body.dataset.nextSectionUrl);
+                    return;
+                }
                 state.stage = passed ? 'materi' : 'kuis';
+                if (!passed) questions = prepareQuestions();
                 state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; state.quizPassed = false; state.quizSubmitting = false; state.quizSaved = false;
                 render();
             });
@@ -621,20 +651,25 @@
         history.replaceState({}, '', `${basePath}/${sectionKey}/${state.stage}`);
     }
 
-    function goNext() {
+    let advancing = false;
+    async function goNext() {
+        if (advancing) return;
+        advancing = true;
+        nextButton.disabled = true;
+        try {
         if (state.stage === 'materi') {
-            awardXp('materi');
+            if (!await awardXp('materi')) return;
             state.stage = 'eksplorasi';
         } else if (state.stage === 'eksplorasi') {
             if (sectionKey === 'a' && state.exploredOrganIndexes.size < explorationParts.length) return;
-            awardXp('eksplorasi');
+            if (!await awardXp('eksplorasi')) return;
             state.stage = 'rangkuman';
         } else if (state.stage === 'rangkuman') {
-            awardXp('rangkuman');
+            if (!await awardXp('rangkuman')) return;
             state.stage = 'kuis'; state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false;
         }
         else if (state.stage === 'kuis') {
-            if (state.finished && state.quizPassed) state.stage = 'materi';
+            if (state.finished && state.quizPassed) { window.location.assign(body.dataset.nextSectionUrl); return; }
             else if (state.finished && !state.quizSaved) { state.quizSubmitting = true; state.quizSubmitted = false; submitQuizAttempt(); }
             else if (state.finished) { state.evalIndex = 0; state.evalScore = 0; state.evalChoice = null; state.evalChecked = false; state.finished = false; state.evalAnswers = []; state.quizSubmitted = false; state.quizPassed = false; state.quizSubmitting = false; state.quizSaved = false; }
             else if (state.evalIndex < questions.length - 1) { state.evalIndex += 1; state.evalChoice = null; state.evalChecked = false; }
@@ -642,6 +677,10 @@
         }
         unlockedThrough = Math.max(unlockedThrough, stages.indexOf(state.stage));
         render();
+        } finally {
+            advancing = false;
+            if (!state.quizSubmitting) nextButton.disabled = state.stage === 'kuis' && !state.finished && !state.evalChecked;
+        }
     }
 
     function goPrevious() {

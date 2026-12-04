@@ -16,8 +16,9 @@
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <script src="{{ asset('js/belajar.js') }}?v={{ filemtime(public_path('js/belajar.js')) }}" defer></script>
 <link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
+<style>.activity-link:disabled::after,.activity-step:disabled::after{content:"";display:inline-block;width:16px;height:16px;margin-left:6px;vertical-align:middle;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}.subtopic-button[aria-disabled="true"]{opacity:.65;cursor:not-allowed}</style>
 </head>
-<body data-base-url="{{ route('belajar') }}" data-xp-url="{{ route('belajar.xp') }}" data-quiz-url="{{ route('belajar.kuis') }}" data-model-url="{{ asset('models/lungs_3d_model.glb') }}" data-materi-model-url="{{ asset('models/lung-anatomy-3d-model.glb') }}" data-exploration-model-url="{{ asset('models/bronkiolus.glb') }}" data-alveolus-model-url="{{ asset('models/alveolus.glb') }}" data-diaphragm-model-url="{{ asset('models/diafragma.glb') }}" data-hidung-model-url="{{ asset('models/hidung.glb') }}" data-faring-model-url="{{ asset('models/faring.glb') }}" data-laring-model-url="{{ asset('models/laring.glb') }}" data-trakea-model-url="{{ asset('models/trakea.glb') }}" data-paru-kanan-model-url="{{ asset('models/paru_paru_kanan.glb') }}" data-paru-kiri-model-url="{{ asset('models/paru_paru_kiri.glb') }}" data-initial-activity="{{ $aktivitas }}" data-initial-section="{{ $bagian }}" data-unlocked-through="{{ $unlockedThrough }}" data-section-title="{{ $sections[$bagian]['title'] }}">
+<body data-next-section-url="{{ $bagian === 'a' ? route('belajar', ['bagian' => 'b', 'aktivitas' => 'materi']) : ($bagian === 'b' ? route('belajar', ['bagian' => 'c', 'aktivitas' => 'materi']) : route('evaluasi-akhir')) }}" data-base-url="{{ route('belajar') }}" data-xp-url="{{ route('belajar.xp') }}" data-quiz-url="{{ route('belajar.kuis') }}" data-model-url="{{ asset('models/lungs_3d_model.glb') }}" data-materi-model-url="{{ asset('models/lung-anatomy-3d-model.glb') }}" data-exploration-model-url="{{ asset('models/bronkiolus.glb') }}" data-alveolus-model-url="{{ asset('models/alveolus.glb') }}" data-diaphragm-model-url="{{ asset('models/diafragma.glb') }}" data-hidung-model-url="{{ asset('models/hidung.glb') }}" data-faring-model-url="{{ asset('models/faring.glb') }}" data-laring-model-url="{{ asset('models/laring.glb') }}" data-trakea-model-url="{{ asset('models/trakea.glb') }}" data-paru-kanan-model-url="{{ asset('models/paru_paru_kanan.glb') }}" data-paru-kiri-model-url="{{ asset('models/paru_paru_kiri.glb') }}" data-initial-activity="{{ $aktivitas }}" data-initial-section="{{ $bagian }}" data-unlocked-through="{{ $unlockedThrough }}" data-section-title="{{ $sections[$bagian]['title'] }}">
     <div class="learning-app">
         <div class="drawer-scrim" id="drawerScrim"></div>
         <aside class="sidebar" id="learningSidebar" aria-label="Navigasi pembelajaran">
@@ -27,10 +28,10 @@
                 <div class="subtopic-list">
                     @foreach ($sections as $key => $section)
                     <div class="subtopic-group {{ $bagian === $key ? 'active' : '' }}" data-section="{{ $key }}">
-                        <a class="subtopic-button" href="{{ route('belajar', ['bagian' => $key, 'aktivitas' => 'materi']) }}" @if ($bagian === $key) aria-current="page" @endif>
+                        <a class="subtopic-button" @if ($sectionUnlocked[$key]) href="{{ route('belajar', ['bagian' => $key, 'aktivitas' => 'materi']) }}" @else aria-disabled="true" title="Selesaikan bagian sebelumnya" @endif @if ($bagian === $key) aria-current="page" @endif>
                             <span class="subtopic-number">{{ strtoupper($key) }}</span>
                             <span class="subtopic-name"><small>BAGIAN {{ strtoupper($key) }}</small><strong>{{ $section['title'] }}</strong></span>
-                            @if ($bagian === $key)<span class="current-marker" aria-label="Sedang dipelajari">Aktif</span>@endif
+                            @if (!$sectionUnlocked[$key])<span aria-label="Terkunci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex:none"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>@elseif ($bagian === $key)<span class="current-marker" aria-label="Sedang dipelajari">Aktif</span>@endif
 </a>
                         @if ($bagian === $key)
                         <div class="activity-list" aria-label="Aktivitas Bagian {{ strtoupper($key) }}">
@@ -42,7 +43,7 @@
                     </div>
                     @endforeach
                 </div>
-                <a class="final-assessment-link" href="{{ route('evaluasi-akhir') }}"><span class="activity-icon" aria-hidden="true">E</span><span><strong>Evaluasi Akhir</strong><small>Uji pemahaman seluruh bab</small></span></a>
+                @if ($evaluationUnlocked)<a class="final-assessment-link" href="{{ route('evaluasi-akhir') }}"><span class="activity-icon" aria-hidden="true">E</span><span><strong>Evaluasi Akhir</strong><small>Uji pemahaman seluruh bab</small></span></a>@else<span class="final-assessment-link" aria-disabled="true" title="Selesaikan semua materi dan kuis terlebih dahulu"><span class="activity-icon" aria-hidden="true">E</span><span><strong>Evaluasi Akhir</strong><small>Selesaikan semua materi dan kuis</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex:none"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>@endif
             </nav>
             <div class="sidebar-bottom">
                 <div class="xp-card"><span class="xp-icon" aria-hidden="true">XP</span><span><small>Total XP</small><strong id="totalXp">{{ number_format($totalXp, 0, ',', '.') }} XP</strong></span></div>

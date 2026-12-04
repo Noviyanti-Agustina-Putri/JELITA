@@ -1,0 +1,23 @@
+flowchart TD
+ A([Buka JELITA]) --> B{Peran}
+ B -->|Siswa| C[/NISN dan kode kelas/]
+ C --> D{Valid?}
+ D -->|Tidak| C
+ D -->|Ya| E[Beranda dan materi]
+ E --> F[Materi, eksplorasi, rangkuman]
+ F --> G[/Kirim kuis/]
+ G --> H{Valid dan tersimpan?}
+ H -->|Tidak| I[Perbaiki atau coba lagi]
+ H -->|Ya| J{Tuntas?}
+ J -->|Tidak| I
+ I --> G
+ J -->|Ya| K[Catat XP tahap jika belum diberikan]
+ K --> L[Evaluasi dan permainan]
+ B -->|Guru| M[/Email dan kata sandi/]
+ M --> N{Valid?}
+ N -->|Tidak| M
+ N -->|Ya| O[Dashboard guru]
+ O --> P[Lihat kelas, siswa dan nilai]
+ P --> Q[Ekspor Excel]
+ L --> R([Keluar])
+ Q --> R

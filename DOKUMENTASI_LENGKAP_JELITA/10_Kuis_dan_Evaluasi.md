@@ -1,0 +1,4 @@
+# Kuis dan evaluasi
+
+Kuis bagian berisi lima pilihan; A memakai SubtopicTwoQuiz melalui submitQuiz, B/C SectionQuiz. Skor = pembulatan (jumlah benar ÷ 5 × 100); jawaban dan percobaan disimpan jika bank database cocok dengan kode. Ambang internal 75; nilai KKM tidak ditampilkan kepada siswa. Evaluasi akhir 15 pilihan, skor = pembulatan (benar ÷ 15 × 100), internal 75; setiap pengiriman menyimpan answers, question_points, attempt_number dan nilai. Guru melihat semua percobaan evaluasi; hasil kuis terbaru dibatasi 10 di tampilan, ekspor memuat riwayat kuis kelas terpilih. XP hanya tahap kuis yang tuntas, sekali per putaran. Jawaban belum terkirim/tidak cocok bukan data yang tersimpan.
+**Bukti:** app/Support/SectionQuiz.php; SubtopicTwoQuiz.php; FinalAssessment.php; BelajarController; FinalAssessmentController; SiswaController.

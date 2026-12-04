@@ -1,0 +1,4 @@
+# Dashboard guru
+
+Semua route guru memakai role:guru. SiswaController::dashboardGuru memilih kelas, menghitung progres melalui LearningProgress, kuis dan evaluasi dari DB; ::index menangani kelas, siswa, kuis dan pengaturan. ::store/update/destroy mengelola siswa; kelas menentukan kode login. ::exportAssessment membuat XLSX empat lembar dan ::exportStudents mengekspor direktori yang mengikuti pencarian. Tampilan: dashboard-guru.blade.php dan dashboard-guru-bagian.blade.php. Grafik dekoratif tidak boleh disebut analitik tanpa bukti query. Guru saat ini dapat melihat semua kelas, bukan terbatas kelas miliknya. Data percobaan yang gagal tersimpan tidak muncul. Penghapusan siswa berpotensi menghapus data terkait melalui cascade.
+**Bukti:** routes/web.php; app/Http/Controllers/SiswaController.php; app/Support/AssessmentSpreadsheet.php.

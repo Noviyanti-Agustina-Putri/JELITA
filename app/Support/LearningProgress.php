@@ -6,6 +6,27 @@ use Illuminate\Support\Facades\DB;
 
 final class LearningProgress
 {
+    public static function sectionUnlocked(int $studentId, string $section): bool
+    {
+        foreach (array_keys(LearningSections::all()) as $key) {
+            if ($key === $section) return true;
+            if (!self::sectionComplete($studentId, $key)) return false;
+        }
+        return false;
+    }
+
+    public static function sectionComplete(int $studentId, string $section): bool
+    {
+        return array_diff(['materi', 'eksplorasi', 'rangkuman', 'kuis'], self::completedActivities($studentId, $section)) === [];
+    }
+
+    public static function allComplete(int $studentId): bool
+    {
+        foreach (array_keys(LearningSections::all()) as $section) {
+            if (!self::sectionComplete($studentId, $section)) return false;
+        }
+        return true;
+    }
     public static function completedActivities(int $studentId, string $section): array
     {
         $legacyIds = LearningSections::legacySources($section);

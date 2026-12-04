@@ -6,14 +6,13 @@
     <title>Evaluasi Akhir — Bab 2: Tarik dan Embuskan | JELITA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/evaluasi-akhir.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/evaluasi-akhir.css') }}?v={{ filemtime(public_path('css/evaluasi-akhir.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/jelita-back-button.css') }}?v={{ filemtime(public_path('css/jelita-back-button.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body>
-<header class="top"><a href="{{ route('dashboard.siswa') }}" class="brand"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA"><span>Ruang Belajar JELITA</span></a><a class="student jelita-back-button" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">Kembali</a></header>
+<header class="top"><a href="{{ route('dashboard.siswa') }}" class="brand"><img src="{{ asset('img/jelita-logo-display.png') }}" alt="JELITA"><span>Ruang Belajar JELITA</span></a><a class="student jelita-back-button" href="{{ route('home') }}">Keluar</a></header>
 <main class="wrap">
-    <a class="back back-button jelita-back-button" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">Kembali</a>
     @if ($hasil)
         @php($answers = json_decode($hasil->answers, true) ?? [])
         <section class="result-card">
@@ -31,7 +30,11 @@
                 @php($selectedIndex = is_string($selected) ? array_search($selected, ['a','b','c'], true) : false)
                 <article><h3>{{ $index + 1 }}. {{ $question['topic'] }}</h3><p>{{ $question['text'] }}</p><p>Jawabanmu: <strong>{{ $selectedIndex === false ? 'Belum terisi' : $question['options'][$selectedIndex] }}</strong></p><p class="correct-answer">Jawaban benar: {{ $question['options'][array_search($question['correct'], ['a','b','c'], true)] }}</p><small>{{ $question['explanation'] }}</small></article>
             @endforeach
-        </div><a class="button primary" href="{{ route('evaluasi-akhir', ['ulang' => 1]) }}">Kerjakan lagi</a></section>
+        </div>
+        <nav class="result-actions" aria-label="Pilihan setelah evaluasi">
+            <a class="button result-finish" href="{{ route('materi.index') }}">Selesai</a>
+            <a class="button result-retry" href="{{ route('evaluasi-akhir', ['ulang' => 1]) }}">Kerjakan lagi</a>
+        </nav></section>
     @else
         <section class="intro"><span class="eyebrow">IPAS KELAS VI · EVALUASI SUMATIF</span><h1>Uji pemahamanmu</h1><p>Jawab 15 soal pilihan ganda tentang organ pernapasan, rumah sehat, dan cara menjaga kesehatan pernapasan.</p><div class="intro-facts"><span>15 soal</span><span>Pilihan ganda</span></div></section>
         @if ($errors->any())<div class="error" role="alert">{{ $errors->first('answers') ?? $errors->first() }}</div>@endif
@@ -44,7 +47,7 @@
                 <section class="question {{ $index === 0 ? 'active' : '' }}" data-question="{{ $index + 1 }}" aria-labelledby="question-title-{{ $index + 1 }}">
                     <span class="eyebrow">SOAL {{ $index + 1 }} · {{ $question['topic'] }}</span><h2 id="question-title-{{ $index + 1 }}" tabindex="-1">{{ $question['text'] }}</h2>
                     <fieldset class="choices"><legend>Pilih satu jawaban.</legend>
-                        @foreach ($question['options'] as $optionIndex => $option)<label class="choice"><input type="radio" name="answers[{{ $questionId }}]" value="{{ ['a','b','c'][$optionIndex] }}" data-answer><span><strong>{{ ['A','B','C'][$optionIndex] }}.</strong> {{ $option }}</span></label>@endforeach
+                        @foreach (collect(array_keys($question['options']))->shuffle() as $displayIndex => $optionIndex)<label class="choice"><input type="radio" name="answers[{{ $questionId }}]" value="{{ ['a','b','c'][$optionIndex] }}" data-answer><span><strong>{{ ['A','B','C'][$displayIndex] }}.</strong> {{ $question['options'][$optionIndex] }}</span></label>@endforeach
                     </fieldset>
                 </section>
             @endforeach

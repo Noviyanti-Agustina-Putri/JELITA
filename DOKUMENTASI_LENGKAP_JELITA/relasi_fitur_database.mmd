@@ -1,0 +1,10 @@
+flowchart LR
+ A[Login siswa] --> B[(siswa dan kelas)]
+ C[Materi dan XP] --> D[(xp_aktivitas dan xp_siswa)]
+ E[Kuis] --> F[(percobaan_kuis dan jawaban_kuis)]
+ G[Evaluasi] --> H[(evaluasi_akhir_attempts)]
+ I[Game] --> J[(tabel progres game)]
+ D --> K[Dashboard guru]
+ F --> K
+ H --> K
+ J --> K

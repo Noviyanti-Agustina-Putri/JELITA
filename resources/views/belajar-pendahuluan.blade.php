@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/belajar-pendahuluan.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/belajar-pendahuluan.css') }}?v=wetland-2-{{ filemtime(public_path('css/belajar-pendahuluan.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/jelita-responsive.css') }}?v={{ filemtime(public_path('css/jelita-responsive.css')) }}">
 </head>
 <body>
@@ -25,7 +25,6 @@
                 <p>Mengenal sistem pernapasan dan cara menjaganya</p>
             </div>
             <div class="hero-note"><strong>Udara di sekitar kita</strong><p>Lahan basah Kalimantan menjadi rumah bagi banyak makhluk hidup. Bagaimana keadaan udara di sekitar kita memengaruhi pernapasan?</p><span>Yuk, kita pelajari bersama.</span></div>
-            <div class="hero-art" role="img" aria-label="Ilustrasi sementara untuk pembuka Bab 2"><img src="{{ asset('img/pernapasan.jpg') }}" alt=""></div>
         </section>
 
         <section class="question-panel" aria-labelledby="questionTitle">
@@ -44,7 +43,10 @@
         <section class="think-panel" aria-label="Arahan diskusi">
             <div class="think-icon" aria-hidden="true">✓</div>
             <div><h2>Coba Kamu Pikirkan</h2><p>Amati lingkungan sekitar dengan aman. Pikirkan jawabanmu, lalu diskusikan bersama teman. Jika udara di luar kurang baik, gunakan cerita, gambar, atau data dari guru sebagai bahan pengamatan.</p></div>
-            <span class="wetland-mark" aria-hidden="true">LAHAN BASAH<br>KALIMANTAN</span>
+            <figure class="wetland-photo" style="margin:0 0 0 auto;flex:0 0 150px;width:150px;max-width:100%;overflow:hidden;border-radius:12px;background:#fff;text-align:center">
+                <img src="{{ asset('img/lahan-basah-header.jpeg') }}" alt="Pepohonan dan genangan air di lahan basah" style="display:block;width:100%;height:72px;object-fit:cover">
+                <figcaption>Lahan Basah Kalimantan</figcaption>
+            </figure>
         </section>
         <div class="start-wrap"><a class="start-button" href="{{ route('belajar', ['bagian' => 'a', 'aktivitas' => 'materi']) }}">Mulai Jelajah Materi <span aria-hidden="true">›</span></a></div>
     </main>

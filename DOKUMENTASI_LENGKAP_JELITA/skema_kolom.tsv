@@ -1,0 +1,186 @@
+﻿breath_hunter_progress	id	bigint(20) unsigned	PRI		
+breath_hunter_progress	siswa_id	bigint(20) unsigned	UNI	siswa	siswa_id
+breath_hunter_progress	evidence	longtext			
+breath_hunter_progress	completed_levels	longtext			
+breath_hunter_progress	current_level	tinyint(3) unsigned			
+breath_hunter_progress	score	int(10) unsigned			
+breath_hunter_progress	xp_earned	int(10) unsigned			
+breath_hunter_progress	completed_at	timestamp			
+breath_hunter_progress	created_at	timestamp			
+breath_hunter_progress	updated_at	timestamp			
+breath_ladder_games	game_id	bigint(20) unsigned	PRI		
+breath_ladder_games	siswa_id	bigint(20) unsigned	MUL	siswa	siswa_id
+breath_ladder_games	mode	enum('solo','multiplayer')			
+breath_ladder_games	status	enum('active','completed')			
+breath_ladder_games	state	longtext			
+breath_ladder_games	report	longtext			
+breath_ladder_games	completed_at	timestamp			
+breath_ladder_games	created_at	timestamp			
+breath_ladder_games	updated_at	timestamp			
+cache	key	varchar(255)	PRI		
+cache	value	mediumtext			
+cache	expiration	int(11)	MUL		
+cache_locks	key	varchar(255)	PRI		
+cache_locks	owner	varchar(255)			
+cache_locks	expiration	int(11)	MUL		
+evaluasi_akhir_attempts	id	bigint(20) unsigned	PRI		
+evaluasi_akhir_attempts	siswa_id	bigint(20) unsigned	MUL	siswa	siswa_id
+evaluasi_akhir_attempts	chapter	varchar(100)			
+evaluasi_akhir_attempts	attempt_number	smallint(5) unsigned			
+evaluasi_akhir_attempts	answers	longtext			
+evaluasi_akhir_attempts	question_points	longtext			
+evaluasi_akhir_attempts	total_points	tinyint(3) unsigned			
+evaluasi_akhir_attempts	final_score	tinyint(3) unsigned			
+evaluasi_akhir_attempts	passed	tinyint(1)	MUL		
+evaluasi_akhir_attempts	submitted_at	timestamp			
+evaluasi_akhir_attempts	created_at	timestamp			
+evaluasi_akhir_attempts	updated_at	timestamp			
+failed_jobs	id	bigint(20) unsigned	PRI		
+failed_jobs	uuid	varchar(255)	UNI		
+failed_jobs	connection	text			
+failed_jobs	queue	text			
+failed_jobs	payload	longtext			
+failed_jobs	exception	longtext			
+failed_jobs	failed_at	timestamp			
+jawaban_kuis	jawaban_id	bigint(20) unsigned	PRI		
+jawaban_kuis	percobaan_id	bigint(20) unsigned	MUL	percobaan_kuis	percobaan_id
+jawaban_kuis	pertanyaan_id	bigint(20) unsigned	MUL	pertanyaan_kuis	pertanyaan_id
+jawaban_kuis	opsi_id	bigint(20) unsigned	MUL	opsi_kuis	opsi_id
+jawaban_kuis	is_correct	tinyint(1)			
+jawaban_kuis	created_at	timestamp			
+jawaban_kuis	updated_at	timestamp			
+jawaban_latihan	jawaban_latihan_id	bigint(20) unsigned	PRI		
+jawaban_latihan	latihan_id	bigint(20) unsigned	MUL	latihan	latihan_id
+jawaban_latihan	siswa_id	bigint(20) unsigned	MUL	siswa	siswa_id
+jawaban_latihan	kode_jawaban	varchar(50)			
+jawaban_latihan	hasil_output	text			
+jawaban_latihan	status	enum('benar','salah')			
+jawaban_latihan	nilai	int(11)			
+jawaban_latihan	dikerjakan_pada	timestamp			
+jobs	id	bigint(20) unsigned	PRI		
+jobs	queue	varchar(255)	MUL		
+jobs	payload	longtext			
+jobs	attempts	tinyint(3) unsigned			
+jobs	reserved_at	int(10) unsigned			
+jobs	available_at	int(10) unsigned			
+jobs	created_at	int(10) unsigned			
+job_batches	id	varchar(255)	PRI		
+job_batches	name	varchar(255)			
+job_batches	total_jobs	int(11)			
+job_batches	pending_jobs	int(11)			
+job_batches	failed_jobs	int(11)			
+job_batches	failed_job_ids	longtext			
+job_batches	options	mediumtext			
+job_batches	cancelled_at	int(11)			
+job_batches	created_at	int(11)			
+job_batches	finished_at	int(11)			
+kelas	kelas_id	bigint(20) unsigned	PRI		
+kelas	nama_kelas	varchar(50)			
+kelas	kode_masuk	varchar(20)			
+kelas	created_at	timestamp			
+kelas	updated_at	timestamp			
+kuis	kuis_id	bigint(20) unsigned	PRI		
+kuis	topik_id	bigint(20) unsigned	MUL	topik	topik_id
+kuis	judul	varchar(150)			
+kuis	nilai_passing	int(11)			
+kuis	created_at	timestamp			
+kuis	updated_at	timestamp			
+latihan	latihan_id	bigint(20) unsigned	PRI		
+latihan	materi_id	bigint(20) unsigned	MUL	materi	materi_id
+latihan	judul	varchar(150)			
+latihan	instruksi	text			
+latihan	kode_mulai	varchar(50)			
+latihan	output_diharapkan	text			
+latihan	created_at	timestamp			
+latihan	updated_at	timestamp			
+materi	materi_id	bigint(20) unsigned	PRI		
+materi	topik_id	bigint(20) unsigned	MUL	topik	topik_id
+materi	judul	varchar(150)			
+materi	konten	longtext			
+materi	urutan_materi	int(11)			
+materi	jenis_materi	enum('materi','animasi','game')			
+materi	created_at	timestamp			
+materi	updated_at	timestamp			
+migrations	id	int(10) unsigned	PRI		
+migrations	migration	varchar(255)			
+migrations	batch	int(11)			
+opsi_kuis	opsi_id	bigint(20) unsigned	PRI		
+opsi_kuis	pertanyaan_id	bigint(20) unsigned	MUL	pertanyaan_kuis	pertanyaan_id
+opsi_kuis	teks_opsi	text			
+opsi_kuis	is_correct	tinyint(1)			
+opsi_kuis	created_at	timestamp			
+opsi_kuis	updated_at	timestamp			
+password_reset_tokens	email	varchar(255)	PRI		
+password_reset_tokens	token	varchar(255)			
+password_reset_tokens	created_at	timestamp			
+percobaan_kuis	percobaan_id	bigint(20) unsigned	PRI		
+percobaan_kuis	kuis_id	bigint(20) unsigned	MUL	kuis	kuis_id
+percobaan_kuis	siswa_id	bigint(20) unsigned	MUL	siswa	siswa_id
+percobaan_kuis	nilai	int(11)			
+percobaan_kuis	dimulai_pada	timestamp			
+percobaan_kuis	selesai_pada	timestamp			
+pertanyaan_kuis	pertanyaan_id	bigint(20) unsigned	PRI		
+pertanyaan_kuis	kuis_id	bigint(20) unsigned	MUL	kuis	kuis_id
+pertanyaan_kuis	teks_pertanyaan	text			
+pertanyaan_kuis	tipe_pertanyaan	enum('pilihan_ganda','benar_salah','isian','drag_drop')			
+pertanyaan_kuis	created_at	timestamp			
+pertanyaan_kuis	updated_at	timestamp			
+progres_siswa	progres_id	bigint(20) unsigned	PRI		
+progres_siswa	siswa_id	bigint(20) unsigned	MUL	siswa	siswa_id
+progres_siswa	materi_id	bigint(20) unsigned	MUL	materi	materi_id
+progres_siswa	status	enum('belum','sedang','selesai')			
+progres_siswa	diselesaikan_pada	timestamp			
+sessions	id	varchar(255)	PRI		
+sessions	user_id	bigint(20) unsigned	MUL		
+sessions	ip_address	varchar(45)			
+sessions	user_agent	text			
+sessions	payload	longtext			
+sessions	last_activity	int(11)	MUL		
+siswa	siswa_id	bigint(20) unsigned	PRI		
+siswa	nisn	varchar(20)	UNI		
+siswa	nama	varchar(100)			
+siswa	kelas_id	bigint(20) unsigned	MUL	kelas	kelas_id
+siswa	kode_masuk	varchar(20)			
+siswa	created_at	timestamp			
+siswa	updated_at	timestamp			
+siswa	password	varchar(255)			
+student_game_progress	id	bigint(20) unsigned	PRI		
+student_game_progress	siswa_id	bigint(20) unsigned	MUL	siswa	siswa_id
+student_game_progress	game	varchar(30)			
+student_game_progress	state	longtext			
+student_game_progress	created_at	timestamp			
+student_game_progress	updated_at	timestamp			
+tebak_organ_games	id	bigint(20) unsigned	PRI		
+tebak_organ_games	siswa_id	bigint(20) unsigned	UNI	siswa	siswa_id
+tebak_organ_games	state	longtext			
+tebak_organ_games	created_at	timestamp			
+tebak_organ_games	updated_at	timestamp			
+topik	topik_id	bigint(20) unsigned	PRI		
+topik	judul	varchar(150)			
+topik	deskripsi	text			
+topik	urutan_topik	int(11)			
+topik	created_at	timestamp			
+topik	updated_at	timestamp			
+users	id	bigint(20) unsigned	PRI		
+users	name	varchar(255)			
+users	email	varchar(255)	UNI		
+users	email_verified_at	timestamp			
+users	password	varchar(255)			
+users	remember_token	varchar(100)			
+users	created_at	timestamp			
+users	updated_at	timestamp			
+users	role	varchar(255)	MUL		
+xp_aktivitas	xp_aktivitas_id	bigint(20) unsigned	PRI		
+xp_aktivitas	siswa_id	bigint(20) unsigned	MUL	siswa	siswa_id
+xp_aktivitas	subtopik	tinyint(3) unsigned			
+xp_aktivitas	bagian	varchar(1)			
+xp_aktivitas	aktivitas	varchar(20)			
+xp_aktivitas	xp_didapat	int(10) unsigned			
+xp_aktivitas	created_at	timestamp			
+xp_aktivitas	updated_at	timestamp			
+xp_siswa	xp_id	bigint(20) unsigned	PRI		
+xp_siswa	siswa_id	bigint(20) unsigned	UNI	siswa	siswa_id
+xp_siswa	total_xp	int(11)			
+xp_siswa	level	int(11)			
+xp_siswa	created_at	timestamp			
+xp_siswa	updated_at	timestamp			

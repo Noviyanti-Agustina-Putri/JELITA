@@ -33,7 +33,8 @@ Route::get('/akun/pengaturan', [AccountController::class, 'edit'])->name('accoun
 Route::put('/akun/pengaturan/guru', [AccountController::class, 'updateGuru'])->middleware('role:guru')->name('account.guru.update');
 Route::put('/akun/pengaturan/siswa', [AccountController::class, 'updateSiswa'])->middleware('role:siswa')->name('account.siswa.update');
 
-Route::view('/mini-game', 'mini-game-hub')->middleware('role:siswa')->name('mini-game');
+Route::get('/mini-game', fn () => view('mini-game-hub', ['gamesUnlocked' => \App\Support\LearningProgress::allComplete((int) session('auth_siswa_id'))]))->middleware('role:siswa')->name('mini-game');
+Route::middleware(['role:siswa', \App\Http\Middleware\EnsureLearningComplete::class])->group(function () {
 Route::get('/mini-game/petualangan-kelotok', fn (\Illuminate\Http\Request $request) => app(StudentGameProgressController::class)->show($request, 'kelotok'))->middleware('role:siswa')->name('mini-game.kelotok');
 Route::get('/mini-game/respiratory-run', fn (\Illuminate\Http\Request $request) => app(StudentGameProgressController::class)->show($request, 'respiratory-run'))->middleware('role:siswa')->name('mini-game.respiratory-run');
 Route::post('/mini-game/progres/{game}', [StudentGameProgressController::class, 'save'])->middleware(['role:siswa', 'throttle:120,1'])->name('mini-game.progress.save');
@@ -55,8 +56,10 @@ Route::middleware('role:siswa')->prefix('/mini-game/tebak-organ')->name('mini-ga
     Route::post('/start', [TebakOrganController::class, 'start'])->name('start');
     Route::post('/action', [TebakOrganController::class, 'action'])->name('action');
 });
+});
 Route::get('/materi', function () {
-    return view('materi');
+    $id = (int) session('auth_siswa_id');
+    return view('materi', ['sectionUnlocked' => collect(['a', 'b', 'c'])->mapWithKeys(fn ($key) => [$key => \App\Support\LearningProgress::sectionUnlocked($id, $key)])->all(), 'evaluationUnlocked' => \App\Support\LearningProgress::allComplete($id)]);
 })->middleware('role:siswa')->name('materi.index');
 
 Route::middleware('role:guru')->group(function () {

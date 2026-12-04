@@ -1,0 +1,751 @@
+Lokasi	Format	Ukuran_bytes	Resolusi_PNG	Referensi_statis	Sumber_lisensi
+public/assets/audio/breath-hunter-background.mpeg	.mpeg	1739694	belum diperiksa	resources/views/breath-hunter.blade.php	belum diverifikasi
+public/assets/audio/breath-ladder-background.mpeg	.mpeg	2002068	belum diperiksa	resources/views/breath-ladder.blade.php	belum diverifikasi
+public/assets/audio/kelotok-background.mpeg	.mpeg	945050	belum diperiksa	resources/views/petualangan-kelotok.blade.php	belum diverifikasi
+public/assets/audio/memory-flip-card-background.mpeg	.mpeg	3611630	belum diperiksa	resources/views/memory-flip-card.blade.php	belum diverifikasi
+public/assets/audio/respiratory-run-background.mpeg	.mpeg	8098422	belum diperiksa	resources/views/respiratory-run.blade.php	belum diverifikasi
+public/assets/breath-ladder/adventure-landscape.png	.png	2633717	1086x1448	public/css/breath-ladder.css	belum diverifikasi
+public/assets/breath-ladder/dice-1.svg	.svg	631	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/dice-2.svg	.svg	745	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/dice-3.svg	.svg	859	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/dice-4.svg	.svg	973	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/dice-5.svg	.svg	1087	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/dice-6.svg	.svg	1201	belum diperiksa	resources/views/mini-game-hub.blade.php	belum diverifikasi
+public/assets/breath-ladder/dice-adventure-1.svg	.svg	917	belum diperiksa	resources/views/breath-ladder.blade.php	belum diverifikasi
+public/assets/breath-ladder/dice-adventure-2.svg	.svg	1015	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/dice-adventure-3.svg	.svg	1113	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/dice-adventure-4.svg	.svg	1211	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/dice-adventure-5.svg	.svg	1309	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/dice-adventure-6.svg	.svg	1407	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/explorer-adventure.png	.png	1864263	1024x1536	resources/views/breath-ladder.blade.php; public/js/breath-ladder.js	belum diverifikasi
+public/assets/breath-ladder/ladder.svg	.svg	1179	belum diperiksa	resources/views/breath-ladder.blade.php; resources/views/mini-game-hub.blade.php	belum diverifikasi
+public/assets/breath-ladder/oxy-adventure.png	.png	1923705	1024x1536	resources/views/breath-ladder.blade.php; public/js/breath-ladder.js	belum diverifikasi
+public/assets/breath-ladder/pawn-explorer.svg	.svg	1246	belum diperiksa	resources/views/mini-game-hub.blade.php	belum diverifikasi
+public/assets/breath-ladder/pawn-oxy.svg	.svg	1189	belum diperiksa	resources/views/mini-game-hub.blade.php	belum diverifikasi
+public/assets/breath-ladder/snake-12.svg	.svg	2258	belum diperiksa	resources/views/breath-ladder.blade.php	belum diverifikasi
+public/assets/breath-ladder/snake-19.svg	.svg	2258	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/snake-26.svg	.svg	2258	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/snake-34.svg	.svg	2258	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/breath-ladder/snake-39.svg	.svg	2258	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0162.png	.png	186	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0163.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0164.png	.png	146	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0165.png	.png	148	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0166.png	.png	203	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0167.png	.png	173	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0168.png	.png	188	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0169.png	.png	175	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0251.png	.png	188	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0252.png	.png	197	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0253.png	.png	187	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0254.png	.png	186	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0281.png	.png	185	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0282.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0283.png	.png	185	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0284.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0285.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0308.png	.png	204	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0309.png	.png	189	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0310.png	.png	180	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0311.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0312.png	.png	166	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0408.png	.png	209	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0409.png	.png	209	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0410.png	.png	190	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Additional-objects/tile_0411.png	.png	209	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Characters/detective-facing-23.png	.png	221	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Characters/detective-facing-24.png	.png	238	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Characters/detective-facing-25.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Characters/detective-facing-26.png	.png	219	16x16	resources/views/mini-game-hub.blade.php	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0006.png	.png	196	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0035.png	.png	130	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0036.png	.png	100	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0037.png	.png	130	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0038.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0039.png	.png	166	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0040.png	.png	124	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0041.png	.png	122	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0042.png	.png	137	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0232.png	.png	194	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0233.png	.png	164	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0234.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0235.png	.png	196	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0236.png	.png	168	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0237.png	.png	200	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0238.png	.png	198	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0405.png	.png	150	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0406.png	.png	156	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0420.png	.png	244	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0421.png	.png	234	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0422.png	.png	232	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0423.png	.png	234	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0424.png	.png	245	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0425.png	.png	209	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0426.png	.png	261	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0427.png	.png	254	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0432.png	.png	141	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0433.png	.png	147	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0434.png	.png	144	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0435.png	.png	149	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0436.png	.png	156	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0437.png	.png	166	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0438.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0439.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0440.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0441.png	.png	140	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0442.png	.png	172	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0443.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0444.png	.png	187	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0445.png	.png	181	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0446.png	.png	168	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0453.png	.png	235	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0454.png	.png	226	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0459.png	.png	153	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0460.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0461.png	.png	149	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0462.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0463.png	.png	148	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0464.png	.png	159	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0465.png	.png	164	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0466.png	.png	160	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0467.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0468.png	.png	140	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0469.png	.png	178	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0470.png	.png	136	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0471.png	.png	173	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0472.png	.png	175	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0473.png	.png	173	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0474.png	.png	225	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0475.png	.png	225	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0476.png	.png	232	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0477.png	.png	224	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0478.png	.png	225	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0479.png	.png	219	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0480.png	.png	229	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Environments/tile_0481.png	.png	234	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Preview.png	.png	82664	918x515	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Sample.png	.png	27136	918x515	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tilemap/tilemap.png	.png	18197	458x305	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tilemap/tilemap_packed.png	.png	17300	432x288	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tilemaps/tilemap.png	.png	18197	458x305	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tilemaps/tilemap_packed.png	.png	17300	432x288	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0000.png	.png	232	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0001.png	.png	203	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0002.png	.png	233	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0003.png	.png	235	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0004.png	.png	236	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0005.png	.png	196	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0006.png	.png	196	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0007.png	.png	250	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0008.png	.png	150	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0009.png	.png	134	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0010.png	.png	151	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0011.png	.png	161	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0012.png	.png	164	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0013.png	.png	123	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0014.png	.png	125	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0015.png	.png	162	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0016.png	.png	185	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0017.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0018.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0019.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0020.png	.png	160	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0021.png	.png	151	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0022.png	.png	157	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0023.png	.png	221	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0024.png	.png	238	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0025.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0026.png	.png	219	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0027.png	.png	196	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0028.png	.png	179	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0029.png	.png	197	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0030.png	.png	231	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0031.png	.png	235	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0032.png	.png	200	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0033.png	.png	204	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0034.png	.png	197	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0035.png	.png	130	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0036.png	.png	100	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0037.png	.png	130	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0038.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0039.png	.png	166	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0040.png	.png	124	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0041.png	.png	122	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0042.png	.png	137	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0043.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0044.png	.png	171	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0045.png	.png	153	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0046.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0047.png	.png	158	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0048.png	.png	160	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0049.png	.png	157	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0050.png	.png	233	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0051.png	.png	239	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0052.png	.png	225	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0053.png	.png	235	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0054.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0055.png	.png	194	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0056.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0057.png	.png	233	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0058.png	.png	195	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0059.png	.png	236	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0060.png	.png	254	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0061.png	.png	238	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0062.png	.png	151	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0063.png	.png	138	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0064.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0065.png	.png	161	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0066.png	.png	144	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0067.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0068.png	.png	173	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0069.png	.png	162	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0070.png	.png	156	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0071.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0072.png	.png	124	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0073.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0074.png	.png	134	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0075.png	.png	127	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0076.png	.png	130	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0077.png	.png	233	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0078.png	.png	238	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0079.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0080.png	.png	234	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0081.png	.png	182	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0082.png	.png	176	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0083.png	.png	183	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0084.png	.png	193	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0085.png	.png	194	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0086.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0087.png	.png	166	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0088.png	.png	199	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0089.png	.png	182	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0090.png	.png	176	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0091.png	.png	183	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0092.png	.png	193	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0093.png	.png	194	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0094.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0095.png	.png	166	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0096.png	.png	199	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0097.png	.png	181	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0098.png	.png	164	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0099.png	.png	147	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0100.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0101.png	.png	161	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0102.png	.png	149	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0103.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0104.png	.png	217	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0105.png	.png	234	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0106.png	.png	206	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0107.png	.png	214	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0108.png	.png	155	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0109.png	.png	133	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0110.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0111.png	.png	196	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0112.png	.png	193	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0113.png	.png	172	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0114.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0115.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0116.png	.png	155	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0117.png	.png	133	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0118.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0119.png	.png	196	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0120.png	.png	193	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0121.png	.png	172	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0122.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0123.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0124.png	.png	185	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0125.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0126.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0127.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0128.png	.png	160	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0129.png	.png	151	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0130.png	.png	157	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0131.png	.png	229	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0132.png	.png	237	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0133.png	.png	211	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0134.png	.png	230	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0135.png	.png	177	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0136.png	.png	171	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0137.png	.png	177	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0138.png	.png	191	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0139.png	.png	162	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0140.png	.png	188	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0141.png	.png	205	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0142.png	.png	185	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0143.png	.png	177	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0144.png	.png	171	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0145.png	.png	177	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0146.png	.png	191	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0147.png	.png	162	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0148.png	.png	188	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0149.png	.png	205	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0150.png	.png	185	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0151.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0152.png	.png	171	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0153.png	.png	153	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0154.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0155.png	.png	158	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0156.png	.png	160	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0157.png	.png	157	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0158.png	.png	230	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0159.png	.png	237	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0160.png	.png	211	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0161.png	.png	227	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0162.png	.png	186	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0163.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0164.png	.png	146	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0165.png	.png	148	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0166.png	.png	203	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0167.png	.png	173	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0168.png	.png	188	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0169.png	.png	175	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0170.png	.png	218	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0171.png	.png	189	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0172.png	.png	218	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0173.png	.png	222	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0174.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0175.png	.png	189	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0176.png	.png	191	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0177.png	.png	236	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0178.png	.png	156	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0179.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0180.png	.png	124	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0181.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0182.png	.png	134	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0183.png	.png	127	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0184.png	.png	130	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0185.png	.png	234	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0186.png	.png	241	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0187.png	.png	230	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0188.png	.png	234	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0189.png	.png	129	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0190.png	.png	180	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0191.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0192.png	.png	155	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0193.png	.png	144	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0194.png	.png	132	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0195.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0196.png	.png	157	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0197.png	.png	190	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0198.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0199.png	.png	193	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0200.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0201.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0202.png	.png	189	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0203.png	.png	192	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0204.png	.png	198	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0205.png	.png	181	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0206.png	.png	164	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0207.png	.png	147	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0208.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0209.png	.png	161	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0210.png	.png	149	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0211.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0212.png	.png	246	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0213.png	.png	249	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0214.png	.png	238	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0215.png	.png	246	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0216.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0217.png	.png	150	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0218.png	.png	128	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0219.png	.png	149	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0220.png	.png	151	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0221.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0222.png	.png	198	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0223.png	.png	176	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0224.png	.png	218	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0225.png	.png	187	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0226.png	.png	220	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0227.png	.png	219	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0228.png	.png	180	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0229.png	.png	220	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0230.png	.png	240	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0231.png	.png	235	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0232.png	.png	194	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0233.png	.png	164	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0234.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0235.png	.png	196	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0236.png	.png	168	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0237.png	.png	200	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0238.png	.png	198	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0239.png	.png	248	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0240.png	.png	247	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0241.png	.png	236	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0242.png	.png	245	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0243.png	.png	193	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0244.png	.png	203	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0245.png	.png	195	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0246.png	.png	202	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0247.png	.png	150	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0248.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0249.png	.png	198	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0250.png	.png	183	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0251.png	.png	188	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0252.png	.png	197	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0253.png	.png	187	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0254.png	.png	186	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0255.png	.png	178	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0256.png	.png	181	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0257.png	.png	184	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0258.png	.png	190	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0259.png	.png	208	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0260.png	.png	212	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0261.png	.png	176	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0262.png	.png	182	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0263.png	.png	174	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0264.png	.png	199	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0265.png	.png	198	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0266.png	.png	245	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0267.png	.png	270	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0268.png	.png	258	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0269.png	.png	247	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0270.png	.png	182	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0271.png	.png	180	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0272.png	.png	175	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0273.png	.png	166	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0274.png	.png	183	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0275.png	.png	179	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0276.png	.png	228	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0277.png	.png	238	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0278.png	.png	177	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0279.png	.png	168	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0280.png	.png	159	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0281.png	.png	185	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0282.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0283.png	.png	185	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0284.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0285.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0286.png	.png	220	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0287.png	.png	228	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0288.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0289.png	.png	225	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0290.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0291.png	.png	206	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0292.png	.png	205	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0293.png	.png	253	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0294.png	.png	268	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0295.png	.png	268	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0296.png	.png	255	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0297.png	.png	205	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0298.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0299.png	.png	151	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0300.png	.png	164	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0301.png	.png	196	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0302.png	.png	197	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0303.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0304.png	.png	238	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0305.png	.png	186	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0306.png	.png	178	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0307.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0308.png	.png	204	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0309.png	.png	189	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0310.png	.png	180	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0311.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0312.png	.png	166	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0313.png	.png	194	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0314.png	.png	164	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0315.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0316.png	.png	196	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0317.png	.png	168	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0318.png	.png	200	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0319.png	.png	198	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0320.png	.png	254	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0321.png	.png	267	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0322.png	.png	264	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0323.png	.png	252	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0324.png	.png	171	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0325.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0326.png	.png	189	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0327.png	.png	181	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0328.png	.png	157	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0329.png	.png	146	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0330.png	.png	158	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0331.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0332.png	.png	165	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0333.png	.png	182	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0334.png	.png	176	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0335.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0336.png	.png	180	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0337.png	.png	185	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0338.png	.png	173	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0339.png	.png	171	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0340.png	.png	208	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0341.png	.png	212	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0342.png	.png	176	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0343.png	.png	182	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0344.png	.png	174	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0345.png	.png	199	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0346.png	.png	198	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0347.png	.png	213	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0348.png	.png	226	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0349.png	.png	220	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0350.png	.png	210	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0351.png	.png	122	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0352.png	.png	125	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0353.png	.png	189	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0354.png	.png	181	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0355.png	.png	172	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0356.png	.png	190	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0357.png	.png	177	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0358.png	.png	184	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0359.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0360.png	.png	133	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0361.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0362.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0363.png	.png	187	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0364.png	.png	181	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0365.png	.png	159	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0366.png	.png	172	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0367.png	.png	220	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0368.png	.png	228	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0369.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0370.png	.png	225	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0371.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0372.png	.png	206	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0373.png	.png	205	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0374.png	.png	222	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0375.png	.png	231	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0376.png	.png	223	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0377.png	.png	222	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0378.png	.png	159	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0379.png	.png	162	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0380.png	.png	184	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0381.png	.png	177	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0382.png	.png	189	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0383.png	.png	186	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0384.png	.png	188	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0385.png	.png	158	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0386.png	.png	176	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0387.png	.png	139	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0388.png	.png	177	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0389.png	.png	136	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0390.png	.png	173	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0391.png	.png	175	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0392.png	.png	174	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0393.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0394.png	.png	151	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0395.png	.png	159	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0396.png	.png	151	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0397.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0398.png	.png	162	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0399.png	.png	147	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0400.png	.png	149	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0401.png	.png	219	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0402.png	.png	230	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0403.png	.png	222	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0404.png	.png	219	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0405.png	.png	150	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0406.png	.png	156	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0407.png	.png	162	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0408.png	.png	209	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0409.png	.png	209	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0410.png	.png	190	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0411.png	.png	209	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0412.png	.png	158	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0413.png	.png	158	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0414.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0415.png	.png	153	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0416.png	.png	163	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0417.png	.png	172	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0418.png	.png	185	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0419.png	.png	174	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0420.png	.png	244	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0421.png	.png	234	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0422.png	.png	232	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0423.png	.png	234	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0424.png	.png	245	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0425.png	.png	209	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0426.png	.png	261	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0427.png	.png	254	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0428.png	.png	230	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0429.png	.png	239	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0430.png	.png	216	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0431.png	.png	230	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0432.png	.png	141	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0433.png	.png	147	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0434.png	.png	144	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0435.png	.png	149	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0436.png	.png	156	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0437.png	.png	166	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0438.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0439.png	.png	167	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0440.png	.png	169	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0441.png	.png	140	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0442.png	.png	172	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0443.png	.png	170	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0444.png	.png	187	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0445.png	.png	181	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0446.png	.png	168	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0447.png	.png	147	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0448.png	.png	147	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0449.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0450.png	.png	147	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0451.png	.png	147	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0452.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0453.png	.png	235	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0454.png	.png	226	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0455.png	.png	251	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0456.png	.png	248	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0457.png	.png	227	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0458.png	.png	252	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0459.png	.png	153	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0460.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0461.png	.png	149	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0462.png	.png	154	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0463.png	.png	148	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0464.png	.png	159	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0465.png	.png	164	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0466.png	.png	160	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0467.png	.png	152	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0468.png	.png	140	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0469.png	.png	178	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0470.png	.png	136	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0471.png	.png	173	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0472.png	.png	175	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0473.png	.png	173	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0474.png	.png	225	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0475.png	.png	225	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0476.png	.png	232	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0477.png	.png	224	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0478.png	.png	225	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0479.png	.png	219	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0480.png	.png	229	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0481.png	.png	234	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0482.png	.png	249	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0483.png	.png	247	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0484.png	.png	226	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter/kenney-rpg-urban/Tiles/tile_0485.png	.png	251	16x16	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/Building_Medium_2_001.bin	.bin	2443288	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/Building_Medium_2_001.gltf	.gltf	25244	belum diperiksa	public/js/breath-hunter-3d.js	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_Concrete_Asphalt_BaseColor.png	.png	988093	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_Concrete_Normal.png	.png	4416770	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_Concrete_ORM.png	.png	896797	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_dark_interior.png	.png	325090	512x512	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_lit_interior_1.png	.png	395226	512x512	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_lit_interior_2.png	.png	316427	512x512	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_MarbleFloor_BaseColor.png	.png	1095714	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_MarbleFloor_Normal.png	.png	1382828	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_MarbleFloor_ORM.png	.png	567860	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_RedBrick_BaseColor.png	.png	1732063	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_RedBrick_Normal.png	.png	7273659	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_RedBrick_ORM.png	.png	2346959	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_Trim_BaseColor.png	.png	4421593	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_Trim_Normal.png	.png	4104873	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Medium_2_001/T_Trim_ORM.png	.png	2538116	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/Building_Small_1.bin	.bin	1556100	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/Building_Small_1.gltf	.gltf	27435	belum diperiksa	public/js/breath-hunter-3d.js	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_Concrete_Asphalt_BaseColor.png	.png	988093	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_Concrete_BaseColor.png	.png	1341594	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_Concrete_Normal.png	.png	4416770	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_Concrete_ORM.png	.png	896797	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_dark_interior.png	.png	325090	512x512	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_lit_interior_1.png	.png	395226	512x512	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_lit_interior_2.png	.png	316427	512x512	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_MarbleFloor_BaseColor.png	.png	1095714	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_MarbleFloor_Normal.png	.png	1382828	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_MarbleFloor_ORM.png	.png	567860	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_MetalConcrete_BaseColor.png	.png	1488628	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_MetalConcrete_Normal.png	.png	4815924	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_MetalConcrete_ORM.png	.png	1857257	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_RedBrick_BaseColor.png	.png	1732063	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_RedBrick_Normal.png	.png	7273659	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_RedBrick_ORM.png	.png	2346959	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_Trim_BaseColor.png	.png	4421593	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_Trim_Normal.png	.png	4104873	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Building_Small_1/T_Trim_ORM.png	.png	2538116	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Bush_Common/Bush_Common.bin	.bin	91800	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Bush_Common/Bush_Common.gltf	.gltf	2101	belum diperiksa	public/js/breath-hunter-3d.js; public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/games/breath-hunter-3d/Bush_Common/Leaves_TwistedTree_C.png	.png	70353	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/CommonTree_1/Bark_NormalTree.png	.png	3894788	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/CommonTree_1/Bark_NormalTree_Normal.png	.png	4384496	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/CommonTree_1/CommonTree_1.bin	.bin	491576	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/CommonTree_1/CommonTree_1.gltf	.gltf	3869	belum diperiksa	public/js/breath-hunter-3d.js; public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/games/breath-hunter-3d/CommonTree_1/Leaves_NormalTree_C.png	.png	158796	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Street_2Lane/Street_2Lane.bin	.bin	15912	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Street_2Lane/Street_2Lane.gltf	.gltf	6364	belum diperiksa	public/js/breath-hunter-3d.js	belum diverifikasi
+public/assets/games/breath-hunter-3d/Street_2Lane/T_Concrete_Asphalt_BaseColor.png	.png	988093	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Street_2Lane/T_Concrete_Normal.png	.png	4416770	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Street_2Lane/T_Concrete_ORM.png	.png	896797	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Street_2Lane/T_MetalConcrete_BaseColor.png	.png	1488628	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Street_2Lane/T_MetalConcrete_Normal.png	.png	4815924	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Street_2Lane/T_MetalConcrete_ORM.png	.png	1857257	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Street_2Lane/T_Street_Decals.png	.png	2233893	2048x2048	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Superhero_Male_FullBody/Superhero_Male_FullBody.bin	.bin	720076	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/games/breath-hunter-3d/Superhero_Male_FullBody/Superhero_Male_FullBody.gltf	.gltf	30989	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/pixel-art/boats/kelotok-topdown.svg	.svg	1021	belum diperiksa	resources/views/mini-game-hub.blade.php; public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/characters/body-explorer.svg	.svg	638	belum diperiksa	resources/views/mini-game-hub.blade.php; public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/environment/bush.png	.png	179	13x12	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/environment/flower-pink.png	.png	114	6x6	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/environment/plant-water.png	.png	204	13x12	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/environment/rock-small.png	.png	211	16x12	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/fire/flame-a.svg	.svg	303	belum diperiksa	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/fire/flame-b.svg	.svg	294	belum diperiksa	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/grass/grass-tile.svg	.svg	409	belum diperiksa	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/particles/oxygen-orb.svg	.svg	503	belum diperiksa	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/respiratory-explorer-v2.png	.png	2409699	1536x1024	resources/views/petualangan-kelotok.blade.php	belum diverifikasi
+public/assets/pixel-art/riverbank/bank-tile.svg	.svg	462	belum diperiksa	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/scene-backdrop.svg	.svg	2244	belum diperiksa	resources/views/mini-game-hub.blade.php; public/css/kelotok.css	belum diverifikasi
+public/assets/pixel-art/smoke/smoke-puff.svg	.svg	310	belum diperiksa	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/trees/tree-burned.png	.png	1255	59x70	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/trees/tree-canopy-large.png	.png	1257	59x70	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/trees/tree-pine.png	.png	401	25x31	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/trees/tree-small.png	.png	527	28x36	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/water/water-tile-a.svg	.svg	360	belum diperiksa	public/js/kelotok.js	belum diverifikasi
+public/assets/pixel-art/water/water-tile-b.svg	.svg	347	belum diperiksa	public/js/kelotok.js	belum diverifikasi
+public/assets/respiratory-quest/organs/nose/nasal-cavity.svg	.svg	1300	belum diperiksa	resources/views/respiratory-quest.blade.php; public/js/respiratory-quest/main.js	belum diverifikasi
+public/assets/respiratory-quest/pixel/air-particles.png	.png	136	64x16	public/js/respiratory-quest/asset-manager.js	belum diverifikasi
+public/assets/respiratory-quest/pixel/explorer-sheet.png	.png	587	64x96	public/js/respiratory-quest/asset-manager.js	belum diverifikasi
+public/assets/respiratory-quest/pixel/nasal-tileset.png	.png	733	128x32	public/js/respiratory-quest/asset-manager.js	belum diverifikasi
+public/assets/respiratory-quest/pixel/oxy-sheet.png	.png	178	48x12	public/js/respiratory-quest/asset-manager.js	belum diverifikasi
+public/assets/respiratory-run/animals/monitor-lizard.glb	.glb	951744	belum diperiksa	public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/characters/boy-character.fbx	.fbx	3103900	belum diperiksa	public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/characters/girl.glb	.glb	3498088	belum diperiksa	public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/characters/textures/neutral-metalness.png	.png	81	belum diperiksa	public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/characters/textures/neutral-normal.png	.png	81	belum diperiksa	public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/characters/textures/neutral-roughness.png	.png	81	belum diperiksa	public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/Bush_Common.bin	.bin	91800	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/Bush_Common.gltf	.gltf	5814	belum diperiksa	public/js/breath-hunter-3d.js; public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/CommonTree_1.bin	.bin	491576	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/CommonTree_1.gltf	.gltf	10845	belum diperiksa	public/js/breath-hunter-3d.js; public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/CommonTree_3.bin	.bin	296984	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/CommonTree_3.gltf	.gltf	10840	belum diperiksa	public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/Fern_1.bin	.bin	11448	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/Fern_1.gltf	.gltf	5796	belum diperiksa	public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/Grass_Common_Short.bin	.bin	7052	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/Grass_Common_Short.gltf	.gltf	5711	belum diperiksa	public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/Rock_Medium_1.bin	.bin	13284	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/environment/glTF/Rock_Medium_1.gltf	.gltf	5141	belum diperiksa	public/js/respiratory-run/main.js	belum diverifikasi
+public/assets/respiratory-run/textures/Bark_NormalTree.png	.png	1463617	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/textures/Bark_NormalTree_Normal.png	.png	1546596	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/textures/Grass.png	.png	27767	512x512	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/textures/Leaves.png	.png	952280	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/textures/Leaves_NormalTree_C.png	.png	204155	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/textures/Leaves_TwistedTree_C.png	.png	78065	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/respiratory-run/textures/Rocks_Diffuse.png	.png	1504583	1024x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/assets/tebak-organ/percabangan-saluran.png	.png	1535351	1312x1199	resources/views/tebak-organ.blade.php	belum diverifikasi
+public/img/auth/student-girl.png	.png	1404218	1312x1199	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/img/auth/student-pair.png	.png	48154	240x130	resources/views/auth/choose.blade.php	belum diverifikasi
+public/img/auth/student.png	.png	1247085	1312x1199	resources/views/auth/login-siswa.blade.php	belum diverifikasi
+public/img/auth/teacher-avatar.webp	.webp	5108	belum diperiksa	resources/views/welcome.blade.php	belum diverifikasi
+public/img/auth/teacher.png	.png	1372341	1312x1199	resources/views/auth/choose.blade.php; resources/views/auth/login-guru.blade.php	belum diverifikasi
+public/img/bukah-mascot.jpg	.jpg	505483	belum diperiksa	resources/views/respiratory-run.blade.php	belum diverifikasi
+public/img/jelita-brand-2026.png	.png	894552	1536x1024	resources/views/dashboard-guru.blade.php; resources/views/welcome.blade.php; public/css/dashboard-guru-sections-redesign.css	belum diverifikasi
+public/img/jelita-brand.webp	.webp	32532	belum diperiksa	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/img/jelita-logo-display.png	.png	1128727	1476x804	resources/views/auth/layout.blade.php; resources/views/belajar-pendahuluan.blade.php; resources/views/belajar.blade.php; resources/views/dashboard-guru-bagian.blade.php	belum diverifikasi
+public/img/jelita-logo.png	.png	894552	1536x1024	tidak ditemukan secara statis (mungkin dinamis)	belum diverifikasi
+public/img/pernapasan.jpg	.jpg	46578	belum diperiksa	resources/views/belajar-pendahuluan.blade.php; resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php; resources/views/mini-game-hub.blade.php	belum diverifikasi
+public/img/pernapasan.png	.png	251415	500x500	resources/views/belajar-pendahuluan.blade.php; resources/views/breath-ladder.blade.php; resources/views/mini-game-hub.blade.php	belum diverifikasi
+public/img/respiratory-run-thumbnail.webp	.webp	68200	belum diperiksa	resources/views/mini-game-hub.blade.php	belum diverifikasi
+public/img/wetland-wonderland.png	.png	1791052	2172x724	public/css/mini-game-hub.css	belum diverifikasi
+public/img/wetland-wonderland.webp	.webp	62382	belum diperiksa	public/css/bukah-home.css; public/css/dashboard-guru-redesign.css	belum diverifikasi
+public/models/alveolus.glb	.glb	59531880	belum diperiksa	resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php; resources/views/mini-game-v2.blade.php	belum diverifikasi
+public/models/bronkiolus.glb	.glb	57555608	belum diperiksa	resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php; resources/views/mini-game-v2.blade.php	belum diverifikasi
+public/models/diafragma.glb	.glb	56677748	belum diperiksa	resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php; resources/views/mini-game-v2.blade.php	belum diverifikasi
+public/models/faring.glb	.glb	56142796	belum diperiksa	resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php	belum diverifikasi
+public/models/hidung.glb	.glb	58387348	belum diperiksa	resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php; resources/views/respiratory-quest.blade.php	belum diverifikasi
+public/models/laring.glb	.glb	58305376	belum diperiksa	resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php	belum diverifikasi
+public/models/lung-anatomy-3d-model.glb	.glb	58828320	belum diperiksa	resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php; resources/views/mini-game-v2.blade.php; resources/views/mini-game.blade.php	belum diverifikasi
+public/models/lungs_3d_model.glb	.glb	63703880	belum diperiksa	resources/views/belajar.blade.php	belum diverifikasi
+public/models/paru_paru_kanan.glb	.glb	58653464	belum diperiksa	resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php	belum diverifikasi
+public/models/paru_paru_kiri.glb	.glb	55931572	belum diperiksa	resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php	belum diverifikasi
+public/models/trakea.glb	.glb	57183868	belum diperiksa	resources/views/belajar.blade.php; resources/views/memory-flip-card.blade.php	belum diverifikasi

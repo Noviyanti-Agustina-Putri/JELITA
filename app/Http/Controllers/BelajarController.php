@@ -36,6 +36,9 @@ class BelajarController extends Controller
 
         $studentId = session('auth_siswa_id');
         $student = Siswa::findOrFail($studentId);
+        if (!LearningProgress::sectionUnlocked($student->siswa_id, $sectionKey)) {
+            return redirect()->route('materi.index')->with('locked_message', 'Selesaikan bagian sebelumnya untuk membuka materi ini.');
+        }
         if ($student->exists) {
             session(['active_siswa_id' => $student->siswa_id]);
         }
@@ -58,6 +61,8 @@ class BelajarController extends Controller
         return view('belajar', [
             'bagian' => $sectionKey,
             'sections' => $sections,
+            'sectionUnlocked' => collect(array_keys($sections))->mapWithKeys(fn ($key) => [$key => LearningProgress::sectionUnlocked($student->siswa_id, $key)])->all(),
+            'evaluationUnlocked' => LearningProgress::allComplete($student->siswa_id),
             'unlockedThrough' => $unlockedThrough,
             'aktivitas' => $requestedActivity,
             'siswa' => $student,
@@ -91,6 +96,9 @@ class BelajarController extends Controller
         }
 
         $points = 10;
+        if (!LearningProgress::sectionUnlocked($student->siswa_id, $validated['bagian'])) {
+            return response()->json(['message' => 'Selesaikan bagian sebelumnya terlebih dahulu.'], 403);
+        }
         $awarded = false;
         $section = LearningSections::all()[$validated['bagian']];
         $activityOrder = ['materi', 'eksplorasi', 'rangkuman', 'kuis'];
@@ -194,6 +202,10 @@ class BelajarController extends Controller
         ]);
         if (!array_is_list($validated['answers'])) {
             return response()->json(['message' => 'Urutan jawaban kuis tidak valid.'], 422);
+        }
+
+        if (!LearningProgress::sectionUnlocked((int) session('auth_siswa_id'), $validated['bagian']) || array_diff(['materi', 'eksplorasi', 'rangkuman'], LearningProgress::completedActivities((int) session('auth_siswa_id'), $validated['bagian'])) !== []) {
+            return response()->json(['message' => 'Selesaikan aktivitas sebelumnya terlebih dahulu.'], 403);
         }
 
         if ($validated['bagian'] === 'a') {

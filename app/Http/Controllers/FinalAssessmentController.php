@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Siswa;
 use App\Support\FinalAssessment;
+use App\Support\LearningProgress;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +22,9 @@ class FinalAssessmentController extends Controller
     public function show(Request $request): View|RedirectResponse
     {
         $student = $this->student($request);
+        if (!LearningProgress::allComplete($student->siswa_id)) {
+            return redirect()->route('materi.index')->with('locked_message', 'Selesaikan semua bagian materi dan kuis untuk membuka evaluasi akhir.');
+        }
         $latest = $request->boolean('hasil') && !$request->boolean('ulang')
             ? DB::table('evaluasi_akhir_attempts')->where('siswa_id', $student->siswa_id)->orderByDesc('attempt_number')->first()
             : null;
@@ -30,6 +34,9 @@ class FinalAssessmentController extends Controller
     public function submit(Request $request): RedirectResponse
     {
         $student = $this->student($request);
+        if (!LearningProgress::allComplete($student->siswa_id)) {
+            return redirect()->route('materi.index')->with('locked_message', 'Selesaikan semua bagian materi dan kuis untuk membuka evaluasi akhir.');
+        }
         $validated = $request->validate(['answers' => ['required', 'array']]);
         try {
             FinalAssessment::validateAnswers($validated['answers']);
