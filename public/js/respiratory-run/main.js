@@ -19,6 +19,12 @@ function syncMusicButton() {
     button.setAttribute('aria-pressed', String(musicEnabled));
     button.setAttribute('aria-label', musicEnabled ? 'Matikan musik latar' : 'Nyalakan musik latar');
 }
+function syncMuteButton() {
+    const button = $('muteButton');
+    button.textContent = run.muted ? '🔇' : '🔊';
+    button.setAttribute('aria-pressed', String(!run.muted));
+    button.setAttribute('aria-label', run.muted ? 'Nyalakan efek suara' : 'Matikan efek suara');
+}
 document.getElementById('loadingTitle').textContent = 'Menyiapkan aset game…';
 document.getElementById('loadingDetail').textContent = 'Memuat Three.js dan model lokal.';
 document.getElementById('loadProgress').style.width = '3%';
@@ -566,7 +572,8 @@ makePlayer();makeTrack();makeGate();makeWorldDetails();configureChapter(0);resiz
 window.addEventListener('keydown',event=>{const key=event.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(key))event.preventDefault();if(key==='arrowleft'||key==='a')doMove('left');else if(key==='arrowright'||key==='d')doMove('right');else if(key==='arrowup'||key==='w'||key===' ')doMove('jump');else if(key==='arrowdown'||key==='s')doMove('slide');else if(key==='escape'&&run.running)openPause();});
 document.querySelectorAll('[data-move]').forEach(button=>{button.addEventListener('pointerdown',event=>{event.preventDefault();doMove(button.dataset.move);});});
 let touchStart=null;canvas.addEventListener('touchstart',event=>{const p=event.changedTouches[0];touchStart={x:p.clientX,y:p.clientY};},{passive:true});canvas.addEventListener('touchend',event=>{if(!touchStart)return;const p=event.changedTouches[0],dx=p.clientX-touchStart.x,dy=p.clientY-touchStart.y;if(Math.max(Math.abs(dx),Math.abs(dy))>28)doMove(Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'jump':'slide'));touchStart=null;},{passive:true});
-$('startButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('characterScreen').hidden=false;});$('characterBackButton').addEventListener('click',()=>{$('characterScreen').hidden=true;$('startScreen').hidden=false;if(playerModel)playerModel.visible=false;if(boyModel)boyModel.visible=false;});$('characterStartButton').addEventListener('click',resetGame);$('howButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('instructionsScreen').hidden=false;});$('instructionsBack').addEventListener('click',()=>{$('instructionsScreen').hidden=true;$('startScreen').hidden=false;});$('learningButton').addEventListener('click',()=>{$('resultLearning').scrollIntoView({behavior:'smooth',block:'center'});});$('pauseButton').addEventListener('click',openPause);$('musicButton').addEventListener('click',()=>{musicEnabled=!musicEnabled;syncMusicButton();if(musicEnabled&&run.running)playBackgroundMusic();else pauseBackgroundMusic();});$('muteButton').addEventListener('click',()=>{run.muted=!run.muted;$('muteButton').textContent=run.muted?'♫̸':'♫';$('muteButton').setAttribute('aria-label',run.muted?'Nyalakan suara':'Matikan suara');});
+$('startButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('characterScreen').hidden=false;});$('characterBackButton').addEventListener('click',()=>{$('characterScreen').hidden=true;$('startScreen').hidden=false;if(playerModel)playerModel.visible=false;if(boyModel)boyModel.visible=false;});$('characterStartButton').addEventListener('click',resetGame);$('howButton').addEventListener('click',()=>{$('startScreen').hidden=true;$('instructionsScreen').hidden=false;});$('instructionsBack').addEventListener('click',()=>{$('instructionsScreen').hidden=true;$('startScreen').hidden=false;});$('learningButton').addEventListener('click',()=>{$('resultLearning').scrollIntoView({behavior:'smooth',block:'center'});});$('pauseButton').addEventListener('click',openPause);$('musicButton').addEventListener('click',()=>{musicEnabled=!musicEnabled;syncMusicButton();if(musicEnabled&&run.running)playBackgroundMusic();else pauseBackgroundMusic();});$('muteButton').addEventListener('click',()=>{run.muted=!run.muted;syncMuteButton();});
 syncMusicButton();
+syncMuteButton();
 window.addEventListener('pagehide',()=>{if(progressStarted)persist();pauseBackgroundMusic();});
 requestAnimationFrame(animate);prepareAssets();
